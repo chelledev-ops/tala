@@ -32,8 +32,18 @@ def canonicalize(payload: dict) -> str:
     )
 
 
+def canonical_bytes(payload: dict) -> bytes:
+    """The exact bytes a commitment is computed over: the canonical JSON as UTF-8."""
+    return canonicalize(payload).encode("utf-8")
+
+
 def sha256_hex(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def commitment_of(data: bytes) -> str:
+    """The SHA-256 commitment (lowercase hex) of canonical manifest bytes."""
+    return hashlib.sha256(data).hexdigest()
 
 
 def build_package_payload(project: dict, milestone: dict | None, documents: list[dict]) -> dict:

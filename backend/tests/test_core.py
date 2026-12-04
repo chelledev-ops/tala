@@ -54,3 +54,10 @@ def test_verification_logic():
     mutated[0]["sha256"] = "c" * 64
     _, current2 = ev.compute_package_hash(PROJECT, MILESTONE, mutated)
     assert current2 != committed
+
+
+def test_canonical_bytes_hash_to_the_commitment():
+    canonical, commitment = ev.compute_package_hash(PROJECT, MILESTONE, DOCS)
+    data = ev.canonical_bytes(ev.build_package_payload(PROJECT, MILESTONE, DOCS))
+    assert data == canonical.encode("utf-8")
+    assert ev.commitment_of(data) == commitment
