@@ -205,7 +205,7 @@ def readme(index: dict) -> bytes:
         "  bundle.json    package details, document digests and the Stellar reference",
         "  documents/     the evidence files that were available for export",
         "  SHA256SUMS     the SHA-256 of every file above",
-        "  verify.py      a verifier that needs only Python 3.8 or later",
+        "  verify.py      a verifier that needs only Python 3.9 or later",
         "",
         "To check it:",
         "",

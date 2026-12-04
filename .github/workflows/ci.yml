@@ -33,6 +33,24 @@ jobs:
       # The live-API tests skip here (no backend configured); the core hashing tests run.
       - run: pytest -q
 
+  spec:
+    name: Spec (vectors + verifier, Python 3.9)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The oldest Python the published reference code and bundle verifier support.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Reference implementation reproduces every test vector
+        run: |
+          set -euo pipefail
+          for v in spec/canonicalization/vectors/v1/*.json; do
+            python spec/reference/tala_canonical.py --vector "$v"
+          done
+      - name: Bundle verifier compiles on the minimum Python
+        run: python -m py_compile backend/bundle_verify.py
+
   frontend:
     name: Frontend (build)
     runs-on: ubuntu-latest

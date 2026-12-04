@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify a TALA evidence bundle without TALA.
 
-Uses only the Python standard library (3.8 or later). It is shipped inside
+Uses only the Python standard library (3.9 or later). It is shipped inside
 every bundle as verify.py, and works on the ZIP or on the extracted folder:
 
     python verify.py                      # the folder this script is in
