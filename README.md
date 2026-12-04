@@ -51,7 +51,8 @@ TALA gives every evidence package a cryptographic fingerprint and records it on 
 - **Public verification:** shareable verification pages and QR codes, no login or wallet needed
 - **Tamper detection:** any change to a package's attested data is flagged as a mismatch
 - **Role-based access:** separate administrator, reviewer, and auditor roles
-- **Audit trail:** a history of every attestation, review, and verification
+- **Audit trail:** a history of every attestation, review, verification, and export
+- **Portable evidence bundles:** one ZIP with the files, canonical manifest, digests, and Stellar reference, verifiable offline
 
 ## Verification results
 
@@ -70,6 +71,33 @@ Commitments are recorded by the **TALA attestation contract**, a Soroban smart c
 - **Write-once:** a package's commitment can never be overwritten.
 - **Permissioned writes, public reads:** only approved attesters can record commitments, and anyone can read or verify them directly on-chain.
 - **Digests only:** the contract stores hashes, never documents or personal data.
+
+## Portable evidence bundles
+
+Signed-in staff (administrators, reviewers and auditors) can export any package as a single ZIP, from **Export bundle** on a project's packages or the Evidence Packages page. A bundle holds:
+
+- the evidence files that were available for export
+- the **canonical manifest**, whose SHA-256 is the package's commitment
+- the SHA-256 of every document, and a `SHA256SUMS` file for all of the above
+- the **Stellar transaction reference**: transaction hash, ledger, and contract or memo
+- `verify.py`, a verifier that needs only Python
+
+```sh
+python verify.py            # offline: files, manifest and commitment agree
+python verify.py --online   # also confirm the commitment on Stellar Testnet
+```
+
+Every export is recorded in the audit trail. The format is specified in [`spec/bundle/v1.md`](spec/bundle/v1.md).
+
+## Open specification
+
+The rules that turn a package into its commitment are published in [`spec/`](spec/README.md) under the **MIT License**, so anyone can build an independent verifier:
+
+- [Canonicalization v1.0.0](spec/canonicalization/v1.md): the exact JSON encoding, payload fields and commitment
+- [Test vectors](spec/canonicalization/vectors/v1) with expected canonical JSON and expected commitments
+- A standard-library [reference implementation](spec/reference/tala_canonical.py)
+
+CI checks that TALA's implementation and the reference implementation reproduce every vector.
 
 ## Privacy and data handling
 
@@ -97,6 +125,7 @@ TALA currently runs on **Stellar Testnet**. The application includes synthetic d
 | [`frontend/`](frontend) | Web application: public project pages, verification, and staff dashboards |
 | [`backend/`](backend) | API, evidence packaging, hashing, and Stellar integration |
 | [`contracts/`](contracts/README.md) | Soroban attestation contract (Rust) |
+| [`spec/`](spec/README.md) | Canonicalization and bundle specifications, test vectors, and reference code (MIT) |
 
 ---
 
