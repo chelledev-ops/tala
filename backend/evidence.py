@@ -7,6 +7,16 @@ the package contents must change the hash.
 import hashlib
 import json
 
+# The payload's "schema" field. It names the payload layout and is part of
+# every commitment, so it never changes for packages that already exist.
+PAYLOAD_SCHEMA = "isla-proof.evidence-package.v1"
+
+# The network every commitment is recorded for (TALA is Testnet-only).
+PAYLOAD_NETWORK = "stellar-testnet"
+
+# The published specification these rules implement: spec/canonicalization/v1.md.
+CANONICALIZATION_SPEC_VERSION = "1.0.0"
+
 
 def canonicalize(payload: dict) -> str:
     """Return a deterministic canonical JSON string for a package payload.
@@ -49,8 +59,8 @@ def build_package_payload(project: dict, milestone: dict | None, documents: list
     )
 
     payload = {
-        "schema": "isla-proof.evidence-package.v1",
-        "network": "stellar-testnet",
+        "schema": PAYLOAD_SCHEMA,
+        "network": PAYLOAD_NETWORK,
         "project": {
             "project_id": project["id"],
             "project_code": project["project_code"],
