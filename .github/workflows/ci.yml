@@ -36,12 +36,15 @@ jobs:
   spec:
     name: Spec (vectors + verifier, Python 3.9)
     runs-on: ubuntu-latest
+    # The oldest Python the published reference code and bundle verifier support.
+    # setup-python has no 3.9 build for current Ubuntu runners, so use the official image.
+    container: python:3.9-slim
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      # The oldest Python the published reference code and bundle verifier support.
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
+      - run: python --version
       - name: Reference implementation reproduces every test vector
         run: |
           set -euo pipefail
