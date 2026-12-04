@@ -24,6 +24,8 @@ import { peso, formatDate, shortHash } from "@/lib/format";
 import { StatusBadge } from "@/components/StatusBadge";
 import { VerificationBadge } from "@/components/VerificationBadge";
 import { useAuth } from "@/context/AuthContext";
+import { ExportBundleButton } from "@/components/ExportBundleButton";
+import { canExportBundle } from "@/lib/bundle";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -285,6 +287,7 @@ export default function ProjectDetail() {
                     <Button size="sm" variant="outline" className="text-xs"><ShieldCheck className="h-3.5 w-3.5" /> Verify</Button>
                   </Link>
                   <VerifyQR projectId={project.id} packageId={pkg.id} packageCode={pkg.package_code} projectName={project.name} />
+                  {canExportBundle(user) && <ExportBundleButton pkg={pkg} />}
                   {isAdmin && !pkg.stellar_tx && (
                     <Button data-testid={`attest-${pkg.package_code}`} size="sm" disabled={busy} className="text-xs bg-emerald-600 hover:bg-emerald-500" onClick={() => attest(pkg.id, pkg.package_code)}>
                       Attest to Stellar
