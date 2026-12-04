@@ -7,6 +7,8 @@ every bundle as verify.py, and works on the ZIP or on the extracted folder:
     python verify.py                      # the folder this script is in
     python verify.py tala-bundle-PKG-2026-001.zip
     python verify.py tala-bundle-PKG-2026-001/ --online   # also check Stellar Testnet
+    python verify.py bundle.zip --online --horizon=https://my-horizon.example
+    python verify.py bundle.zip --json                     # machine-readable result
 
 Offline it checks that every file matches SHA256SUMS, that manifest.json is in
 canonical form (spec/canonicalization/v1.md), that each evidence file matches
@@ -167,6 +169,64 @@ def verify_files(files: dict[str, bytes], report: Report) -> dict | None:
     return index
 
 
+DEFAULT_HORIZON = "https://horizon-testnet.stellar.org"
+_HEX = set("0123456789abcdef")
+
+
+def fetch_json(url: str) -> dict:
+    import urllib.request
+
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "tala-bundle-verify"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def contract_hash(contract_id: str) -> bytes:
+    """The 32-byte contract hash inside a Stellar contract strkey (C...)."""
+    import base64
+
+    raw = base64.b32decode(contract_id)
+    if len(raw) != 35 or raw[0] != 2 << 3:
+        raise ValueError("not a contract strkey")
+    return raw[1:33]
+
+
+def check_stellar(stellar: dict, commitment: str, report: Report,
+                  fetch=fetch_json, horizon: str = DEFAULT_HORIZON) -> None:
+    """Fetch the attestation transaction from Horizon and check it carries the commitment."""
+    import base64
+
+    tx_hash = (stellar.get("tx_hash") or "").lower()
+    if not report.check(len(tx_hash) == 64 and set(tx_hash) <= _HEX, "the Stellar transaction hash is well formed"):
+        return
+    try:
+        tx = fetch(f"{horizon.rstrip('/')}/transactions/{tx_hash}")
+    except Exception as exc:  # network errors, 404s
+        report.check(False, f"transaction {tx_hash[:12]}… was found on Stellar Testnet ({type(exc).__name__})")
+        return
+    report.check(True, f"transaction {tx_hash[:12]}… was found on Stellar Testnet")
+    report.check(bool(tx.get("successful")), "the transaction succeeded")
+    if stellar.get("ledger") is not None:
+        report.check(tx.get("ledger") == stellar["ledger"], f"the transaction is in ledger {stellar['ledger']}")
+
+    raw = bytes.fromhex(commitment)
+    if stellar.get("method") == "soroban":
+        envelope = base64.b64decode(tx.get("envelope_xdr") or "")
+        # An SCVal of type bytes (13) holding 32 bytes, as passed to attest(..., commitment).
+        report.check(b"\x00\x00\x00\x0d\x00\x00\x00\x20" + raw in envelope,
+                     "the transaction passed this commitment to the attestation contract")
+        try:
+            report.check(contract_hash(stellar.get("contract_id") or "") in envelope,
+                         f"the transaction called contract {stellar.get('contract_id')}")
+        except ValueError:
+            report.check(False, "the bundle names a valid contract ID")
+        report.note("The contract is write-once. To read its record directly, call "
+                    f"get(\"{stellar.get('package_id') or '<package_id>'}\") on {stellar.get('contract_id')}.")
+    else:
+        memo = base64.b64decode(tx.get("memo") or "") if tx.get("memo_type") == "hash" else b""
+        report.check(memo == raw, "the transaction's hash memo is this commitment")
+
+
 def result_of(report: Report, index: dict | None) -> str:
     if not report.ok:
         return "FAILED"
@@ -178,7 +238,7 @@ def result_of(report: Report, index: dict | None) -> str:
 def main(argv: list[str]) -> int:
     args = [a for a in argv if not a.startswith("--")]
     flags = {a for a in argv if a.startswith("--")}
-    unknown = flags - {"--json"}
+    unknown = {f for f in flags if not f.startswith("--horizon=")} - {"--json", "--online"}
     if unknown or len(args) > 1:
         print(__doc__.split("SPDX")[0].strip(), file=sys.stderr)
         return 2
@@ -190,6 +250,13 @@ def main(argv: list[str]) -> int:
         print(f"Cannot read bundle {source}: {exc}", file=sys.stderr)
         return 1
     index = verify_files(files, report)
+    online = "--online" in flags or any(f.startswith("--horizon=") for f in flags)
+    if online and index and index.get("stellar") and "manifest.json" in files:
+        horizon = next((f.split("=", 1)[1] for f in flags if f.startswith("--horizon=")), DEFAULT_HORIZON)
+        stellar = dict(index["stellar"], package_id=index.get("package", {}).get("package_id"))
+        check_stellar(stellar, sha256(files["manifest.json"]), report, horizon=horizon)
+    elif index and index.get("stellar") and not online:
+        report.note("Offline checks only. Run again with --online to confirm the commitment on Stellar Testnet.")
     result = result_of(report, index)
 
     if "--json" in flags:
