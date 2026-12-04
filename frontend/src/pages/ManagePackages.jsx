@@ -6,6 +6,7 @@ import api from "@/lib/api";
 import { shortHash, formatDateTime } from "@/lib/format";
 import { StatusBadge } from "@/components/StatusBadge";
 import { VerifyQR } from "@/components/VerifyQR";
+import { ExportBundleButton } from "@/components/ExportBundleButton";
 import { Button } from "@/components/ui/button";
 
 export default function ManagePackages() {
@@ -76,6 +77,7 @@ export default function ManagePackages() {
                       {pkg.stellar_tx && (
                         <VerifyQR projectId={pkg.project_id} packageId={pkg.id} packageCode={pkg.package_code} projectName={pkg.project_name} />
                       )}
+                      <ExportBundleButton pkg={pkg} label="Bundle" />
                       {!pkg.stellar_tx && (
                         <Button data-testid={`manage-attest-${pkg.package_code}`} size="sm" disabled={busy === pkg.id} className="text-xs bg-emerald-600 hover:bg-emerald-500" onClick={() => attest(pkg)}>
                           Attest
@@ -91,7 +93,9 @@ export default function ManagePackages() {
       </div>
       <p className="text-xs text-slate-400 mt-4">
         Generate new packages from any project page. Attestation submits a real transaction to
-        Stellar Testnet — the private key is held only on the backend.
+        Stellar Testnet — the private key is held only on the backend. A bundle holds the
+        package's evidence files, canonical manifest, SHA-256 digests and Stellar reference,
+        with a verifier that works offline.
       </p>
     </div>
   );
