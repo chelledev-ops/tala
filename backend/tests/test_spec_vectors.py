@@ -93,3 +93,22 @@ def test_reference_rejects_values_the_spec_forbids():
         ref.encode(float("inf"))
     with pytest.raises(ValueError):
         ref.encode("\ud800")
+
+
+def test_bundle_spec_matches_the_exporter():
+    import bundle
+    import bundle_verify
+
+    text = (SPEC / "bundle" / "v1.md").read_text(encoding="utf-8")
+    assert f"**Version {bundle.BUNDLE_FORMAT_VERSION}**" in text
+    assert f'"format": "{bundle.BUNDLE_FORMAT}"' in text
+    assert bundle_verify.BUNDLE_FORMAT == bundle.BUNDLE_FORMAT
+    assert bundle_verify.PAYLOAD_SCHEMA == ev.PAYLOAD_SCHEMA
+    for status in (bundle.FILE_INCLUDED, bundle.FILE_NOT_STORED, bundle.FILE_UNAVAILABLE, bundle.FILE_DIGEST_MISMATCH):
+        assert f"`{status}`" in text
+
+
+def test_spec_index_lists_every_spec():
+    index = (SPEC / "README.md").read_text(encoding="utf-8")
+    for doc in sorted(SPEC.glob("*/v*.md")):
+        assert f"({doc.parent.name}/{doc.name})" in index

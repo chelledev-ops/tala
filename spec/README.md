@@ -7,6 +7,24 @@ is published under the [MIT License](LICENSE).
 | Specification | Version | What it defines |
 |---|---|---|
 | [Evidence package canonicalization](canonicalization/v1.md) | 1.0.0 | How a package's metadata becomes the bytes that are hashed, and the SHA-256 commitment recorded on Stellar |
+| [Portable evidence bundle](bundle/v1.md) | 1.0.0 | The ZIP that carries a package's files, canonical manifest, digests and Stellar reference out of TALA |
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| [`canonicalization/vectors/v1/`](canonicalization/vectors/v1) | Test vectors: inputs, expected canonical JSON and expected commitments |
+| [`reference/tala_canonical.py`](reference/tala_canonical.py) | Reference canonicalization, Python standard library only |
+| [`tools/generate_vectors.py`](tools/generate_vectors.py) | Regenerates the vectors from TALA's implementation (`--check` to compare) |
+| [`../backend/bundle_verify.py`](../backend/bundle_verify.py) | The bundle verifier shipped in every bundle as `verify.py` |
+
+Check every vector with the reference implementation:
+
+```sh
+for v in spec/canonicalization/vectors/v1/*.json; do
+  python spec/reference/tala_canonical.py --vector "$v"
+done
+```
 
 ## Versioning
 
