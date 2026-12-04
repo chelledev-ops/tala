@@ -21,13 +21,13 @@ SCHEMA = "isla-proof.evidence-package.v1"
 NETWORK = "stellar-testnet"
 
 _SHORT_ESCAPES = {
-    '"': '\\"',
-    "\\": "\\\\",
-    "\b": "\b",
-    "\t": "\t",
-    "\n": "\n",
-    "\f": "\f",
-    "\r": "\r",
+    '"': r'\"',
+    "\\": r"\\",
+    "\b": r"\b",
+    "\t": r"\t",
+    "\n": r"\n",
+    "\f": r"\f",
+    "\r": r"\r",
 }
 
 
@@ -38,7 +38,7 @@ def encode_string(s: str) -> str:
         if ch in _SHORT_ESCAPES:
             out.append(_SHORT_ESCAPES[ch])
         elif ord(ch) < 0x20:
-            out.append("\u%04x" % ord(ch))
+            out.append(r"\u%04x" % ord(ch))
         elif 0xD800 <= ord(ch) <= 0xDFFF:
             raise ValueError("unpaired surrogate in string")
         else:
