@@ -151,3 +151,47 @@ def build_index(package: dict, project: dict, milestone: dict | None, documents:
         },
     }
     return index, manifest
+
+
+# ---------- Writing the ZIP ----------
+
+# Fixed entry timestamps keep bundles byte-for-byte reproducible from the same records.
+_ZIP_DATE = (1980, 1, 1, 0, 0, 0)
+
+
+def checksums(entries: dict[str, bytes]) -> bytes:
+    """A SHA256SUMS file in the format `sha256sum -c` reads: "<hex>  <path>" per line."""
+    lines = [f"{ev.commitment_of(data)}  {path}\n" for path, data in sorted(entries.items())]
+    return "".join(lines).encode("utf-8")
+
+
+def write_zip(root: str, entries: dict[str, bytes]) -> bytes:
+    """Write the entries under one root folder, sorted, with fixed timestamps."""
+    import io
+    import zipfile
+
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for path in sorted(entries):
+            info = zipfile.ZipInfo(f"{root}/{path}", date_time=_ZIP_DATE)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            zf.writestr(info, entries[path])
+    return out.getvalue()
+
+
+def build_bundle(package: dict, project: dict, milestone: dict | None, documents: list[dict],
+                 files: dict[str, bytes | None], exported_by: dict, exported_at: str) -> tuple[bytes, dict]:
+    """Return (ZIP bytes, bundle.json contents) for a package."""
+    import json
+
+    index, manifest = build_index(package, project, milestone, documents, files, exported_by, exported_at)
+    entries = {
+        MANIFEST_PATH: manifest,
+        INDEX_PATH: (json.dumps(index, indent=2, ensure_ascii=False) + "\n").encode("utf-8"),
+    }
+    for doc in index["documents"]:
+        if doc["file"]:
+            entries[doc["file"]["path"]] = files[doc["document_id"]]
+    entries[CHECKSUMS_PATH] = checksums(entries)
+    return write_zip(bundle_root(package), entries), index
