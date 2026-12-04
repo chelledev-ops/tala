@@ -17,6 +17,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
 from starlette.middleware.cors import CORSMiddleware
 
+import bundle
 import evidence as ev
 import stellar_service as ss
 import storage_service as storage
@@ -265,6 +266,39 @@ async def attest_package(package_id: str, user: dict = Depends(require_roles(ROL
     await write_audit("STELLAR_ATTESTATION_CONFIRMED", user, project_id=pkg["project_id"], package_id=package_id, result=res["tx_hash"])
     pkg.update(update)
     return pkg
+
+
+async def _read_evidence_file(doc: dict) -> bytes | None:
+    """A document's stored file, or None if it can't be read (the bundle says so)."""
+    try:
+        data, _ = await asyncio.to_thread(storage.get_object, doc["storage_path"])
+        return data
+    except Exception as exc:
+        logger.warning("Could not read evidence %s for a bundle: %s", doc["id"], type(exc).__name__)
+        return None
+
+
+@api.get("/packages/{package_id}/bundle")
+async def export_bundle(package_id: str,
+                        user: dict = Depends(require_roles(ROLE_ADMIN, ROLE_REVIEWER, ROLE_AUDITOR))):
+    """Download a portable evidence bundle (spec/bundle/v1.md) for staff with access to the evidence."""
+    pkg = await db.packages.find_one({"id": package_id}, NO_ID)
+    if not pkg:
+        raise HTTPException(404, "Package not found")
+    project, milestone, docs = await _gather_scope(pkg)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    files = {d["id"]: await _read_evidence_file(d) for d in docs if d.get("storage_path")}
+    data, index = await asyncio.to_thread(
+        bundle.build_bundle, pkg, project, milestone, docs, files, user, now_iso())
+    included = sum(1 for d in index["documents"] if d["file"])
+    await write_audit("EVIDENCE_BUNDLE_EXPORTED", user, project_id=pkg["project_id"], package_id=package_id,
+                      result=f"{included}/{len(index['documents'])} files, {index['manifest']['sha256'][:16]}...")
+    filename = f"{bundle.bundle_root(pkg)}.zip"
+    return Response(content=data, media_type="application/zip", headers={
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "Cache-Control": "no-store",
+    })
 
 
 # ---------- Verification (public) ----------
