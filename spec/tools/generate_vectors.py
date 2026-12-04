@@ -93,6 +93,16 @@ CASES = [
          "from 06's precomposed form, so it gives a different commitment.",
          {**PROJECT, "name": "Parañaque Drainage", "lgu_name": "Lungsod ng Parañaque"},
          None, [DOC_A]),
+    case("09-large-integer-amount",
+         "A large integer amount is written in full, with no exponent or fraction.",
+         PROJECT, {**MILESTONE, "amount": 1250000000000}, [DOC_A]),
+    case("10-float-amounts",
+         "Non-integer amounts use the shortest round-trip form; an integral float keeps "
+         "'.0', so this differs from 02-milestone-scope (section 2.5).",
+         PROJECT, {**MILESTONE, "amount": 50000000.0}, [DOC_A, DOC_B]),
+    case("11-fractional-amount",
+         "A fractional amount (centavos).",
+         PROJECT, {**MILESTONE, "amount": 1234567.89}, [DOC_A]),
 ]
 
 

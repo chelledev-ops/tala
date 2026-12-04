@@ -1,0 +1,66 @@
+{
+  "name": "09-large-integer-amount",
+  "description": "A large integer amount is written in full, with no exponent or fraction.",
+  "spec_version": "1.0.0",
+  "input": {
+    "project": {
+      "id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "San Isidro Barangay Road Rehabilitation Program",
+      "lgu_name": "Municipality of San Isidro"
+    },
+    "milestone": {
+      "id": "m1",
+      "event": "Budget Approved",
+      "title": "Budget Approved",
+      "date": "2026-01-15",
+      "responsible_office": "Sangguniang Bayan",
+      "amount": 1250000000000,
+      "status": "Completed",
+      "verification_status": "Approved"
+    },
+    "documents": [
+      {
+        "id": "d1",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ]
+  },
+  "payload": {
+    "schema": "isla-proof.evidence-package.v1",
+    "network": "stellar-testnet",
+    "project": {
+      "project_id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "San Isidro Barangay Road Rehabilitation Program",
+      "lgu": "Municipality of San Isidro"
+    },
+    "milestone": {
+      "milestone_id": "m1",
+      "event": "Budget Approved",
+      "title": "Budget Approved",
+      "date": "2026-01-15",
+      "responsible_office": "Sangguniang Bayan",
+      "amount": 1250000000000,
+      "status": "Completed",
+      "approval_status": "Approved"
+    },
+    "documents": [
+      {
+        "document_id": "d1",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ],
+    "document_count": 1
+  },
+  "canonical": "{\"document_count\":1,\"documents\":[{\"document_id\":\"d1\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Appropriation Ordinance No. 2026-014\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"}],\"milestone\":{\"amount\":1250000000000,\"approval_status\":\"Approved\",\"date\":\"2026-01-15\",\"event\":\"Budget Approved\",\"milestone_id\":\"m1\",\"responsible_office\":\"Sangguniang Bayan\",\"status\":\"Completed\",\"title\":\"Budget Approved\"},\"network\":\"stellar-testnet\",\"project\":{\"lgu\":\"Municipality of San Isidro\",\"name\":\"San Isidro Barangay Road Rehabilitation Program\",\"project_code\":\"PRJ-SI-2026-001\",\"project_id\":\"p1\"},\"schema\":\"isla-proof.evidence-package.v1\"}",
+  "canonical_sha256": "447e33a18f569c3c5660059dc0a21d68824e32bad852cbecef01ec17940b9763"
+}
