@@ -1,0 +1,82 @@
+{
+  "name": "14-uuid-identifiers",
+  "description": "Identifiers as TALA stores them in production (UUIDv4 strings) and real SHA-256 digests.",
+  "spec_version": "1.0.0",
+  "input": {
+    "project": {
+      "id": "0f6b6f2e-3c1d-4b8e-9a51-6f0d2b7c9e14",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "San Isidro Barangay Road Rehabilitation Program",
+      "lgu_name": "Municipality of San Isidro"
+    },
+    "milestone": {
+      "id": "5a2f7c1e-8b3d-4e6f-a2c9-1d7e3b5f9a08",
+      "event": "Budget Approved",
+      "title": "Budget Approved",
+      "date": "2026-01-15",
+      "responsible_office": "Sangguniang Bayan",
+      "amount": 50000000,
+      "status": "Completed",
+      "verification_status": "Approved"
+    },
+    "documents": [
+      {
+        "id": "c3e1b2a4-7d6f-4a8b-9c0e-2f1d3b5a7c9e",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "id": "7b9d1f3a-5c2e-4d8b-8a6f-0e4c2a9b1d7f",
+        "name": "Notice of Award",
+        "document_type": "Notice of Award",
+        "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+        "uploaded_date": "2026-02-01",
+        "status": "Approved"
+      }
+    ]
+  },
+  "payload": {
+    "schema": "isla-proof.evidence-package.v1",
+    "network": "stellar-testnet",
+    "project": {
+      "project_id": "0f6b6f2e-3c1d-4b8e-9a51-6f0d2b7c9e14",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "San Isidro Barangay Road Rehabilitation Program",
+      "lgu": "Municipality of San Isidro"
+    },
+    "milestone": {
+      "milestone_id": "5a2f7c1e-8b3d-4e6f-a2c9-1d7e3b5f9a08",
+      "event": "Budget Approved",
+      "title": "Budget Approved",
+      "date": "2026-01-15",
+      "responsible_office": "Sangguniang Bayan",
+      "amount": 50000000,
+      "status": "Completed",
+      "approval_status": "Approved"
+    },
+    "documents": [
+      {
+        "document_id": "7b9d1f3a-5c2e-4d8b-8a6f-0e4c2a9b1d7f",
+        "name": "Notice of Award",
+        "document_type": "Notice of Award",
+        "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+        "uploaded_date": "2026-02-01",
+        "status": "Approved"
+      },
+      {
+        "document_id": "c3e1b2a4-7d6f-4a8b-9c0e-2f1d3b5a7c9e",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ],
+    "document_count": 2
+  },
+  "canonical": "{\"document_count\":2,\"documents\":[{\"document_id\":\"7b9d1f3a-5c2e-4d8b-8a6f-0e4c2a9b1d7f\",\"document_type\":\"Notice of Award\",\"name\":\"Notice of Award\",\"sha256\":\"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\",\"status\":\"Approved\",\"uploaded_date\":\"2026-02-01\"},{\"document_id\":\"c3e1b2a4-7d6f-4a8b-9c0e-2f1d3b5a7c9e\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Appropriation Ordinance No. 2026-014\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"}],\"milestone\":{\"amount\":50000000,\"approval_status\":\"Approved\",\"date\":\"2026-01-15\",\"event\":\"Budget Approved\",\"milestone_id\":\"5a2f7c1e-8b3d-4e6f-a2c9-1d7e3b5f9a08\",\"responsible_office\":\"Sangguniang Bayan\",\"status\":\"Completed\",\"title\":\"Budget Approved\"},\"network\":\"stellar-testnet\",\"project\":{\"lgu\":\"Municipality of San Isidro\",\"name\":\"San Isidro Barangay Road Rehabilitation Program\",\"project_code\":\"PRJ-SI-2026-001\",\"project_id\":\"0f6b6f2e-3c1d-4b8e-9a51-6f0d2b7c9e14\"},\"schema\":\"isla-proof.evidence-package.v1\"}",
+  "canonical_sha256": "b95967142c12a74c23e1c63e83565fbcba9c3daca382773c5ad2f9f5078f7a64"
+}

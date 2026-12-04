@@ -1,0 +1,112 @@
+{
+  "name": "13-document-id-string-order",
+  "description": "document_id is sorted as a string by code point, not as a number: 'doc-10' sorts before 'doc-2', and uppercase before lowercase.",
+  "spec_version": "1.0.0",
+  "input": {
+    "project": {
+      "id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "San Isidro Barangay Road Rehabilitation Program",
+      "lgu_name": "Municipality of San Isidro"
+    },
+    "milestone": null,
+    "documents": [
+      {
+        "id": "doc-2",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "id": "doc-10",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "id": "doc-1",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "id": "Doc-3",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "id": "doc-02",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000005",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ]
+  },
+  "payload": {
+    "schema": "isla-proof.evidence-package.v1",
+    "network": "stellar-testnet",
+    "project": {
+      "project_id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "San Isidro Barangay Road Rehabilitation Program",
+      "lgu": "Municipality of San Isidro"
+    },
+    "milestone": null,
+    "documents": [
+      {
+        "document_id": "Doc-3",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "document_id": "doc-02",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000005",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "document_id": "doc-1",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "document_id": "doc-10",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      },
+      {
+        "document_id": "doc-2",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ],
+    "document_count": 5
+  },
+  "canonical": "{\"document_count\":5,\"documents\":[{\"document_id\":\"Doc-3\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Appropriation Ordinance No. 2026-014\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000004\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"},{\"document_id\":\"doc-02\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Appropriation Ordinance No. 2026-014\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000005\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"},{\"document_id\":\"doc-1\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Appropriation Ordinance No. 2026-014\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000003\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"},{\"document_id\":\"doc-10\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Appropriation Ordinance No. 2026-014\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000002\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"},{\"document_id\":\"doc-2\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Appropriation Ordinance No. 2026-014\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000001\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"}],\"milestone\":null,\"network\":\"stellar-testnet\",\"project\":{\"lgu\":\"Municipality of San Isidro\",\"name\":\"San Isidro Barangay Road Rehabilitation Program\",\"project_code\":\"PRJ-SI-2026-001\",\"project_id\":\"p1\"},\"schema\":\"isla-proof.evidence-package.v1\"}",
+  "canonical_sha256": "e21da881f3e7c192592563df173fc597e0ef218ec13aa6e901edcc2fdabe21b1"
+}

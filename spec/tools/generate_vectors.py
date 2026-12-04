@@ -103,6 +103,30 @@ CASES = [
     case("11-fractional-amount",
          "A fractional amount (centavos).",
          PROJECT, {**MILESTONE, "amount": 1234567.89}, [DOC_A]),
+    case("12-input-order-ignored",
+         "The same documents as 02-milestone-scope in reverse order: documents are sorted "
+         "by document_id, so the commitment equals 02.",
+         PROJECT, MILESTONE, [DOC_B, DOC_A]),
+    case("13-document-id-string-order",
+         "document_id is sorted as a string by code point, not as a number: "
+         "'doc-10' sorts before 'doc-2', and uppercase before lowercase.",
+         PROJECT, None,
+         [{**DOC_A, "id": i, "sha256": f"{n:064x}"}
+          for n, i in enumerate(["doc-2", "doc-10", "doc-1", "Doc-3", "doc-02"], start=1)]),
+    case("14-uuid-identifiers",
+         "Identifiers as TALA stores them in production (UUIDv4 strings) and real SHA-256 digests.",
+         {**PROJECT, "id": "0f6b6f2e-3c1d-4b8e-9a51-6f0d2b7c9e14"},
+         {**MILESTONE, "id": "5a2f7c1e-8b3d-4e6f-a2c9-1d7e3b5f9a08"},
+         [{**DOC_A, "id": "c3e1b2a4-7d6f-4a8b-9c0e-2f1d3b5a7c9e",
+           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+          {**DOC_B, "id": "7b9d1f3a-5c2e-4d8b-8a6f-0e4c2a9b1d7f",
+           "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"}]),
+    case("15-tampered-name",
+         "02-milestone-scope with one document renamed: the commitment changes.",
+         PROJECT, MILESTONE, [{**DOC_A, "name": "[TAMPERED] " + DOC_A["name"]}, DOC_B]),
+    case("16-tampered-file-digest",
+         "02-milestone-scope with a different file behind one document: the commitment changes.",
+         PROJECT, MILESTONE, [{**DOC_A, "sha256": "c" * 64}, DOC_B]),
 ]
 
 
