@@ -1,0 +1,48 @@
+{
+  "name": "08-unicode-not-normalized",
+  "description": "The same visible name in decomposed form (n + U+0303) is a different string from 06's precomposed form, so it gives a different commitment.",
+  "spec_version": "1.0.0",
+  "input": {
+    "project": {
+      "id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "Parañaque Drainage",
+      "lgu_name": "Lungsod ng Parañaque"
+    },
+    "milestone": null,
+    "documents": [
+      {
+        "id": "d1",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ]
+  },
+  "payload": {
+    "schema": "isla-proof.evidence-package.v1",
+    "network": "stellar-testnet",
+    "project": {
+      "project_id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "Parañaque Drainage",
+      "lgu": "Lungsod ng Parañaque"
+    },
+    "milestone": null,
+    "documents": [
+      {
+        "document_id": "d1",
+        "name": "Appropriation Ordinance No. 2026-014",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ],
+    "document_count": 1
+  },
+  "canonical": "{\"document_count\":1,\"documents\":[{\"document_id\":\"d1\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Appropriation Ordinance No. 2026-014\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"}],\"milestone\":null,\"network\":\"stellar-testnet\",\"project\":{\"lgu\":\"Lungsod ng Parañaque\",\"name\":\"Parañaque Drainage\",\"project_code\":\"PRJ-SI-2026-001\",\"project_id\":\"p1\"},\"schema\":\"isla-proof.evidence-package.v1\"}",
+  "canonical_sha256": "7436582205e282495b758e6992404df181e87a506704920f084f6494709634a5"
+}

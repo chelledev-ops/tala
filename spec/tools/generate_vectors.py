@@ -76,6 +76,23 @@ CASES = [
          [{**DOC_A, "storage_path": "tala/evidence/p1/x.pdf", "original_filename": "ordinance.pdf",
            "content_type": "application/pdf", "size": 48213},
           {**DOC_B, "is_demo": True, "stellar_status": "Attested"}]),
+    case("06-non-ascii",
+         "Non-ASCII text is written as UTF-8, not escaped: Filipino place names, "
+         "an en dash, a peso sign, U+2028 and a character outside the BMP.",
+         {**PROJECT, "name": "Parañaque–Las Piñas Drainage ₱ Upgrade",
+          "lgu_name": "Lungsod ng Parañaque"},
+         {**MILESTONE, "responsible_office": "Tanggapan ng Punong Bayan (Mayor's Office)"},
+         [{**DOC_A, "name": "Kontrata \U0001F4C4 sa Pagpapagawa"}]),
+    case("07-escapes",
+         "Quotes, backslashes and control characters are escaped; '/' and U+007F are not.",
+         {**PROJECT, "name": 'Road "C-5" Extension \\ Phase 2/3'},
+         {**MILESTONE, "title": "Line one\nLine two\tTabbed\r\b\f"},
+         [{**DOC_A, "name": "Escape \x1b and NUL \x00 and DEL \x7f"}]),
+    case("08-unicode-not-normalized",
+         "The same visible name in decomposed form (n + U+0303) is a different string "
+         "from 06's precomposed form, so it gives a different commitment.",
+         {**PROJECT, "name": "Parañaque Drainage", "lgu_name": "Lungsod ng Parañaque"},
+         None, [DOC_A]),
 ]
 
 

@@ -1,0 +1,66 @@
+{
+  "name": "06-non-ascii",
+  "description": "Non-ASCII text is written as UTF-8, not escaped: Filipino place names, an en dash, a peso sign, U+2028 and a character outside the BMP.",
+  "spec_version": "1.0.0",
+  "input": {
+    "project": {
+      "id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "Parañaque–Las Piñas Drainage ₱ Upgrade",
+      "lgu_name": "Lungsod ng Parañaque"
+    },
+    "milestone": {
+      "id": "m1",
+      "event": "Budget Approved",
+      "title": "Budget Approved",
+      "date": "2026-01-15",
+      "responsible_office": "Tanggapan ng Punong Bayan (Mayor's Office)",
+      "amount": 50000000,
+      "status": "Completed",
+      "verification_status": "Approved"
+    },
+    "documents": [
+      {
+        "id": "d1",
+        "name": "Kontrata 📄 sa Pagpapagawa",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ]
+  },
+  "payload": {
+    "schema": "isla-proof.evidence-package.v1",
+    "network": "stellar-testnet",
+    "project": {
+      "project_id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "Parañaque–Las Piñas Drainage ₱ Upgrade",
+      "lgu": "Lungsod ng Parañaque"
+    },
+    "milestone": {
+      "milestone_id": "m1",
+      "event": "Budget Approved",
+      "title": "Budget Approved",
+      "date": "2026-01-15",
+      "responsible_office": "Tanggapan ng Punong Bayan (Mayor's Office)",
+      "amount": 50000000,
+      "status": "Completed",
+      "approval_status": "Approved"
+    },
+    "documents": [
+      {
+        "document_id": "d1",
+        "name": "Kontrata 📄 sa Pagpapagawa",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ],
+    "document_count": 1
+  },
+  "canonical": "{\"document_count\":1,\"documents\":[{\"document_id\":\"d1\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Kontrata 📄 sa Pagpapagawa\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"}],\"milestone\":{\"amount\":50000000,\"approval_status\":\"Approved\",\"date\":\"2026-01-15\",\"event\":\"Budget Approved\",\"milestone_id\":\"m1\",\"responsible_office\":\"Tanggapan ng Punong Bayan (Mayor's Office)\",\"status\":\"Completed\",\"title\":\"Budget Approved\"},\"network\":\"stellar-testnet\",\"project\":{\"lgu\":\"Lungsod ng Parañaque\",\"name\":\"Parañaque–Las Piñas Drainage ₱ Upgrade\",\"project_code\":\"PRJ-SI-2026-001\",\"project_id\":\"p1\"},\"schema\":\"isla-proof.evidence-package.v1\"}",
+  "canonical_sha256": "11f1b8cf36657d811148314843d2d7df6b2e8c2d112b357d79a5725a6cda98ba"
+}

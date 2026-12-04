@@ -1,0 +1,66 @@
+{
+  "name": "07-escapes",
+  "description": "Quotes, backslashes and control characters are escaped; '/' and U+007F are not.",
+  "spec_version": "1.0.0",
+  "input": {
+    "project": {
+      "id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "Road \"C-5\" Extension \\ Phase 2/3",
+      "lgu_name": "Municipality of San Isidro"
+    },
+    "milestone": {
+      "id": "m1",
+      "event": "Budget Approved",
+      "title": "Line one\nLine two\tTabbed\r\b\f",
+      "date": "2026-01-15",
+      "responsible_office": "Sangguniang Bayan",
+      "amount": 50000000,
+      "status": "Completed",
+      "verification_status": "Approved"
+    },
+    "documents": [
+      {
+        "id": "d1",
+        "name": "Escape \u001b and NUL \u0000 and DEL ",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ]
+  },
+  "payload": {
+    "schema": "isla-proof.evidence-package.v1",
+    "network": "stellar-testnet",
+    "project": {
+      "project_id": "p1",
+      "project_code": "PRJ-SI-2026-001",
+      "name": "Road \"C-5\" Extension \\ Phase 2/3",
+      "lgu": "Municipality of San Isidro"
+    },
+    "milestone": {
+      "milestone_id": "m1",
+      "event": "Budget Approved",
+      "title": "Line one\nLine two\tTabbed\r\b\f",
+      "date": "2026-01-15",
+      "responsible_office": "Sangguniang Bayan",
+      "amount": 50000000,
+      "status": "Completed",
+      "approval_status": "Approved"
+    },
+    "documents": [
+      {
+        "document_id": "d1",
+        "name": "Escape \u001b and NUL \u0000 and DEL ",
+        "document_type": "Appropriation Ordinance",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uploaded_date": "2026-01-15",
+        "status": "Approved"
+      }
+    ],
+    "document_count": 1
+  },
+  "canonical": "{\"document_count\":1,\"documents\":[{\"document_id\":\"d1\",\"document_type\":\"Appropriation Ordinance\",\"name\":\"Escape \\u001b and NUL \\u0000 and DEL \",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"Approved\",\"uploaded_date\":\"2026-01-15\"}],\"milestone\":{\"amount\":50000000,\"approval_status\":\"Approved\",\"date\":\"2026-01-15\",\"event\":\"Budget Approved\",\"milestone_id\":\"m1\",\"responsible_office\":\"Sangguniang Bayan\",\"status\":\"Completed\",\"title\":\"Line one\\nLine two\\tTabbed\\r\\b\\f\"},\"network\":\"stellar-testnet\",\"project\":{\"lgu\":\"Municipality of San Isidro\",\"name\":\"Road \\\"C-5\\\" Extension \\\\ Phase 2/3\",\"project_code\":\"PRJ-SI-2026-001\",\"project_id\":\"p1\"},\"schema\":\"isla-proof.evidence-package.v1\"}",
+  "canonical_sha256": "1890adbd968f14a0a2c9086e836aa41cb4ab0174cb1ace6600727b6c44f363e7"
+}
