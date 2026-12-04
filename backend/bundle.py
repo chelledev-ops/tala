@@ -180,6 +180,66 @@ def write_zip(root: str, entries: dict[str, bytes]) -> bytes:
     return out.getvalue()
 
 
+VERIFIER_PATH = "verify.py"
+README_PATH = "README.txt"
+
+
+def verifier_source() -> bytes:
+    """The standalone verifier shipped in every bundle (bundle_verify.py), with LF line endings."""
+    from pathlib import Path
+
+    return (Path(__file__).with_name("bundle_verify.py").read_bytes()).replace(b"\r\n", b"\n")
+
+
+def readme(index: dict) -> bytes:
+    """Plain-text instructions for whoever receives the bundle."""
+    pkg = index["package"]
+    stellar = index["stellar"]
+    lines = [
+        f"TALA evidence bundle: {pkg['package_code']}",
+        "",
+        "This folder holds an evidence package exported from TALA, with everything",
+        "needed to check it without TALA's servers:",
+        "",
+        "  manifest.json  the canonical manifest; its SHA-256 is the package's commitment",
+        "  bundle.json    package details, document digests and the Stellar reference",
+        "  documents/     the evidence files that were available for export",
+        "  SHA256SUMS     the SHA-256 of every file above",
+        "  verify.py      a verifier that needs only Python 3.8 or later",
+        "",
+        "To check it:",
+        "",
+        "  python verify.py            offline checks",
+        "  python verify.py --online   also confirm the commitment on Stellar Testnet",
+        "",
+        "or, without Python: sha256sum -c SHA256SUMS, then compare the SHA-256 of",
+        "manifest.json with the commitment recorded on Stellar.",
+        "",
+        f"Commitment (SHA-256 of manifest.json): {index['manifest']['sha256']}",
+    ]
+    if stellar:
+        lines += [
+            f"Stellar Testnet transaction: {stellar['tx_hash']}",
+            f"  {stellar.get('explorer_url') or ''}".rstrip(),
+        ]
+        if stellar.get("contract_id"):
+            lines.append(f"Attestation contract: {stellar['contract_id']}")
+    else:
+        lines.append("This package had not been attested on Stellar when it was exported.")
+    lines += [
+        "",
+        "A match shows the package is unchanged since it was attested. It does not show",
+        "that the information in it is true, complete or legally sufficient.",
+        "",
+        "The documents may contain sensitive information. Share this bundle only with",
+        "people who are authorized to see them.",
+        "",
+        "Format: spec/bundle/v1.md and spec/canonicalization/v1.md at",
+        "https://github.com/chelledev-ops/tala (MIT License).",
+    ]
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
 def build_bundle(package: dict, project: dict, milestone: dict | None, documents: list[dict],
                  files: dict[str, bytes | None], exported_by: dict, exported_at: str) -> tuple[bytes, dict]:
     """Return (ZIP bytes, bundle.json contents) for a package."""
@@ -189,6 +249,8 @@ def build_bundle(package: dict, project: dict, milestone: dict | None, documents
     entries = {
         MANIFEST_PATH: manifest,
         INDEX_PATH: (json.dumps(index, indent=2, ensure_ascii=False) + "\n").encode("utf-8"),
+        VERIFIER_PATH: verifier_source(),
+        README_PATH: readme(index),
     }
     for doc in index["documents"]:
         if doc["file"]:

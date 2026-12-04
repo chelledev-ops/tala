@@ -29,7 +29,8 @@ def test_bundle_layout():
     root = "tala-bundle-PKG-2026-001/"
     assert all(n.startswith(root) for n in names)
     assert [n[len(root):] for n in names] == [
-        "SHA256SUMS", "bundle.json", "documents/d1.pdf", "documents/d2.png", "manifest.json",
+        "README.txt", "SHA256SUMS", "bundle.json", "documents/d1.pdf", "documents/d2.png",
+        "manifest.json", "verify.py",
     ]
 
 
@@ -127,3 +128,28 @@ def test_safe_paths():
     assert bundle.document_path({"id": "d9", "original_filename": "x.tar.gz"}) == "documents/d9.gz"
     assert bundle.document_path({"id": "d9", "original_filename": "x.p hp"}) == "documents/d9"
     assert bundle.document_path({"id": "d9"}) == "documents/d9"
+
+
+def test_bundle_ships_the_verifier_and_instructions():
+    data, index = _build()
+    entries = _entries(data)
+    root = "tala-bundle-PKG-2026-001/"
+    assert entries[root + "verify.py"] == bundle.verifier_source()
+    assert b"\r\n" not in entries[root + "verify.py"]
+    text = entries[root + "README.txt"].decode()
+    assert index["manifest"]["sha256"] in text
+    assert index["stellar"]["tx_hash"] in text
+    assert "python verify.py --online" in text
+
+
+def test_shipped_verifier_runs_inside_the_extracted_bundle(tmp_path):
+    import subprocess
+    import sys
+
+    data, _ = _build()
+    with zipfile.ZipFile(io.BytesIO(data)) as zf:
+        zf.extractall(tmp_path)
+    folder = tmp_path / "tala-bundle-PKG-2026-001"
+    run = subprocess.run([sys.executable, str(folder / "verify.py")], capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Result: VERIFIED" in run.stdout
