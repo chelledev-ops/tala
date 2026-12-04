@@ -1,0 +1,87 @@
+{
+  "format": "tala.evidence-bundle.v1",
+  "format_version": "1.0.0",
+  "canonicalization": {
+    "spec": "https://github.com/chelledev-ops/tala/blob/main/spec/canonicalization/v1.md",
+    "version": "1.0.0",
+    "schema": "isla-proof.evidence-package.v1"
+  },
+  "package": {
+    "package_id": "example-package",
+    "package_code": "PKG-EXAMPLE-001",
+    "project_id": "example-project",
+    "milestone_id": "example-milestone",
+    "scope": "milestone",
+    "status": "Attested",
+    "created_at": "2026-02-11T08:00:00+00:00"
+  },
+  "manifest": {
+    "path": "manifest.json",
+    "sha256": "b964fbd2e8e1d1fb7314977b9a2074440a9dfbca5cec78d4611f4435ebf11823",
+    "size": 1185
+  },
+  "commitment": {
+    "recomputed": "b964fbd2e8e1d1fb7314977b9a2074440a9dfbca5cec78d4611f4435ebf11823",
+    "recorded": "b964fbd2e8e1d1fb7314977b9a2074440a9dfbca5cec78d4611f4435ebf11823",
+    "matches": true
+  },
+  "stellar": {
+    "network": "testnet",
+    "network_passphrase": "Test SDF Network ; September 2015",
+    "method": "soroban",
+    "tx_hash": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+    "ledger": 1000000,
+    "commitment": "b964fbd2e8e1d1fb7314977b9a2074440a9dfbca5cec78d4611f4435ebf11823",
+    "attested_at": "2026-02-11T08:05:00+00:00",
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+    "horizon_url": "https://horizon-testnet.stellar.org/transactions/0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+    "contract_id": "CAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQC526",
+    "contract_url": "https://stellar.expert/explorer/testnet/contract/CAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQC526"
+  },
+  "documents": [
+    {
+      "document_id": "example-doc-1",
+      "name": "Appropriation Ordinance No. 2026-014",
+      "document_type": "Appropriation Ordinance",
+      "sha256": "9d6aea8d5b3d1515165ef10715478759138354ad69e9296a891b6b3acab68606",
+      "file_status": "included",
+      "file": {
+        "path": "documents/example-doc-1.txt",
+        "sha256": "9d6aea8d5b3d1515165ef10715478759138354ad69e9296a891b6b3acab68606",
+        "size": 57,
+        "content_type": "text/plain",
+        "original_filename": "ordinance.txt"
+      }
+    },
+    {
+      "document_id": "example-doc-2",
+      "name": "Notice of Award",
+      "document_type": "Notice of Award",
+      "sha256": "9836968f392466b1ddc4a9f1636c10f5108da56b5efc2ce86ef8c70dec51793b",
+      "file_status": "included",
+      "file": {
+        "path": "documents/example-doc-2.txt",
+        "sha256": "9836968f392466b1ddc4a9f1636c10f5108da56b5efc2ce86ef8c70dec51793b",
+        "size": 66,
+        "content_type": "text/plain",
+        "original_filename": "notice-of-award.txt"
+      }
+    },
+    {
+      "document_id": "example-doc-3",
+      "name": "Site inspection report",
+      "document_type": "Inspection Report",
+      "sha256": "5d41402abc4b2a76b9719d911017c5925d41402abc4b2a76b9719d911017c592",
+      "file_status": "not_stored",
+      "file": null
+    }
+  ],
+  "export": {
+    "exported_at": "2026-12-04T00:00:00+00:00",
+    "exported_by": {
+      "email": "auditor@example.gov.ph",
+      "role": "Auditor"
+    },
+    "exporter": "TALA"
+  }
+}

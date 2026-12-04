@@ -112,3 +112,15 @@ def test_spec_index_lists_every_spec():
     index = (SPEC / "README.md").read_text(encoding="utf-8")
     for doc in sorted(SPEC.glob("*/v*.md")):
         assert f"({doc.parent.name}/{doc.name})" in index
+
+
+def test_example_bundle_is_up_to_date_and_verifies():
+    result = subprocess.run(
+        [sys.executable, str(SPEC / "tools" / "generate_example_bundle.py"), "--check"],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    folder = SPEC / "bundle" / "example" / "tala-bundle-PKG-EXAMPLE-001"
+    run = subprocess.run([sys.executable, str(folder / "verify.py")], capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Result: VERIFIED" in run.stdout

@@ -50,6 +50,11 @@ jobs:
           done
       - name: Bundle verifier compiles on the minimum Python
         run: python -m py_compile backend/bundle_verify.py
+      - name: Example bundle verifies with its own verify.py and with sha256sum
+        working-directory: spec/bundle/example/tala-bundle-PKG-EXAMPLE-001
+        run: |
+          python verify.py
+          sha256sum -c SHA256SUMS
 
   frontend:
     name: Frontend (build)
