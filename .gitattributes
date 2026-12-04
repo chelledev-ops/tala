@@ -1,0 +1,2 @@
+# Specs and test vectors are byte-exact: never convert their line endings.
+spec/** -text
