@@ -149,3 +149,11 @@ def test_unreadable_files_are_marked_not_fatal(db, client, monkeypatch):
     by_id = {d["document_id"]: d for d in index["documents"]}
     assert by_id["d1"]["file_status"] == "unavailable"
     assert by_id["d2"]["file_status"] == "included"
+
+
+def test_browsers_can_read_the_bundle_file_name(db, client):
+    origin = os.environ.get("CORS_ORIGINS", "*").split(",")[0]
+    origin = "http://localhost:3000" if origin == "*" else origin
+    res = client.get("/api/packages/pkg-1/bundle",
+                     headers={**_token(server.ROLE_ADMIN), "Origin": origin})
+    assert "content-disposition" in res.headers.get("access-control-expose-headers", "").lower()
