@@ -1,0 +1,111 @@
+{
+  "study": "TALA evidence package verification study",
+  "network": "stellar-testnet",
+  "api": "https://talaapp.ph/api",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "finalizers": {
+    "F01": "The LGU Administrator account that created and attested every package below. Only that role can attest (POST /api/packages/{id}/attest). Whoever holds or held it is F01 and may not take part."
+  },
+  "min_independent_attempts": 10,
+  "packages": [
+    {
+      "package_code": "PKG-2026-001",
+      "package_id": "94109fb8-b62f-4ba3-9560-529757152f5e",
+      "project_id": "a5c0d98c-c270-4aac-8c95-20640ec8334b",
+      "tx_hash": "3d5bdb54df68115914d746b0bf73ed9ef9e1c3ecfe6ed5de5f89e3c3b1d6aa3b",
+      "ledger": 4981444,
+      "attested_at": "2026-10-02T08:46:47.493753+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    },
+    {
+      "package_code": "PKG-2026-002",
+      "package_id": "62cb44bb-ac0a-449d-8b49-ffaa2c0a66b7",
+      "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+      "tx_hash": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+      "ledger": 4981445,
+      "attested_at": "2026-10-02T08:46:52.493242+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    },
+    {
+      "package_code": "PKG-2026-003",
+      "package_id": "47e03acd-470a-4065-a095-046e02618ca0",
+      "project_id": "a58fb34b-317a-4b74-8cf1-e2e89273b284",
+      "tx_hash": "f760335db8a85e0ae1fe92b576ecc659c23b006d26f6220e3fd4e9ddd3fc63e7",
+      "ledger": 4981446,
+      "attested_at": "2026-10-02T08:46:57.493506+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    },
+    {
+      "package_code": "PKG-2026-004",
+      "package_id": "113deca5-a79a-40c4-b6cb-923dfaed725b",
+      "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+      "tx_hash": "8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f",
+      "ledger": 4981447,
+      "attested_at": "2026-10-02T08:47:02.325905+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    },
+    {
+      "package_code": "PKG-2026-008",
+      "package_id": "fe0172fb-a1f6-418c-8338-a49f0c9355ea",
+      "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+      "tx_hash": "3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e",
+      "ledger": 4981556,
+      "attested_at": "2026-10-02T08:56:07.327289+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    },
+    {
+      "package_code": "PKG-2026-009",
+      "package_id": "63ecefa9-ccf6-47a2-b456-07fd99c612c6",
+      "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+      "tx_hash": "3cc47c9797e81583ad5dfa227ff3002fdc00097d9813156227621b851afac592",
+      "ledger": 4982541,
+      "attested_at": "2026-10-02T10:18:12.492716+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    },
+    {
+      "package_code": "PKG-2026-010",
+      "package_id": "91aa4e76-1fcc-4d9f-9427-a30df82d5285",
+      "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+      "tx_hash": "861125fea7c2b3f2c6ede0fe747300af34c560f611457d70cc9bff953e343c64",
+      "ledger": 5033895,
+      "attested_at": "2026-10-05T09:37:42.491535+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    },
+    {
+      "package_code": "PKG-2026-010",
+      "package_id": "9526e7da-ba41-4540-8f23-6e36798506e5",
+      "project_id": "a5c0d98c-c270-4aac-8c95-20640ec8334b",
+      "tx_hash": "02fa6facb5283af17f96d08f9f3880d46679bf17e53fb9ebc9ae34c3b5538559",
+      "ledger": 5033536,
+      "attested_at": "2026-10-05T09:07:47.330421+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    },
+    {
+      "package_code": "PKG-2026-011",
+      "package_id": "3e24889a-c8e4-4a5a-ab19-81b86c0c4fe1",
+      "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+      "tx_hash": "61089457eff1d39f626244a829c9426276ebe40beec7b98aca848f221090df18",
+      "ledger": 5034238,
+      "attested_at": "2026-10-05T10:06:17.325561+00:00",
+      "finalized_by": [
+        "F01"
+      ]
+    }
+  ]
+}
