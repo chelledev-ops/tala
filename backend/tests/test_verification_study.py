@@ -143,3 +143,33 @@ def test_snapshot_digest_ignores_sources_and_key_order():
     a = _snapshot()
     b = {"sources": [{"url": "x"}], "project_record": project_record(), "package": package()}
     assert vs.snapshot_digest(a) == vs.snapshot_digest(b)
+
+
+# ---- storage ----
+
+def test_attempts_round_trip_through_a_folder(tmp_path):
+    a = _run()
+    b = _run(modification="document_name")
+    for r in (b, a):
+        vs.save_attempt(r, tmp_path)
+    records, rejected = vs.load_attempts(tmp_path)
+    assert rejected == {}
+    assert {r["attempt_id"] for r in records} == {a["attempt_id"], b["attempt_id"]}
+
+
+def test_file_names_identify_the_attempt(tmp_path):
+    record = _run(modification="document_digest")
+    name = vs.attempt_filename(record)
+    assert name.startswith(record["started_at"][:10] + "-P01-PKG-2026-002-document_digest-")
+
+
+def test_broken_or_inconsistent_records_are_rejected(tmp_path):
+    good = _run()
+    vs.save_attempt(good, tmp_path)
+    (tmp_path / "junk.json").write_text("{not json")
+    forged = dict(good, attempt_id="forged", as_expected=False)
+    (tmp_path / "forged.json").write_text(__import__("json").dumps(forged))
+    records, rejected = vs.load_attempts(tmp_path)
+    assert [r["attempt_id"] for r in records] == [good["attempt_id"]]
+    assert set(rejected) == {"junk.json", "forged.json"}
+    assert "as_expected does not follow" in rejected["forged.json"][0]

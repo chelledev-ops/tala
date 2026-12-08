@@ -199,3 +199,62 @@ def run_attempt(snapshot: dict, participant: dict, *, finalized_by: list[str],
     record["exceptions"] = exceptions
     record["duration_ms"] = round((clock() - t0) * 1000)
     return record
+
+
+# ---------- Storing attempts ----------
+
+REQUIRED_KEYS = ("format", "attempt_id", "started_at", "participant", "package", "snapshot",
+                 "expected", "outcome", "as_expected", "transaction", "reconstruction",
+                 "environment", "exceptions")
+
+
+def attempt_filename(record: dict) -> str:
+    """<date>-<participant>-<package code>-<short id>.json, sortable by time."""
+    day = record["started_at"][:10]
+    code = (record["package"].get("package_code") or "package").replace("/", "-")
+    suffix = "-" + record["modification"]["key"] if record.get("modification") else ""
+    return f"{day}-{record['participant']['id']}-{code}{suffix}-{record['attempt_id'][:8]}.json"
+
+
+def save_attempt(record: dict, directory) -> str:
+    from pathlib import Path
+    folder = Path(directory)
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / attempt_filename(record)
+    path.write_bytes((json.dumps(record, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+    return str(path)
+
+
+def validate_attempt(record: dict) -> list[str]:
+    """Problems that make a record unusable in the study report (empty if none)."""
+    problems = [f"missing {k}" for k in REQUIRED_KEYS if k not in record]
+    if problems:
+        return problems
+    if record["format"] != RECORD_FORMAT:
+        problems.append(f"format is {record['format']!r}")
+    if record["outcome"] not in OUTCOMES:
+        problems.append(f"unknown outcome {record['outcome']!r}")
+    if record["as_expected"] != (record["outcome"] == record["expected"]):
+        problems.append("as_expected does not follow from outcome and expected")
+    if record["participant"].get("counts_as_independent") and not record["participant"].get("did_not_finalize"):
+        problems.append("counted as independent without confirming the participant did not finalize")
+    return problems
+
+
+def load_attempts(directory) -> tuple[list[dict], dict[str, list[str]]]:
+    """Read every attempt record in a folder. Returns (valid records, {file: problems})."""
+    from pathlib import Path
+    records, rejected = [], {}
+    for path in sorted(Path(directory).glob("*.json")):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            rejected[path.name] = [f"not JSON: {exc}"]
+            continue
+        problems = validate_attempt(record)
+        if problems:
+            rejected[path.name] = problems
+        else:
+            records.append(record)
+    records.sort(key=lambda r: (r["started_at"], r["attempt_id"]))
+    return records, rejected
