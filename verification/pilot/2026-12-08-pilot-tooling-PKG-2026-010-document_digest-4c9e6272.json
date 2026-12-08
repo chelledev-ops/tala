@@ -1,0 +1,73 @@
+{
+  "format": "tala.verification-attempt.v1",
+  "attempt_id": "4c9e6272-34dc-4d1d-b3c6-bec97b224136",
+  "started_at": "2026-12-08T06:26:49+00:00",
+  "participant": {
+    "id": "pilot-tooling",
+    "role": "pilot",
+    "did_not_finalize": false,
+    "counts_as_independent": false
+  },
+  "package": {
+    "package_id": "9526e7da-ba41-4540-8f23-6e36798506e5",
+    "package_code": "PKG-2026-010",
+    "project_id": "a5c0d98c-c270-4aac-8c95-20640ec8334b",
+    "document_count": 2
+  },
+  "snapshot": {
+    "sha256": "2c4e4c07d913e8b479df98d03009f51740b5d1e4a5f1e42894d11b40405515fa",
+    "sources": [
+      {
+        "bytes": 10910,
+        "fetched_at": "2026-12-08T06:26:19+00:00",
+        "sha256": "8306dea2e75837a06ab85665aaefbff651f2fa3dda71b4caea148cab78aa1b10",
+        "url": "https://talaapp.ph/api/packages"
+      },
+      {
+        "bytes": 11032,
+        "fetched_at": "2026-12-08T06:26:19+00:00",
+        "sha256": "57e5985fd0da900f3a168e3de8a61d2071b685d092dd82e4239d986b75402d27",
+        "url": "https://talaapp.ph/api/projects/a5c0d98c-c270-4aac-8c95-20640ec8334b"
+      }
+    ]
+  },
+  "modification": {
+    "key": "document_digest",
+    "description": "Change one hex digit of the first document's SHA-256, as if its file had been replaced."
+  },
+  "expected": "MISMATCH",
+  "transaction": {
+    "tx_hash": "02fa6facb5283af17f96d08f9f3880d46679bf17e53fb9ebc9ae34c3b5538559",
+    "ledger": 5033536,
+    "horizon": "https://horizon-testnet.stellar.org",
+    "successful": true,
+    "created_at": "2026-10-05T09:07:47Z",
+    "source_account": "GBAHLRQKE5MD2QL3IHTGTI3T7KZSRLEVHGQ7CXKMHVIZO4NUQ5B4FLEB",
+    "method": "memo",
+    "onchain_commitment": "bb76378ce42eccb71c47ba50e0430482c89bfb8b09b6017291c9012e62fbb3dd",
+    "contract_id": null,
+    "horizon_url": "https://horizon-testnet.stellar.org/transactions/02fa6facb5283af17f96d08f9f3880d46679bf17e53fb9ebc9ae34c3b5538559",
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/02fa6facb5283af17f96d08f9f3880d46679bf17e53fb9ebc9ae34c3b5538559"
+  },
+  "environment": {
+    "python": "3.14.0",
+    "implementation": "CPython",
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "stellar_sdk": "12.2.0",
+    "byteorder": "little"
+  },
+  "notes": "Pilot run by the tooling author to check the procedure; not an independent attempt.",
+  "reconstruction": {
+    "commitment": "4a8b3f524f6c5da7783481c1abc2e7f0d9e738f5c6bded65e539b9b4ac399dc5",
+    "reference_commitment": "4a8b3f524f6c5da7783481c1abc2e7f0d9e738f5c6bded65e539b9b4ac399dc5",
+    "implementations_agree": true,
+    "canonical_bytes": 848,
+    "missing_document_ids": []
+  },
+  "outcome": "MISMATCH",
+  "as_expected": true,
+  "exceptions": [],
+  "duration_ms": 1443
+}

@@ -1,0 +1,75 @@
+{
+  "format": "tala.verification-attempt.v1",
+  "attempt_id": "4d6a986b-448f-4c48-82b9-6a2fc7dfaf79",
+  "started_at": "2026-12-08T06:26:38+00:00",
+  "participant": {
+    "id": "pilot-tooling",
+    "role": "pilot",
+    "did_not_finalize": false,
+    "counts_as_independent": false
+  },
+  "package": {
+    "package_id": "63ecefa9-ccf6-47a2-b456-07fd99c612c6",
+    "package_code": "PKG-2026-009",
+    "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+    "document_count": 3
+  },
+  "snapshot": {
+    "sha256": "5d5e5b653ed146a8d0613ca0511a9a20bbc1e3845ad15020524ceaa14265307d",
+    "sources": [
+      {
+        "bytes": 10910,
+        "fetched_at": "2026-12-08T06:26:17+00:00",
+        "sha256": "8306dea2e75837a06ab85665aaefbff651f2fa3dda71b4caea148cab78aa1b10",
+        "url": "https://talaapp.ph/api/packages"
+      },
+      {
+        "bytes": 5529,
+        "fetched_at": "2026-12-08T06:26:17+00:00",
+        "sha256": "b8e1d15569cf424bbf51c26a5e79794998e6c7f6f3455540b74f343cbeb673e2",
+        "url": "https://talaapp.ph/api/projects/a43b07a7-c106-49c2-aa36-50a759db278b"
+      }
+    ]
+  },
+  "modification": null,
+  "expected": "MATCH",
+  "transaction": {
+    "tx_hash": "3cc47c9797e81583ad5dfa227ff3002fdc00097d9813156227621b851afac592",
+    "ledger": 4982541,
+    "horizon": "https://horizon-testnet.stellar.org",
+    "successful": true,
+    "created_at": "2026-10-02T10:18:12Z",
+    "source_account": "GBAHLRQKE5MD2QL3IHTGTI3T7KZSRLEVHGQ7CXKMHVIZO4NUQ5B4FLEB",
+    "method": "memo",
+    "onchain_commitment": "eca919d3755cb1a8314729f4dbd1db5afd7dfbab6a294d10199d7d43b2727abe",
+    "contract_id": null,
+    "horizon_url": "https://horizon-testnet.stellar.org/transactions/3cc47c9797e81583ad5dfa227ff3002fdc00097d9813156227621b851afac592",
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/3cc47c9797e81583ad5dfa227ff3002fdc00097d9813156227621b851afac592"
+  },
+  "environment": {
+    "python": "3.14.0",
+    "implementation": "CPython",
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "stellar_sdk": "12.2.0",
+    "byteorder": "little"
+  },
+  "notes": "Pilot run by the tooling author to check the procedure; not an independent attempt.",
+  "reconstruction": {
+    "commitment": null,
+    "reference_commitment": null,
+    "implementations_agree": false,
+    "canonical_bytes": null,
+    "missing_document_ids": [
+      "79026483-05a9-4db3-990c-2f9042cbdf46",
+      "975d6a59-3f56-4938-b15c-f93f0f695c57"
+    ]
+  },
+  "outcome": "NOT_RECONSTRUCTABLE",
+  "as_expected": false,
+  "exceptions": [
+    "missing 2 of 3 document records"
+  ],
+  "duration_ms": 1424
+}
