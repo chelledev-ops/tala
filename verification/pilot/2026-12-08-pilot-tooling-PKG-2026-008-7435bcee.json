@@ -1,0 +1,70 @@
+{
+  "format": "tala.verification-attempt.v1",
+  "attempt_id": "7435bcee-f805-4893-9dc1-baaaa8f5de8d",
+  "started_at": "2026-12-08T06:28:31+00:00",
+  "participant": {
+    "id": "pilot-tooling",
+    "role": "pilot",
+    "did_not_finalize": false,
+    "counts_as_independent": false
+  },
+  "package": {
+    "package_id": "fe0172fb-a1f6-418c-8338-a49f0c9355ea",
+    "package_code": "PKG-2026-008",
+    "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+    "document_count": 1
+  },
+  "snapshot": {
+    "sha256": "fce101a470af6b2a606807b09ffd91d808856109a138b52723714410a3173044",
+    "sources": [
+      {
+        "bytes": 10910,
+        "fetched_at": "2026-12-08T06:28:30+00:00",
+        "sha256": "8306dea2e75837a06ab85665aaefbff651f2fa3dda71b4caea148cab78aa1b10",
+        "url": "https://talaapp.ph/api/packages"
+      },
+      {
+        "bytes": 5529,
+        "fetched_at": "2026-12-08T06:28:30+00:00",
+        "sha256": "b8e1d15569cf424bbf51c26a5e79794998e6c7f6f3455540b74f343cbeb673e2",
+        "url": "https://talaapp.ph/api/projects/a43b07a7-c106-49c2-aa36-50a759db278b"
+      }
+    ]
+  },
+  "modification": null,
+  "expected": "MATCH",
+  "transaction": {
+    "tx_hash": "3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e",
+    "ledger": 4981556,
+    "horizon": "https://horizon-testnet.stellar.org",
+    "successful": true,
+    "created_at": "2026-10-02T08:56:07Z",
+    "source_account": "GBAHLRQKE5MD2QL3IHTGTI3T7KZSRLEVHGQ7CXKMHVIZO4NUQ5B4FLEB",
+    "method": "memo",
+    "onchain_commitment": "5967a8276078ba48d6b2ad240d786eb65b3ca9e0cc97a464447fcd4345c8a895",
+    "contract_id": null,
+    "horizon_url": "https://horizon-testnet.stellar.org/transactions/3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e",
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e"
+  },
+  "environment": {
+    "python": "3.14.0",
+    "implementation": "CPython",
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "stellar_sdk": "12.2.0",
+    "byteorder": "little"
+  },
+  "notes": "Second pilot pass from a fresh snapshot, to check the records and hash are stable between fetches.",
+  "reconstruction": {
+    "commitment": "5967a8276078ba48d6b2ad240d786eb65b3ca9e0cc97a464447fcd4345c8a895",
+    "reference_commitment": "5967a8276078ba48d6b2ad240d786eb65b3ca9e0cc97a464447fcd4345c8a895",
+    "implementations_agree": true,
+    "canonical_bytes": 546,
+    "missing_document_ids": []
+  },
+  "outcome": "MATCH",
+  "as_expected": true,
+  "exceptions": [],
+  "duration_ms": 2061
+}
