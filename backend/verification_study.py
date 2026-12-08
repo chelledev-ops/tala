@@ -83,3 +83,37 @@ def snapshot_digest(snapshot: dict) -> str:
 
 def _utcnow() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+# ---------- Participants and independence ----------
+
+ROLES = ("reviewer", "auditor", "validation_participant", "pilot")
+
+
+class IndependenceError(ValueError):
+    """The participant finalized the package, so their attempt would not be independent."""
+
+
+def check_participant(participant: dict, finalized_by: list[str]) -> dict:
+    """Validate who is making the attempt, and that they did not finalize the package.
+
+    `participant` is {"id", "role", "did_not_finalize"}. The id is a pseudonym
+    (P01, P02, ...) from the study's roster, never a name or e-mail.
+    `finalized_by` lists the pseudonyms of whoever created or attested the
+    package. Pilot runs (role "pilot") check the tooling and never count
+    towards the study's independent attempts.
+    """
+    pid = (participant.get("id") or "").strip()
+    role = participant.get("role")
+    if not pid:
+        raise ValueError("participant id is required")
+    if "@" in pid or " " in pid:
+        raise ValueError("participant id must be a pseudonym such as P01, not a name or e-mail")
+    if role not in ROLES:
+        raise ValueError(f"participant role must be one of {', '.join(ROLES)}")
+    if pid in finalized_by:
+        raise IndependenceError(f"{pid} finalized this package and cannot verify it")
+    if role != "pilot" and participant.get("did_not_finalize") is not True:
+        raise IndependenceError(f"{pid} has not confirmed they did not finalize this package")
+    return {"id": pid, "role": role, "did_not_finalize": True,
+            "counts_as_independent": role != "pilot"}
