@@ -1,0 +1,219 @@
+{
+  "package": {
+    "attested_at": "2026-10-02T08:46:52.493242+00:00",
+    "created_at": "2026-10-02T08:46:47.506639+00:00",
+    "document_ids": [
+      "01122fb5-79cb-4180-bef4-bbb46c780a50",
+      "27abf9eb-0049-4914-a326-f808fdf5eca4",
+      "27057774-097d-428b-9a76-a1c6a7a8cd48",
+      "f2a5a47f-c0e4-4442-a298-65660587726a"
+    ],
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+    "horizon_url": "https://horizon-testnet.stellar.org/transactions/3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+    "id": "62cb44bb-ac0a-449d-8b49-ffaa2c0a66b7",
+    "is_demo": true,
+    "milestone_id": null,
+    "package_code": "PKG-2026-002",
+    "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+    "scope": "project",
+    "sha256": "7a3e2585f2ce247f6e66f5390d1e14a53b33ed542f08a46a3c71ae8e8b3e9ccd",
+    "status": "Attested",
+    "stellar_commitment": "7a3e2585f2ce247f6e66f5390d1e14a53b33ed542f08a46a3c71ae8e8b3e9ccd",
+    "stellar_ledger": 4981445,
+    "stellar_tx": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4"
+  },
+  "project_record": {
+    "evidence": [
+      {
+        "content_note": "Sensitive contents stored off-chain (demo).",
+        "created_at": "2026-10-02T08:46:43.905785+00:00",
+        "document_type": "Invitation to Bid",
+        "has_file": false,
+        "id": "27abf9eb-0049-4914-a326-f808fdf5eca4",
+        "milestone_id": "e49751c2-ba64-43fd-9090-1efb67d2e6fa",
+        "name": "Invitation to Bid — PRJ-2026-002",
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "sha256": "249244961050d956ab9f4ae4abfc7dc5ee07ab19ad1686978e86adff5a376a8d",
+        "status": "Approved",
+        "stellar_status": "Attested",
+        "stellar_tx": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+        "uploaded_date": "2026-02-05"
+      },
+      {
+        "content_note": "Sensitive contents stored off-chain (demo).",
+        "created_at": "2026-10-02T08:46:43.905795+00:00",
+        "document_type": "Contract Agreement",
+        "has_file": false,
+        "id": "f2a5a47f-c0e4-4442-a298-65660587726a",
+        "milestone_id": "636daac2-e38f-497c-bb9b-702e6e4cdf2b",
+        "name": "Contract Agreement — PRJ-2026-002",
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "sha256": "7453efed3c1f6bcd1a4cdad996b8e65167eb7c8c2fc62d9ae0285a18309ca286",
+        "status": "Submitted",
+        "stellar_status": "Attested",
+        "stellar_tx": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+        "uploaded_date": "2026-03-10"
+      },
+      {
+        "content_note": "Sensitive contents stored off-chain (demo).",
+        "created_at": "2026-10-02T08:46:43.905779+00:00",
+        "document_type": "Appropriation Ordinance",
+        "has_file": false,
+        "id": "01122fb5-79cb-4180-bef4-bbb46c780a50",
+        "milestone_id": "cf196cca-9f8a-4311-bd60-83bfd0376754",
+        "name": "Appropriation Ordinance — PRJ-2026-002",
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "sha256": "4d9afa432f4b98974055e76fa2d411f6db7e27defb53c95dab5d91d5e3114b0d",
+        "status": "Approved",
+        "stellar_status": "Attested",
+        "stellar_tx": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+        "uploaded_date": "2026-01-15"
+      },
+      {
+        "content_note": "Sensitive contents stored off-chain (demo).",
+        "created_at": "2026-10-02T08:46:43.905790+00:00",
+        "document_type": "Notice of Award",
+        "has_file": false,
+        "id": "27057774-097d-428b-9a76-a1c6a7a8cd48",
+        "milestone_id": "99cf74b1-7c2e-490b-81a7-b93d8d27c2a1",
+        "name": "Notice of Award — PRJ-2026-002",
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "sha256": "d2695de4c99c1d8f4be1dc5799f06ea4bdc74ce72e9af0c3eec7fc69793918ec",
+        "status": "Approved",
+        "stellar_status": "Attested",
+        "stellar_tx": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+        "uploaded_date": "2026-02-28"
+      }
+    ],
+    "milestones": [
+      {
+        "amount": 85000000,
+        "category": "Budget",
+        "created_at": "2026-10-02T08:46:43.905754+00:00",
+        "date": "2026-01-15",
+        "event": "Budget Approved",
+        "id": "cf196cca-9f8a-4311-bd60-83bfd0376754",
+        "order": 1,
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "responsible_office": "Sangguniang Bayan / Appropriations",
+        "status": "Completed",
+        "title": "Budget Approved",
+        "verification_status": "Approved"
+      },
+      {
+        "amount": null,
+        "category": "Procurement",
+        "created_at": "2026-10-02T08:46:43.905759+00:00",
+        "date": "2026-02-05",
+        "event": "Procurement Started",
+        "id": "e49751c2-ba64-43fd-9090-1efb67d2e6fa",
+        "order": 2,
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "responsible_office": "Bids and Awards Committee",
+        "status": "Completed",
+        "title": "Procurement Started",
+        "verification_status": "Approved"
+      },
+      {
+        "amount": null,
+        "category": "Award",
+        "created_at": "2026-10-02T08:46:43.905764+00:00",
+        "date": "2026-02-28",
+        "event": "Contract Awarded",
+        "id": "99cf74b1-7c2e-490b-81a7-b93d8d27c2a1",
+        "order": 3,
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "responsible_office": "Bids and Awards Committee",
+        "status": "Completed",
+        "title": "Contract Awarded",
+        "verification_status": "Approved"
+      },
+      {
+        "amount": null,
+        "category": "Contract",
+        "created_at": "2026-10-02T08:46:43.905769+00:00",
+        "date": "2026-03-10",
+        "event": "Contract Signed",
+        "id": "636daac2-e38f-497c-bb9b-702e6e4cdf2b",
+        "order": 4,
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "responsible_office": "Office of the Mayor",
+        "status": "In Progress",
+        "title": "Contract Signed",
+        "verification_status": "Pending Review"
+      },
+      {
+        "amount": 12750000,
+        "category": "Disbursement",
+        "created_at": "2026-10-02T08:46:43.905773+00:00",
+        "date": "2026-03-25",
+        "event": "First Disbursement",
+        "id": "a9fb0128-7f18-48b1-abc4-91e48ecc9bbe",
+        "order": 5,
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "responsible_office": "Municipal Treasurer",
+        "status": "Pending",
+        "title": "First Disbursement",
+        "verification_status": "Not Submitted"
+      }
+    ],
+    "packages": [
+      {
+        "attested_at": "2026-10-02T08:46:52.493242+00:00",
+        "created_at": "2026-10-02T08:46:47.506639+00:00",
+        "document_ids": [
+          "01122fb5-79cb-4180-bef4-bbb46c780a50",
+          "27abf9eb-0049-4914-a326-f808fdf5eca4",
+          "27057774-097d-428b-9a76-a1c6a7a8cd48",
+          "f2a5a47f-c0e4-4442-a298-65660587726a"
+        ],
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+        "horizon_url": "https://horizon-testnet.stellar.org/transactions/3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+        "id": "62cb44bb-ac0a-449d-8b49-ffaa2c0a66b7",
+        "is_demo": true,
+        "milestone_id": null,
+        "package_code": "PKG-2026-002",
+        "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+        "scope": "project",
+        "sha256": "7a3e2585f2ce247f6e66f5390d1e14a53b33ed542f08a46a3c71ae8e8b3e9ccd",
+        "status": "Attested",
+        "stellar_commitment": "7a3e2585f2ce247f6e66f5390d1e14a53b33ed542f08a46a3c71ae8e8b3e9ccd",
+        "stellar_ledger": 4981445,
+        "stellar_tx": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4"
+      }
+    ],
+    "project": {
+      "contractor": "MetroBuild Construction Inc.",
+      "created_at": "2026-10-02T08:46:43.905745+00:00",
+      "description": "Pasig Riverside Drainage Improvement — a public infrastructure undertaking of Pasig City. SYNTHETIC / DEMO project record created for TALA verification demonstration.",
+      "funding_source": "General Fund",
+      "id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+      "is_demo": true,
+      "lgu_id": "dde0214f-48ef-4c7e-9800-a34d37ad30c6",
+      "lgu_name": "Pasig City",
+      "location": "Barangay Kapitolyo, Pasig City",
+      "name": "Pasig Riverside Drainage Improvement",
+      "progress": 54,
+      "project_code": "PRJ-2026-002",
+      "start_date": "2026-02-01",
+      "status": "In Progress",
+      "target_completion": "2026-11-30",
+      "value": 85000000
+    }
+  },
+  "snapshot_format": "tala.study-snapshot.v1",
+  "sources": [
+    {
+      "bytes": 10910,
+      "fetched_at": "2026-12-08T06:26:15+00:00",
+      "sha256": "8306dea2e75837a06ab85665aaefbff651f2fa3dda71b4caea148cab78aa1b10",
+      "url": "https://talaapp.ph/api/packages"
+    },
+    {
+      "bytes": 5966,
+      "fetched_at": "2026-12-08T06:26:15+00:00",
+      "sha256": "0443032b573986d87af26adab01c15bbe702b9039d7f5894221fb2825d26fbe6",
+      "url": "https://talaapp.ph/api/projects/9b1b6a1a-aeb3-4856-a3cb-365e93f21b13"
+    }
+  ]
+}

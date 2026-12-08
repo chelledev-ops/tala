@@ -1,0 +1,181 @@
+{
+  "package": {
+    "attested_at": "2026-10-02T08:56:07.327289+00:00",
+    "created_at": "2026-10-02T08:56:03.218288+00:00",
+    "document_ids": [
+      "b5c7f75f-8469-496e-867a-22ed18a77978"
+    ],
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e",
+    "horizon_url": "https://horizon-testnet.stellar.org/transactions/3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e",
+    "id": "fe0172fb-a1f6-418c-8338-a49f0c9355ea",
+    "is_demo": true,
+    "milestone_id": null,
+    "package_code": "PKG-2026-008",
+    "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+    "scope": "project",
+    "sha256": "5967a8276078ba48d6b2ad240d786eb65b3ca9e0cc97a464447fcd4345c8a895",
+    "status": "Attested",
+    "stellar_commitment": "5967a8276078ba48d6b2ad240d786eb65b3ca9e0cc97a464447fcd4345c8a895",
+    "stellar_ledger": 4981556,
+    "stellar_tx": "3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e"
+  },
+  "project_record": {
+    "evidence": [
+      {
+        "content_note": "Sensitive contents stored off-chain (demo).",
+        "created_at": "2026-10-02T08:46:43.906435+00:00",
+        "document_type": "Appropriation Ordinance",
+        "has_file": false,
+        "id": "b5c7f75f-8469-496e-867a-22ed18a77978",
+        "milestone_id": "71bb9aed-6dcf-4367-9a0c-df3f84bf25b5",
+        "name": "Appropriation Ordinance — PRJ-2026-015",
+        "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+        "sha256": "c4e9ffd81061854a7fc71b145ee23eb30c5483a57ce2a989e10f454797d998aa",
+        "status": "Approved",
+        "stellar_status": "Attested",
+        "stellar_tx": "61089457eff1d39f626244a829c9426276ebe40beec7b98aca848f221090df18",
+        "uploaded_date": "2026-01-15"
+      }
+    ],
+    "milestones": [
+      {
+        "amount": 15200000,
+        "category": "Budget",
+        "created_at": "2026-10-02T08:46:43.906430+00:00",
+        "date": "2026-01-15",
+        "event": "Budget Approved",
+        "id": "71bb9aed-6dcf-4367-9a0c-df3f84bf25b5",
+        "order": 1,
+        "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+        "responsible_office": "Sangguniang Bayan / Appropriations",
+        "status": "In Progress",
+        "title": "Budget Approved",
+        "verification_status": "Pending Review"
+      }
+    ],
+    "packages": [
+      {
+        "attested_at": "2026-10-02T08:56:07.327289+00:00",
+        "created_at": "2026-10-02T08:56:03.218288+00:00",
+        "document_ids": [
+          "b5c7f75f-8469-496e-867a-22ed18a77978"
+        ],
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e",
+        "horizon_url": "https://horizon-testnet.stellar.org/transactions/3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e",
+        "id": "fe0172fb-a1f6-418c-8338-a49f0c9355ea",
+        "is_demo": true,
+        "milestone_id": null,
+        "package_code": "PKG-2026-008",
+        "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+        "scope": "project",
+        "sha256": "5967a8276078ba48d6b2ad240d786eb65b3ca9e0cc97a464447fcd4345c8a895",
+        "status": "Attested",
+        "stellar_commitment": "5967a8276078ba48d6b2ad240d786eb65b3ca9e0cc97a464447fcd4345c8a895",
+        "stellar_ledger": 4981556,
+        "stellar_tx": "3a5efdad80596305282474fab7ee177206b743c4eee5b7762830ce67cf4b895e"
+      },
+      {
+        "attested_at": "2026-10-02T10:18:12.492716+00:00",
+        "created_at": "2026-10-02T10:18:04.397078+00:00",
+        "document_ids": [
+          "b5c7f75f-8469-496e-867a-22ed18a77978",
+          "79026483-05a9-4db3-990c-2f9042cbdf46",
+          "975d6a59-3f56-4938-b15c-f93f0f695c57"
+        ],
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/3cc47c9797e81583ad5dfa227ff3002fdc00097d9813156227621b851afac592",
+        "horizon_url": "https://horizon-testnet.stellar.org/transactions/3cc47c9797e81583ad5dfa227ff3002fdc00097d9813156227621b851afac592",
+        "id": "63ecefa9-ccf6-47a2-b456-07fd99c612c6",
+        "is_demo": true,
+        "milestone_id": null,
+        "package_code": "PKG-2026-009",
+        "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+        "scope": "project",
+        "sha256": "eca919d3755cb1a8314729f4dbd1db5afd7dfbab6a294d10199d7d43b2727abe",
+        "status": "Attested",
+        "stellar_commitment": "eca919d3755cb1a8314729f4dbd1db5afd7dfbab6a294d10199d7d43b2727abe",
+        "stellar_ledger": 4982541,
+        "stellar_tx": "3cc47c9797e81583ad5dfa227ff3002fdc00097d9813156227621b851afac592"
+      },
+      {
+        "attested_at": "2026-10-05T09:37:42.491535+00:00",
+        "created_at": "2026-10-05T09:37:35.075473+00:00",
+        "document_ids": [
+          "b5c7f75f-8469-496e-867a-22ed18a77978",
+          "79026483-05a9-4db3-990c-2f9042cbdf46",
+          "975d6a59-3f56-4938-b15c-f93f0f695c57",
+          "2d44cd16-eef0-4f88-b1d6-f09b0fa71a3d"
+        ],
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/861125fea7c2b3f2c6ede0fe747300af34c560f611457d70cc9bff953e343c64",
+        "horizon_url": "https://horizon-testnet.stellar.org/transactions/861125fea7c2b3f2c6ede0fe747300af34c560f611457d70cc9bff953e343c64",
+        "id": "91aa4e76-1fcc-4d9f-9427-a30df82d5285",
+        "is_demo": true,
+        "milestone_id": null,
+        "package_code": "PKG-2026-010",
+        "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+        "scope": "project",
+        "sha256": "709b57925b602cb6b2aab0638439087a4a67cebc4bd9878ce88f8874ba4c82a1",
+        "status": "Attested",
+        "stellar_commitment": "709b57925b602cb6b2aab0638439087a4a67cebc4bd9878ce88f8874ba4c82a1",
+        "stellar_ledger": 5033895,
+        "stellar_tx": "861125fea7c2b3f2c6ede0fe747300af34c560f611457d70cc9bff953e343c64"
+      },
+      {
+        "attested_at": "2026-10-05T10:06:17.325561+00:00",
+        "created_at": "2026-10-05T10:06:10.157813+00:00",
+        "document_ids": [
+          "b5c7f75f-8469-496e-867a-22ed18a77978",
+          "79026483-05a9-4db3-990c-2f9042cbdf46",
+          "975d6a59-3f56-4938-b15c-f93f0f695c57",
+          "2d44cd16-eef0-4f88-b1d6-f09b0fa71a3d",
+          "6372ceca-c47a-4f57-b21b-cc7afcfc6269"
+        ],
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/61089457eff1d39f626244a829c9426276ebe40beec7b98aca848f221090df18",
+        "horizon_url": "https://horizon-testnet.stellar.org/transactions/61089457eff1d39f626244a829c9426276ebe40beec7b98aca848f221090df18",
+        "id": "3e24889a-c8e4-4a5a-ab19-81b86c0c4fe1",
+        "is_demo": true,
+        "milestone_id": null,
+        "package_code": "PKG-2026-011",
+        "project_id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+        "scope": "project",
+        "sha256": "93d20a535b18ea9d7abb53619ed59c65f54aa352ba922321d94c2d1952489900",
+        "status": "Attested",
+        "stellar_commitment": "93d20a535b18ea9d7abb53619ed59c65f54aa352ba922321d94c2d1952489900",
+        "stellar_ledger": 5034238,
+        "stellar_tx": "61089457eff1d39f626244a829c9426276ebe40beec7b98aca848f221090df18"
+      }
+    ],
+    "project": {
+      "contractor": "TBD",
+      "created_at": "2026-10-02T08:46:43.906425+00:00",
+      "description": "Naga Barangay Hall Construction — a public infrastructure undertaking of Naga City. SYNTHETIC / DEMO project record created for TALA verification demonstration.",
+      "funding_source": "General Fund",
+      "id": "a43b07a7-c106-49c2-aa36-50a759db278b",
+      "is_demo": true,
+      "lgu_id": "7ada06c3-f11d-43b2-a291-30bb202845c0",
+      "lgu_name": "Naga City",
+      "location": "Barangay Triangulo",
+      "name": "Naga Barangay Hall Construction",
+      "progress": 0,
+      "project_code": "PRJ-2026-015",
+      "start_date": "2026-06-01",
+      "status": "Not Started",
+      "target_completion": "2026-12-01",
+      "value": 15200000
+    }
+  },
+  "snapshot_format": "tala.study-snapshot.v1",
+  "sources": [
+    {
+      "bytes": 10910,
+      "fetched_at": "2026-12-08T06:26:17+00:00",
+      "sha256": "8306dea2e75837a06ab85665aaefbff651f2fa3dda71b4caea148cab78aa1b10",
+      "url": "https://talaapp.ph/api/packages"
+    },
+    {
+      "bytes": 5529,
+      "fetched_at": "2026-12-08T06:26:17+00:00",
+      "sha256": "b8e1d15569cf424bbf51c26a5e79794998e6c7f6f3455540b74f343cbeb673e2",
+      "url": "https://talaapp.ph/api/projects/a43b07a7-c106-49c2-aa36-50a759db278b"
+    }
+  ]
+}

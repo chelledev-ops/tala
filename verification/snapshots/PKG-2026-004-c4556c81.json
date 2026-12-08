@@ -1,0 +1,202 @@
+{
+  "package": {
+    "attested_at": "2026-10-02T08:47:02.325905+00:00",
+    "created_at": "2026-10-02T08:46:57.495394+00:00",
+    "document_ids": [
+      "3b6ff6a0-9de0-48e3-a8cd-3b2ec66c7ee2",
+      "ac75d424-daa0-4bf6-96aa-3f985c6eee27",
+      "0de28e20-3bff-4c2f-9fd0-c3e36e55093c"
+    ],
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f",
+    "horizon_url": "https://horizon-testnet.stellar.org/transactions/8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f",
+    "id": "113deca5-a79a-40c4-b6cb-923dfaed725b",
+    "is_demo": true,
+    "milestone_id": null,
+    "package_code": "PKG-2026-004",
+    "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+    "scope": "project",
+    "sha256": "956afcef89136979ea04f36ffa8024f367f6a00dad1a117d9c76607ea505e802",
+    "status": "Attested",
+    "stellar_commitment": "956afcef89136979ea04f36ffa8024f367f6a00dad1a117d9c76607ea505e802",
+    "stellar_ledger": 4981447,
+    "stellar_tx": "8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f"
+  },
+  "project_record": {
+    "evidence": [
+      {
+        "content_note": "Sensitive contents stored off-chain (demo).",
+        "created_at": "2026-10-02T08:46:43.906040+00:00",
+        "document_type": "Invitation to Bid",
+        "has_file": false,
+        "id": "ac75d424-daa0-4bf6-96aa-3f985c6eee27",
+        "milestone_id": "233c90d5-d633-4a5d-a8fc-31531517b8ae",
+        "name": "Invitation to Bid — PRJ-2026-007",
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "sha256": "a9b5f427ba86b7dc30a0305a30320202cbed2394856ecd18778c0979dcd41e8b",
+        "status": "Approved",
+        "stellar_status": "Attested",
+        "stellar_tx": "8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f",
+        "uploaded_date": "2026-02-05"
+      },
+      {
+        "content_note": "Sensitive contents stored off-chain (demo).",
+        "created_at": "2026-10-02T08:46:43.906035+00:00",
+        "document_type": "Appropriation Ordinance",
+        "has_file": false,
+        "id": "3b6ff6a0-9de0-48e3-a8cd-3b2ec66c7ee2",
+        "milestone_id": "bcc9af5d-9552-4ba7-a31c-337a117b5970",
+        "name": "[TAMPERED] Modified Evidence Name — demo",
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "sha256": "91a21172be63d8641919c29ba558d35f3bfcc3827ebb0a129a46ccf0c64c3499",
+        "status": "Approved",
+        "stellar_status": "Attested",
+        "stellar_tx": "8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f",
+        "uploaded_date": "2026-01-15"
+      },
+      {
+        "content_note": "Sensitive contents stored off-chain (demo).",
+        "created_at": "2026-10-02T08:46:43.906045+00:00",
+        "document_type": "Notice of Award",
+        "has_file": false,
+        "id": "0de28e20-3bff-4c2f-9fd0-c3e36e55093c",
+        "milestone_id": "dcef73d7-c6e6-471d-98e7-c37c184d270c",
+        "name": "Notice of Award — PRJ-2026-007",
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "sha256": "987b99d989be85a629a86130269882da0d0df0ad52235906569c6d6702f09e2c",
+        "status": "Submitted",
+        "stellar_status": "Attested",
+        "stellar_tx": "8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f",
+        "uploaded_date": "2026-02-28"
+      }
+    ],
+    "milestones": [
+      {
+        "amount": 150000000,
+        "category": "Budget",
+        "created_at": "2026-10-02T08:46:43.906015+00:00",
+        "date": "2026-01-15",
+        "event": "Budget Approved",
+        "id": "bcc9af5d-9552-4ba7-a31c-337a117b5970",
+        "order": 1,
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "responsible_office": "Sangguniang Bayan / Appropriations",
+        "status": "Completed",
+        "title": "Budget Approved",
+        "verification_status": "Approved"
+      },
+      {
+        "amount": null,
+        "category": "Procurement",
+        "created_at": "2026-10-02T08:46:43.906019+00:00",
+        "date": "2026-02-05",
+        "event": "Procurement Started",
+        "id": "233c90d5-d633-4a5d-a8fc-31531517b8ae",
+        "order": 2,
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "responsible_office": "Bids and Awards Committee",
+        "status": "Completed",
+        "title": "Procurement Started",
+        "verification_status": "Approved"
+      },
+      {
+        "amount": null,
+        "category": "Award",
+        "created_at": "2026-10-02T08:46:43.906022+00:00",
+        "date": "2026-02-28",
+        "event": "Contract Awarded",
+        "id": "dcef73d7-c6e6-471d-98e7-c37c184d270c",
+        "order": 3,
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "responsible_office": "Bids and Awards Committee",
+        "status": "In Progress",
+        "title": "Contract Awarded",
+        "verification_status": "Pending Review"
+      },
+      {
+        "amount": null,
+        "category": "Contract",
+        "created_at": "2026-10-02T08:46:43.906026+00:00",
+        "date": "2026-03-10",
+        "event": "Contract Signed",
+        "id": "e3f72aa5-7f61-49be-9a4e-fddbe334c9a9",
+        "order": 4,
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "responsible_office": "Office of the Mayor",
+        "status": "Pending",
+        "title": "Contract Signed",
+        "verification_status": "Not Submitted"
+      },
+      {
+        "amount": 22500000,
+        "category": "Disbursement",
+        "created_at": "2026-10-02T08:46:43.906030+00:00",
+        "date": "2026-03-25",
+        "event": "First Disbursement",
+        "id": "29bd5d9a-ce11-4b15-9ac0-2cb8f6c3675a",
+        "order": 5,
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "responsible_office": "Municipal Treasurer",
+        "status": "Pending",
+        "title": "First Disbursement",
+        "verification_status": "Not Submitted"
+      }
+    ],
+    "packages": [
+      {
+        "attested_at": "2026-10-02T08:47:02.325905+00:00",
+        "created_at": "2026-10-02T08:46:57.495394+00:00",
+        "document_ids": [
+          "3b6ff6a0-9de0-48e3-a8cd-3b2ec66c7ee2",
+          "ac75d424-daa0-4bf6-96aa-3f985c6eee27",
+          "0de28e20-3bff-4c2f-9fd0-c3e36e55093c"
+        ],
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f",
+        "horizon_url": "https://horizon-testnet.stellar.org/transactions/8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f",
+        "id": "113deca5-a79a-40c4-b6cb-923dfaed725b",
+        "is_demo": true,
+        "milestone_id": null,
+        "package_code": "PKG-2026-004",
+        "project_id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+        "scope": "project",
+        "sha256": "956afcef89136979ea04f36ffa8024f367f6a00dad1a117d9c76607ea505e802",
+        "status": "Attested",
+        "stellar_commitment": "956afcef89136979ea04f36ffa8024f367f6a00dad1a117d9c76607ea505e802",
+        "stellar_ledger": 4981447,
+        "stellar_tx": "8ccbd30eff4f442d80f4630a426b92b572e4aeb33b742596de88ac3f2247361f"
+      }
+    ],
+    "project": {
+      "contractor": "Western Visayas Builders",
+      "created_at": "2026-10-02T08:46:43.906010+00:00",
+      "description": "Iloilo Coastal Road Rehabilitation — a public infrastructure undertaking of Iloilo City. SYNTHETIC / DEMO project record created for TALA verification demonstration.",
+      "funding_source": "DPWH Grant",
+      "id": "c4556c81-f4cf-4829-8bfd-3b2ed1468457",
+      "is_demo": true,
+      "lgu_id": "ba9e2f07-0f11-4653-a227-5108e491830f",
+      "lgu_name": "Iloilo City",
+      "location": "Iloilo Coastal Zone",
+      "name": "Iloilo Coastal Road Rehabilitation",
+      "progress": 47,
+      "project_code": "PRJ-2026-007",
+      "start_date": "2026-02-10",
+      "status": "In Progress",
+      "target_completion": "2027-02-10",
+      "value": 150000000
+    }
+  },
+  "snapshot_format": "tala.study-snapshot.v1",
+  "sources": [
+    {
+      "bytes": 10910,
+      "fetched_at": "2026-12-08T06:26:16+00:00",
+      "sha256": "8306dea2e75837a06ab85665aaefbff651f2fa3dda71b4caea148cab78aa1b10",
+      "url": "https://talaapp.ph/api/packages"
+    },
+    {
+      "bytes": 5322,
+      "fetched_at": "2026-12-08T06:26:16+00:00",
+      "sha256": "a9c9890675551c29b7a9b237ad38403a10dffc3a96e5c524cd0281c5639bf60c",
+      "url": "https://talaapp.ph/api/projects/c4556c81-f4cf-4829-8bfd-3b2ed1468457"
+    }
+  ]
+}
