@@ -122,7 +122,7 @@ def check_participant(participant: dict, finalized_by: list[str]) -> dict:
 # ---------- Attempts ----------
 
 def run_attempt(snapshot: dict, participant: dict, *, finalized_by: list[str],
-                modification: str | None = None, lookup=al.lookup, horizon: str = al.DEFAULT_HORIZON,
+                modification: str | None = None, lookup=None, horizon: str = al.DEFAULT_HORIZON,
                 notes: str = "", now=_utcnow, clock=time.monotonic) -> dict:
     """Run one verification attempt and return its record.
 
@@ -176,7 +176,7 @@ def run_attempt(snapshot: dict, participant: dict, *, finalized_by: list[str],
         outcome = NOT_ATTESTED
     else:
         try:
-            onchain = lookup(package["stellar_tx"], horizon=horizon)
+            onchain = (lookup or al.lookup)(package["stellar_tx"], horizon=horizon)
         except al.AttestationLookupError as exc:
             exceptions.append(str(exc))
         outcome, found = compare(reconstruction, onchain)
