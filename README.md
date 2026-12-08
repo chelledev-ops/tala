@@ -89,6 +89,24 @@ python verify.py --online   # also confirm the commitment on Stellar Testnet
 
 Every export is recorded in the audit trail. The format is specified in [`spec/bundle/v1.md`](spec/bundle/v1.md).
 
+## Independent verification study
+
+[`verification/`](verification/README.md) checks that people who did not
+finalize a package can rebuild it from its public records, recompute its
+SHA-256 commitment, and confirm it against the attestation transaction on
+Stellar Testnet. The commitment is read with the Stellar Python SDK from the
+transaction's signed envelope, fetched from Horizon. A controlled change to the
+package must give a mismatch.
+
+```sh
+cd backend
+python study.py snapshot <package id> --out snap.json
+python study.py attempt --snapshot snap.json --participant P01 --role reviewer --confirm-not-finalizer
+python study.py report
+```
+
+Pilot runs and findings so far are in [`verification/FINDINGS.md`](verification/FINDINGS.md).
+
 ## Open specification
 
 The rules that turn a package into its commitment are published in [`spec/`](spec/README.md) under the **MIT License**, so anyone can build an independent verifier:
@@ -126,6 +144,7 @@ TALA currently runs on **Stellar Testnet**. The application includes synthetic d
 | [`backend/`](backend) | API, evidence packaging, hashing, and Stellar integration |
 | [`contracts/`](contracts/README.md) | Soroban attestation contract (Rust) |
 | [`spec/`](spec/README.md) | Canonicalization and bundle specifications, test vectors, and reference code (MIT) |
+| [`verification/`](verification/README.md) | Independent verification study: protocol, snapshots, attempt records and report |
 
 ---
 
