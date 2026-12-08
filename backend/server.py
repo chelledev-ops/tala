@@ -317,6 +317,12 @@ async def export_bundle(package_id: str,
 
 
 # ---------- Verification (public) ----------
+def missing_records(pkg: dict, docs: list[dict]) -> list[str]:
+    """The package's committed document ids that no longer have a record."""
+    found = {d["id"] for d in docs}
+    return [doc_id for doc_id in pkg["document_ids"] if doc_id not in found]
+
+
 @api.get("/verify/{project_id}/{package_id}")
 async def verify(project_id: str, package_id: str):
     pkg = await db.packages.find_one({"id": package_id, "project_id": project_id}, NO_ID)
@@ -363,7 +369,10 @@ async def verify(project_id: str, package_id: str):
         "contract_url": pkg.get("contract_url"),
         "attested_at": pkg.get("attested_at"),
         "onchain": onchain,
-        "document_count": len(docs),
+        # Count what was committed, not what was found: a package whose document
+        # records were deleted would otherwise show fewer documents than it attested.
+        "document_count": len(pkg["document_ids"]),
+        "missing_document_ids": missing_records(pkg, docs),
     }
 
 
