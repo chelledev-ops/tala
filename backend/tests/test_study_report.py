@@ -64,3 +64,9 @@ def test_report_shows_pilot_and_rejected_sections_separately():
     assert "## Pilot runs" in text
     assert "1 runs: 1 MATCH. 1 ended as expected." in text
     assert "- `bad.json`: missing outcome" in text
+
+
+def test_packages_that_could_not_be_rebuilt_are_not_called_reproduced():
+    a = _attempt()
+    a["reconstruction"]["commitment"] = None
+    assert "n/a (not rebuilt)" in sr.render([a])

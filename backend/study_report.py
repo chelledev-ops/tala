@@ -113,7 +113,8 @@ def reproducibility_section(records: list[dict]) -> list[str]:
         agree = sum(1 for r in rs if r["reconstruction"].get("implementations_agree"))
         rows.append([_label(rs[0]["package"]), mod, len(rs),
                      len({r["participant"]["id"] for r in rs}), len(hashes), len(snaps), len(envs),
-                     f"{agree}/{len(rs)}", "yes" if len(hashes) == 1 else "**no**"])
+                     f"{agree}/{len(rs)}",
+                     "n/a (not rebuilt)" if hashes == {None} else "yes" if len(hashes) == 1 else "**no**"])
     lines = _table(["Package", "Modification", "Attempts", "Participants", "Distinct hashes",
                     "Distinct snapshots", "Environments", "Implementations agree", "Reproduced"], rows)
     durations = [r.get("duration_ms") for r in records if r.get("duration_ms") is not None]
