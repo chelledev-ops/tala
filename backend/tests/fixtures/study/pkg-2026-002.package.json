@@ -1,0 +1,23 @@
+{
+  "id": "62cb44bb-ac0a-449d-8b49-ffaa2c0a66b7",
+  "package_code": "PKG-2026-002",
+  "project_id": "9b1b6a1a-aeb3-4856-a3cb-365e93f21b13",
+  "milestone_id": null,
+  "scope": "project",
+  "document_ids": [
+    "01122fb5-79cb-4180-bef4-bbb46c780a50",
+    "27abf9eb-0049-4914-a326-f808fdf5eca4",
+    "27057774-097d-428b-9a76-a1c6a7a8cd48",
+    "f2a5a47f-c0e4-4442-a298-65660587726a"
+  ],
+  "sha256": "7a3e2585f2ce247f6e66f5390d1e14a53b33ed542f08a46a3c71ae8e8b3e9ccd",
+  "status": "Attested",
+  "stellar_commitment": "7a3e2585f2ce247f6e66f5390d1e14a53b33ed542f08a46a3c71ae8e8b3e9ccd",
+  "stellar_tx": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+  "stellar_ledger": 4981445,
+  "explorer_url": "https://stellar.expert/explorer/testnet/tx/3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+  "horizon_url": "https://horizon-testnet.stellar.org/transactions/3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+  "attested_at": "2026-10-02T08:46:52.493242+00:00",
+  "is_demo": true,
+  "created_at": "2026-10-02T08:46:47.506639+00:00"
+}

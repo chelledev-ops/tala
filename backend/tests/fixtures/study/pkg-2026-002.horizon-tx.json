@@ -1,0 +1,13 @@
+{
+  "id": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+  "successful": true,
+  "hash": "3c2c89ee95ca4b735a122490ce1806cc438b09d58543ff1f1e36fa2dc3481de4",
+  "ledger": 4981445,
+  "created_at": "2026-10-02T08:46:52Z",
+  "source_account": "GBAHLRQKE5MD2QL3IHTGTI3T7KZSRLEVHGQ7CXKMHVIZO4NUQ5B4FLEB",
+  "memo_type": "hash",
+  "memo": "ej4lhfLOJH9uZvU5DR4UpTsz7VQvCKRqPHGujos+nM0=",
+  "envelope_xdr": "AAAAAgAAAABAdcYKJ1g9QXtB5mmjc/qzKKyVOaHxXUw9UZdxtIdDwgAAAGQATAKIAAAAAgAAAAEAAAAAAAAAAAAAAABqv3ArAAAAA3o+JYXyziR/bmb1OQ0eFKU7M+1ULwikajxxro6LPpzNAAAAAQAAAAAAAAAKAAAAFGlzbGFfZXZpZGVuY2Vfc2hhMjU2AAAAAQAAACB6PiWF8s4kf25m9TkNHhSlOzPtVC8IpGo8ca6Oiz6czQAAAAAAAAABtIdDwgAAAEB1Bp5fth2ycNdinwxbq1zk1hbX6bsx4nuF9A919A1Npjt5EaTSN8iNAr8IQSfmupUDZMSfaAW13IvGu80idGkI",
+  "fee_charged": "100",
+  "operation_count": 1
+}
