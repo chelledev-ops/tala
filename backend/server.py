@@ -181,6 +181,19 @@ class CreatePackageReq(BaseModel):
     document_ids: list[str] | None = None
 
 
+def next_package_code(existing: list[str | None], year: int = 2026) -> str:
+    """The next PKG-<year>-NNN code after the highest one in use.
+
+    Codes used to be the package count plus one, so a deleted package let a
+    later one reuse a code (PKG-2026-010 was issued twice). Verifiers name
+    packages by code, so a code must identify exactly one package.
+    """
+    prefix = f"PKG-{year}-"
+    numbers = [int(c[len(prefix):]) for c in existing
+               if c and c.startswith(prefix) and c[len(prefix):].isdigit()]
+    return f"{prefix}{max(numbers, default=0) + 1:03d}"
+
+
 @api.post("/packages")
 async def create_package(req: CreatePackageReq, user: dict = Depends(require_roles(ROLE_ADMIN))):
     project = await db.projects.find_one({"id": req.project_id}, NO_ID)
@@ -202,8 +215,10 @@ async def create_package(req: CreatePackageReq, user: dict = Depends(require_rol
     if not docs:
         raise HTTPException(400, "No evidence available for this scope")
     canonical, pkg_hash = ev.compute_package_hash(project, milestone, docs)
-    count = await db.packages.count_documents({})
-    code = req.package_code or f"PKG-2026-{count + 1:03d}"
+    existing = [p.get("package_code") for p in await db.packages.find({}, {"_id": 0, "package_code": 1}).to_list(10000)]
+    if req.package_code and req.package_code in existing:
+        raise HTTPException(409, f"Package code {req.package_code} is already in use")
+    code = req.package_code or next_package_code(existing)
     pkg = {
         "id": nid(), "package_code": code, "project_id": req.project_id,
         "milestone_id": req.milestone_id, "scope": "milestone" if milestone else "project",
