@@ -115,5 +115,87 @@ def check_participant(participant: dict, finalized_by: list[str]) -> dict:
         raise IndependenceError(f"{pid} finalized this package and cannot verify it")
     if role != "pilot" and participant.get("did_not_finalize") is not True:
         raise IndependenceError(f"{pid} has not confirmed they did not finalize this package")
-    return {"id": pid, "role": role, "did_not_finalize": True,
+    return {"id": pid, "role": role, "did_not_finalize": participant.get("did_not_finalize") is True,
             "counts_as_independent": role != "pilot"}
+
+
+# ---------- Attempts ----------
+
+def run_attempt(snapshot: dict, participant: dict, *, finalized_by: list[str],
+                modification: str | None = None, lookup=al.lookup, horizon: str = al.DEFAULT_HORIZON,
+                notes: str = "", now=_utcnow, clock=time.monotonic) -> dict:
+    """Run one verification attempt and return its record.
+
+    The participant is checked first, so an attempt that would not be
+    independent is never run. `modification` names a controlled change from
+    controlled_changes.py, applied to a copy of the snapshot before
+    reconstruction; the record then states the expected outcome too.
+    """
+    who = check_participant(participant, finalized_by)
+    started_at, t0 = now(), clock()
+    package = snapshot["package"]
+    record = {
+        "format": RECORD_FORMAT,
+        "attempt_id": str(uuid.uuid4()),
+        "started_at": started_at,
+        "participant": who,
+        "package": {"package_id": package.get("id"), "package_code": package.get("package_code"),
+                    "project_id": package.get("project_id"),
+                    "document_count": len(package.get("document_ids", []))},
+        "snapshot": {"sha256": snapshot_digest(snapshot), "sources": snapshot.get("sources", [])},
+        "modification": None,
+        "expected": MATCH,
+        "transaction": {"tx_hash": package.get("stellar_tx"), "ledger": package.get("stellar_ledger"),
+                        "horizon": horizon},
+        "environment": environment(),
+        "notes": notes,
+    }
+
+    exceptions = []
+    working = snapshot
+    if modification:
+        change = cc.MODIFICATIONS[modification]
+        record["modification"] = {"key": change.key, "description": change.description}
+        record["expected"] = change.expect
+        try:
+            working = cc.apply(snapshot, modification)
+        except ValueError as exc:
+            exceptions.append(f"modification not applicable: {exc}")
+
+    reconstruction = rc.reconstruct(rc.scope_from_snapshot(working["package"], working["project_record"]))
+    record["reconstruction"] = {
+        "commitment": reconstruction.commitment,
+        "reference_commitment": reconstruction.reference_commitment,
+        "implementations_agree": reconstruction.implementations_agree,
+        "canonical_bytes": len(reconstruction.canonical) if reconstruction.canonical else None,
+        "missing_document_ids": reconstruction.scope.missing_document_ids,
+    }
+
+    onchain = None
+    if not package.get("stellar_tx"):
+        outcome = NOT_ATTESTED
+    else:
+        try:
+            onchain = lookup(package["stellar_tx"], horizon=horizon)
+        except al.AttestationLookupError as exc:
+            exceptions.append(str(exc))
+        outcome, found = compare(reconstruction, onchain)
+        exceptions.extend(found)
+    if onchain is not None:
+        record["transaction"].update({
+            "successful": onchain.successful, "ledger": onchain.ledger, "created_at": onchain.created_at,
+            "source_account": onchain.source_account, "method": onchain.method,
+            "onchain_commitment": onchain.commitment, "contract_id": onchain.contract_id,
+            "horizon_url": onchain.horizon_url, "explorer_url": onchain.explorer_url,
+        })
+        if package.get("stellar_ledger") is not None and onchain.ledger != package["stellar_ledger"]:
+            exceptions.append(f"TALA records ledger {package['stellar_ledger']}, Horizon says {onchain.ledger}")
+        recorded = package.get("stellar_commitment")
+        if recorded and onchain.commitment and recorded != onchain.commitment:
+            exceptions.append("the commitment TALA stored differs from the one on Stellar")
+
+    record["outcome"] = outcome
+    record["as_expected"] = outcome == record["expected"]
+    record["exceptions"] = exceptions
+    record["duration_ms"] = round((clock() - t0) * 1000)
+    return record
