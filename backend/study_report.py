@@ -19,6 +19,12 @@ def _short(value: str | None, n: int = 12) -> str:
     return f"{value[:n]}…" if value else "—"
 
 
+def _label(package: dict) -> str:
+    """Package code plus a short id: codes alone are not unique (PKG-2026-010)."""
+    pid = package.get("package_id") or ""
+    return f"{package.get('package_code') or '—'} ({pid[:8]})" if pid else (package.get("package_code") or "—")
+
+
 def _tx_link(tx: dict) -> str:
     if not tx.get("tx_hash"):
         return "—"
@@ -44,7 +50,8 @@ def requirements(records: list[dict]) -> list[tuple[str, bool, str]]:
          bool(controlled), f"{len(controlled)} detected modifications"),
         ("Every attempt ended as expected",
          all(r["as_expected"] for r in independent) and bool(independent),
-         f"{sum(not r['as_expected'] for r in independent)} unexpected outcomes"),
+         f"{sum(not r['as_expected'] for r in independent)} unexpected outcomes" if independent
+         else "no independent attempts yet"),
     ]
 
 
@@ -59,7 +66,7 @@ def attempts_section(records: list[dict]) -> list[str]:
     for i, r in enumerate(records, 1):
         rows.append([
             i, r["started_at"][:16].replace("T", " "), r["participant"]["id"], r["participant"]["role"],
-            r["package"].get("package_code") or "—",
+            _label(r["package"]),
             r["modification"]["key"] if r.get("modification") else "none",
             r["expected"], r["outcome"] + ("" if r["as_expected"] else " ⚠"),
             f"`{_short(r['reconstruction'].get('commitment'))}`",
@@ -76,7 +83,7 @@ def transactions_section(records: list[dict]) -> list[str]:
         tx = r["transaction"]
         if tx.get("tx_hash") and tx["tx_hash"] not in seen:
             seen[tx["tx_hash"]] = (r["package"], tx)
-    rows = [[p.get("package_code"), f"`{p.get('package_id')}`", f"`{h}`", tx.get("ledger") or "—",
+    rows = [[_label(p), f"`{p.get('package_id')}`", f"`{h}`", tx.get("ledger") or "—",
              tx.get("method") or "—", f"`{tx.get('onchain_commitment') or '—'}`",
              f"[Horizon]({tx['horizon_url']}) · [Explorer]({tx['explorer_url']})" if tx.get("horizon_url") else "—"]
             for h, (p, tx) in sorted(seen.items(), key=lambda kv: kv[1][0].get("package_code") or "")]
@@ -104,7 +111,7 @@ def reproducibility_section(records: list[dict]) -> list[str]:
         snaps = {r["snapshot"]["sha256"] for r in rs}
         envs = {(r["environment"].get("os"), r["environment"].get("python")) for r in rs}
         agree = sum(1 for r in rs if r["reconstruction"].get("implementations_agree"))
-        rows.append([rs[0]["package"].get("package_code"), mod, len(rs),
+        rows.append([_label(rs[0]["package"]), mod, len(rs),
                      len({r["participant"]["id"] for r in rs}), len(hashes), len(snaps), len(envs),
                      f"{agree}/{len(rs)}", "yes" if len(hashes) == 1 else "**no**"])
     lines = _table(["Package", "Modification", "Attempts", "Participants", "Distinct hashes",
@@ -130,7 +137,11 @@ def render(records: list[dict], rejected: dict[str, list[str]] | None = None,
                           ("Reproducibility", reproducibility_section(records) if records else ["—"])]:
         lines += ["", f"## {heading}", ""] + body
     if pilot:
-        lines += ["", "## Pilot runs (tooling checks, not counted above)", ""] + attempts_section(pilot)
+        outcomes = ", ".join(f"{sum(r['outcome'] == o for r in pilot)} {o}" for o in vs.OUTCOMES
+                             if any(r["outcome"] == o for r in pilot))
+        lines += ["", "## Pilot runs (tooling checks, not counted above)", "",
+                  f"{len(pilot)} runs: {outcomes}. {sum(r['as_expected'] for r in pilot)} ended as expected.", ""]
+        lines += attempts_section(pilot)
         lines += ["", "### Pilot reproducibility", ""] + reproducibility_section(pilot)
         lines += ["", "### Pilot exceptions", ""] + exceptions_section(pilot)
     if rejected:

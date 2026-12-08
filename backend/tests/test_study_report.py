@@ -44,7 +44,7 @@ def test_report_lists_attempts_transactions_and_reproducibility():
     assert f"`{TX}`" in text and "stellar.expert/explorer/testnet/tx/" + TX in text
     assert "No exceptions were recorded." in text
     # Two unchanged attempts gave one hash: reproduced.
-    assert "| PKG-2026-002 | none | 2 | 2 | 1 |" in text
+    assert f"| PKG-2026-002 ({package()['id'][:8]}) | none | 2 | 2 | 1 |" in text
 
 
 def test_report_groups_exceptions_and_flags_unexpected_outcomes():
@@ -62,4 +62,5 @@ def test_report_shows_pilot_and_rejected_sections_separately():
     text = sr.render([], rejected={"bad.json": ["missing outcome"]}, pilot=[_attempt("pilot", role="pilot")])
     assert "No attempts recorded yet." in text
     assert "## Pilot runs" in text
+    assert "1 runs: 1 MATCH. 1 ended as expected." in text
     assert "- `bad.json`: missing outcome" in text
