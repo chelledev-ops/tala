@@ -404,7 +404,7 @@ async def demo_tamper(package_id: str, user: dict = Depends(require_roles(ROLE_A
         await db.evidence.update_one({"id": doc_id}, {"$set": {"_original_name": e["name"]}})
     await db.evidence.update_one({"id": doc_id},
                                  {"$set": {"name": "[TAMPERED] " + e["name"]}})
-    await write_audit("EVIDENCE_REVIEWED", user, project_id=pkg["project_id"], package_id=package_id,
+    await write_audit("DEMO_TAMPER_APPLIED", user, project_id=pkg["project_id"], package_id=package_id,
                       prev="original metadata", result="mutated metadata (tamper demo)")
     return {"ok": True, "message": "Evidence metadata modified for demo."}
 
@@ -419,7 +419,7 @@ async def demo_restore(package_id: str, user: dict = Depends(require_roles(ROLE_
     if e.get("_original_name"):
         await db.evidence.update_one({"id": doc_id},
                                      {"$set": {"name": e["_original_name"]}, "$unset": {"_original_name": ""}})
-    await write_audit("EVIDENCE_REVIEWED", user, project_id=pkg["project_id"], package_id=package_id,
+    await write_audit("DEMO_TAMPER_RESTORED", user, project_id=pkg["project_id"], package_id=package_id,
                       prev="mutated metadata", result="restored original (demo)")
     return {"ok": True, "message": "Evidence metadata restored."}
 

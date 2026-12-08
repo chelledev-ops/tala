@@ -328,7 +328,7 @@ def main():
         {"id": one_doc},
         {"$set": {"name": "[TAMPERED] Modified Evidence Name — demo"}},
     )
-    audit("EVIDENCE_REVIEWED", "LGU Administrator", "admin@isla.gov.ph",
+    audit("DEMO_TAMPER_APPLIED", "LGU Administrator", "admin@isla.gov.ph",
           project_id=tampered["project_id"], package_id=tampered["id"],
           prev="original metadata", result="mutated metadata (tamper demo)")
     print("  PKG-2026-004 intentionally tampered for demo.")
