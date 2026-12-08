@@ -17,7 +17,9 @@
       "attested_at": "2026-10-02T08:46:47.493753+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "in_scope",
+      "note": "Unchanged since attestation. Pilot: MATCH."
     },
     {
       "package_code": "PKG-2026-002",
@@ -28,7 +30,9 @@
       "attested_at": "2026-10-02T08:46:52.493242+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "in_scope",
+      "note": "Unchanged since attestation. Pilot: MATCH."
     },
     {
       "package_code": "PKG-2026-003",
@@ -39,7 +43,9 @@
       "attested_at": "2026-10-02T08:46:57.493506+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "in_scope",
+      "note": "Unchanged since attestation. Pilot: MATCH."
     },
     {
       "package_code": "PKG-2026-004",
@@ -50,7 +56,9 @@
       "attested_at": "2026-10-02T08:47:02.325905+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "excluded",
+      "note": "Deliberately tampered by seed_data.py for the tamper demo: one document name carries a '[TAMPERED]' prefix, so its records no longer give the attested hash. Pilot: MISMATCH."
     },
     {
       "package_code": "PKG-2026-008",
@@ -61,7 +69,9 @@
       "attested_at": "2026-10-02T08:56:07.327289+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "in_scope",
+      "note": "Unchanged since attestation. Pilot: MATCH."
     },
     {
       "package_code": "PKG-2026-009",
@@ -72,7 +82,9 @@
       "attested_at": "2026-10-02T10:18:12.492716+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "excluded",
+      "note": "2 of its 3 document records no longer exist in TALA, so it cannot be rebuilt. Pilot: NOT_RECONSTRUCTABLE."
     },
     {
       "package_code": "PKG-2026-010",
@@ -83,7 +95,9 @@
       "attested_at": "2026-10-05T09:37:42.491535+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "excluded",
+      "note": "3 of its 4 document records no longer exist in TALA, so it cannot be rebuilt. Shares its code with another package. Pilot: NOT_RECONSTRUCTABLE."
     },
     {
       "package_code": "PKG-2026-010",
@@ -94,7 +108,9 @@
       "attested_at": "2026-10-05T09:07:47.330421+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "in_scope",
+      "note": "Unchanged since attestation. Pilot: MATCH. Shares its code with another package: use the package id."
     },
     {
       "package_code": "PKG-2026-011",
@@ -105,7 +121,9 @@
       "attested_at": "2026-10-05T10:06:17.325561+00:00",
       "finalized_by": [
         "F01"
-      ]
+      ],
+      "status": "excluded",
+      "note": "4 of its 5 document records no longer exist in TALA, so it cannot be rebuilt. Pilot: NOT_RECONSTRUCTABLE."
     }
   ]
 }
