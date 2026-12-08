@@ -169,6 +169,12 @@ function VerifyResult({ projectId, packageId }) {
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Package</div>
           <div className="font-mono font-bold text-[#0B192C] mt-1">{res.package_code}</div>
           <div className="text-sm text-slate-500 mt-0.5">{res.document_count} document(s) committed</div>
+          {res.missing_document_ids?.length > 0 && (
+            <div className="text-sm text-red-600 mt-1" data-testid="verify-missing-records">
+              {res.missing_document_ids.length} of {res.document_count} document records no longer exist,
+              so the package cannot be rebuilt as attested.
+            </div>
+          )}
         </div>
       </div>
 
