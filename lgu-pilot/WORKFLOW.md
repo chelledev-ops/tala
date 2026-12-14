@@ -85,3 +85,34 @@ previous and resulting status and the reviewer's account.
 **Gap:** a package can be created and attested from documents that are still
 Submitted or were Rejected; nothing ties attestation to review. A pilot needs
 attestation to be refused until every document in the package is Approved.
+
+## 5. Evidence package
+
+**Who:** system administrator acting on the reviewer's sign-off (see
+[ROLES.md](ROLES.md) for why not the submitter).
+
+A package groups the approved documents for one milestone, or for the whole
+project, under a unique code (`PKG-<year>-NNN`). Codes are never reused, so a
+verifier who names a package by its code gets exactly one package.
+
+A package is fixed when it is made: the documents it lists are the ones it
+commits to. To correct a package, make a new one; do not edit or delete the
+records an attested package was built from (that is what made three
+demonstration packages impossible to rebuild, see
+[verification/FINDINGS.md](../verification/FINDINGS.md)).
+
+**Recorded:** the package with status **Draft**; `PACKAGE_CREATED` and
+`HASH_GENERATED` audit entries.
+
+## 6. SHA-256 commitment
+
+**Who:** TALA, automatically.
+
+TALA builds the package's canonical JSON from the project record, the
+milestone record (if any) and each document's metadata and file digest, and
+hashes it with SHA-256. The rules are published as
+[canonicalization v1](../spec/canonicalization/v1.md), with test vectors and
+a standard-library reference implementation, so anyone can recompute the
+commitment without TALA. No AI or probabilistic step is involved.
+
+**Recorded:** the canonical JSON and its SHA-256 on the package.
