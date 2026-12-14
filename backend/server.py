@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
-from fastapi import (APIRouter, Depends, FastAPI, File, Form, Header,
+from fastapi import (APIRouter, Depends, FastAPI, File, Form,
                      HTTPException, Query, Response, UploadFile)
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
@@ -21,7 +21,6 @@ import bundle
 import evidence as ev
 import stellar_service as ss
 import storage_service as storage
-from auth import decode_token
 from auth import (create_access_token, get_current_user, hash_password,
                   require_roles, verify_password)
 
@@ -476,13 +475,9 @@ async def upload_evidence(
 
 
 @api.get("/evidence/{evidence_id}/download")
-async def download_evidence(evidence_id: str, authorization: str | None = Header(default=None)):
-    token = None
-    if authorization and authorization.startswith("Bearer "):
-        token = authorization[7:]
-    if not token:
-        raise HTTPException(401, "Not authenticated")
-    decode_token(token)  # any authenticated staff role may download
+async def download_evidence(evidence_id: str, user: dict = Depends(get_current_user)):
+    # Any signed-in staff role may download; the dependency makes that visible
+    # to access_matrix.py instead of hiding the check in the body.
     e = await db.evidence.find_one({"id": evidence_id}, NO_ID)
     if not e or not e.get("storage_path"):
         raise HTTPException(404, "File not available")
