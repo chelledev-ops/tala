@@ -65,3 +65,23 @@ audit entry naming the submitter's account.
 evidence submitter therefore needs an administrator account, which also lets
 them create and attest packages. See separation of duties in
 [ROLES.md](ROLES.md).
+
+## 4. Review
+
+**Who:** reviewer.
+
+The reviewer opens each submitted document and checks it against the project
+record and the milestone it is filed under: right project, right milestone,
+legible, complete, cleared for disclosure. They mark it **Approved** or
+**Rejected**. A rejected document is not deleted; the submitter uploads a
+corrected one, which is reviewed in turn.
+
+The reviewer also checks the encoder's project and milestone records against
+the LGU's public source before the first package for that project is made.
+
+**Recorded:** the new status; an `EVIDENCE_REVIEWED` audit entry with the
+previous and resulting status and the reviewer's account.
+
+**Gap:** a package can be created and attested from documents that are still
+Submitted or were Rejected; nothing ties attestation to review. A pilot needs
+attestation to be refused until every document in the package is Approved.
