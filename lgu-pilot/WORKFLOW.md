@@ -168,7 +168,7 @@ the verifier).
 | A project record was wrong when a package was attested | Correct the record by import, make a new package, attest it, and note in the audit log which package supersedes which. The old package will show a mismatch, which is the honest result |
 | A verifier reports a mismatch | Reviewer checks the audit trail for the package and answers within the agreed response time (see [ROLES.md](ROLES.md)) |
 | Testnet unreachable | Leave the package Draft and retry |
-| A document must be withdrawn (privacy, legal) | System administrator removes the file from storage; the record and on-chain digest stay. The package will no longer rebuild, and the verification page will say so |
+| A document must be withdrawn (privacy, legal) | System administrator removes the file from storage. The document record and the on-chain commitment stay, so the package still verifies (it commits to the file's digest, not the file), and exported bundles list the file as unavailable |
 
 ## Close-out
 
