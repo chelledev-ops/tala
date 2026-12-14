@@ -32,3 +32,50 @@ def test_demo_controls_are_refused_in_pilot_mode(pilot, db, client, action):
     assert res.json()["detail"] == "Demo controls are off in pilot mode"
     assert [d["name"] for d in db.evidence.docs] == names
     assert db.audit_trail.docs == []
+
+
+def _draft(db):
+    pkg = db.packages.docs[0]
+    for key in ("stellar_tx", "stellar_commitment", "stellar_method", "stellar_ledger"):
+        pkg.pop(key, None)
+    pkg["status"] = "Draft"
+    return pkg
+
+
+def test_unapproved_documents_helper():
+    pkg = {"document_ids": ["a", "b", "c", "gone"]}
+    docs = [{"id": "a", "status": "Approved"}, {"id": "b", "status": "Submitted"},
+            {"id": "c", "status": "Rejected"}]
+    assert server.unapproved_documents(pkg, docs) == ["b", "c", "gone"]
+
+
+def test_attestation_waits_for_review_in_pilot_mode(pilot, db, client, monkeypatch):
+    _draft(db)  # d3 in the fixture is still Submitted
+    called = []
+    monkeypatch.setattr(server.ss, "contract_enabled", lambda: False)
+    monkeypatch.setattr(server.ss, "anchor_commitment", lambda h: called.append(h))
+    res = client.post("/api/packages/pkg-1/attest", headers=_token(server.ROLE_ADMIN))
+    assert res.status_code == 409
+    assert "not approved: d3" in res.json()["detail"]
+    assert called == []
+    assert db.audit_trail.docs == []
+
+
+def test_outside_pilot_mode_attestation_is_unchanged(db, client, monkeypatch):
+    monkeypatch.delenv("TALA_PILOT_MODE", raising=False)
+    _draft(db)
+
+    async def update_one(*_a, **_k):
+        return None
+
+    async def update_many(*_a, **_k):
+        return None
+
+    monkeypatch.setattr(db.packages, "update_one", update_one, raising=False)
+    monkeypatch.setattr(db.evidence, "update_many", update_many, raising=False)
+    monkeypatch.setattr(server.ss, "contract_enabled", lambda: False)
+    monkeypatch.setattr(server.ss, "anchor_commitment", lambda h: {
+        "tx_hash": "cd" * 32, "ledger": 1, "explorer_url": "e", "horizon_url": "h"})
+    res = client.post("/api/packages/pkg-1/attest", headers=_token(server.ROLE_ADMIN))
+    assert res.status_code == 200, res.text
+    assert res.json()["status"] == "Attested"

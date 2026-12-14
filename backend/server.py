@@ -262,6 +262,12 @@ async def get_package(package_id: str):
     return pkg
 
 
+def unapproved_documents(pkg: dict, docs: list[dict]) -> list[str]:
+    """The package's document ids that are not Approved, missing records included."""
+    approved = {d["id"] for d in docs if d.get("status") == "Approved"}
+    return [doc_id for doc_id in pkg["document_ids"] if doc_id not in approved]
+
+
 @api.post("/packages/{package_id}/attest")
 async def attest_package(package_id: str, user: dict = Depends(require_roles(ROLE_ADMIN))):
     pkg = await db.packages.find_one({"id": package_id}, NO_ID)
@@ -270,6 +276,11 @@ async def attest_package(package_id: str, user: dict = Depends(require_roles(ROL
     if pkg.get("stellar_tx"):
         raise HTTPException(400, "Package already attested")
     project, milestone, docs = await _gather_scope(pkg)
+    if pilot_mode():
+        unreviewed = unapproved_documents(pkg, docs)
+        if unreviewed:
+            raise HTTPException(409, "Every document must be approved by a reviewer before "
+                                     f"attestation; not approved: {', '.join(unreviewed)}")
     _, pkg_hash = ev.compute_package_hash(project, milestone, docs)
     await write_audit("STELLAR_ATTESTATION_PREPARED", user, project_id=pkg["project_id"], package_id=package_id, result=pkg_hash)
     try:
