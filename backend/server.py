@@ -42,6 +42,19 @@ ROLE_AUDITOR = "Auditor"
 NO_ID = {"_id": 0}
 
 
+def pilot_mode() -> bool:
+    """TALA_PILOT_MODE=1 runs TALA for an LGU pilot (lgu-pilot/ACCESS_CONTROLS.md).
+
+    Read on every call so a deployment's setting is the only switch.
+    """
+    return os.environ.get("TALA_PILOT_MODE", "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def refuse_demo_in_pilot():
+    if pilot_mode():
+        raise HTTPException(404, "Demo controls are off in pilot mode")
+
+
 def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
@@ -405,6 +418,7 @@ async def audit_trail(project_id: str | None = None,
 # ---------- Demo: tamper / restore ----------
 @api.post("/demo/tamper/{package_id}")
 async def demo_tamper(package_id: str, user: dict = Depends(require_roles(ROLE_ADMIN))):
+    refuse_demo_in_pilot()
     pkg = await db.packages.find_one({"id": package_id}, NO_ID)
     if not pkg or not pkg["document_ids"]:
         raise HTTPException(404, "Package or evidence not found")
@@ -421,6 +435,7 @@ async def demo_tamper(package_id: str, user: dict = Depends(require_roles(ROLE_A
 
 @api.post("/demo/restore/{package_id}")
 async def demo_restore(package_id: str, user: dict = Depends(require_roles(ROLE_ADMIN))):
+    refuse_demo_in_pilot()
     pkg = await db.packages.find_one({"id": package_id}, NO_ID)
     if not pkg or not pkg["document_ids"]:
         raise HTTPException(404, "Package or evidence not found")
