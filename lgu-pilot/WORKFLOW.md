@@ -116,3 +116,22 @@ a standard-library reference implementation, so anyone can recompute the
 commitment without TALA. No AI or probabilistic step is involved.
 
 **Recorded:** the canonical JSON and its SHA-256 on the package.
+
+## 7. Stellar Testnet attestation
+
+**Who:** system administrator, after the reviewer confirms the package.
+
+TALA recomputes the commitment from the current records and writes it to
+Stellar Testnet: through the TALA attestation contract (Soroban) when one is
+configured, otherwise as the hash memo of a transaction. The contract accepts
+a package once and never lets its commitment change. TALA signs with a key
+held on the server; staff never handle keys or tokens.
+
+**Recorded:** status **Attested**, the transaction hash, ledger and explorer
+link on the package and its documents; `STELLAR_ATTESTATION_PREPARED` and
+`STELLAR_ATTESTATION_CONFIRMED` audit entries.
+
+If Testnet is unreachable the attestation fails with an error and the package
+stays Draft; retry later. Testnet is periodically reset by its operators; a
+reset would remove pilot transactions, which is an accepted pilot risk (see
+[RISKS.md](RISKS.md)).
