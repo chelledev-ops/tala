@@ -132,6 +132,47 @@ link on the package and its documents; `STELLAR_ATTESTATION_PREPARED` and
 `STELLAR_ATTESTATION_CONFIRMED` audit entries.
 
 If Testnet is unreachable the attestation fails with an error and the package
-stays Draft; retry later. Testnet is periodically reset by its operators; a
+stays Draft; retry later. Testnet can be reset by its operators; a
 reset would remove pilot transactions, which is an accepted pilot risk (see
 [RISKS.md](RISKS.md)).
+
+## 8. Public verification
+
+**Who:** verifier: any member of the public, an auditor, or a journalist. No
+account, wallet or cryptocurrency is needed.
+
+The verifier opens the package's verification page, from a link or the QR
+code the LGU posts (for example on the project signboard). TALA rebuilds the
+commitment from the current records, reads the one on Stellar, and shows one
+of three results:
+
+| Result | What the verifier is told |
+|---|---|
+| Verified | The package matches the commitment on Stellar |
+| Tampered / mismatch | The package changed after it was attested, or its records are missing |
+| Not attested | No commitment has been recorded yet |
+
+A verifier who does not want to trust TALA's server can export a portable
+bundle (staff) or follow the independent procedure in
+[verification/PARTICIPANT.md](../verification/PARTICIPANT.md), which checks the
+transaction on Horizon directly.
+
+**Recorded:** a `VERIFICATION_PERFORMED` audit entry (no personal data about
+the verifier).
+
+## Exceptions
+
+| Situation | What to do |
+|---|---|
+| A document was uploaded to the wrong milestone | Reviewer rejects it; submitter uploads it again to the right one |
+| A project record was wrong when a package was attested | Correct the record by import, make a new package, attest it, and note in the audit log which package supersedes which. The old package will show a mismatch, which is the honest result |
+| A verifier reports a mismatch | Reviewer checks the audit trail for the package and answers within the agreed response time (see [ROLES.md](ROLES.md)) |
+| Testnet unreachable | Leave the package Draft and retry |
+| A document must be withdrawn (privacy, legal) | System administrator removes the file from storage; the record and on-chain digest stay. The package will no longer rebuild, and the verification page will say so |
+
+## Close-out
+
+At the end of the pilot: export a bundle for every attested package and hand
+them to the LGU; disable all pilot accounts; delete or return stored files as
+agreed; record the outcome, including stakeholder feedback, in
+[STAKEHOLDERS.md](STAKEHOLDERS.md).
