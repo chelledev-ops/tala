@@ -44,3 +44,24 @@ project record.
 
 **Gap:** as for projects, milestones are loaded by the system administrator;
 there is no milestone editor.
+
+## 3. Evidence submission
+
+**Who:** evidence submitter.
+
+The submitter uploads each supporting document against its milestone, from the
+project page, with a display name and a document type. TALA computes the
+file's SHA-256 on receipt, stores the file in private object storage (never on
+a blockchain), and records the document with status **Submitted**.
+
+Before uploading, the submitter checks that the document is cleared for the
+pilot (see [DATA_HANDLING.md](DATA_HANDLING.md)): no unredacted personal data,
+nothing confidential, nothing that is not already disclosable.
+
+**Recorded:** the document record and its SHA-256; an `EVIDENCE_UPLOADED`
+audit entry naming the submitter's account.
+
+**Gap:** only the `LGU Administrator` system role can upload. The pilot's
+evidence submitter therefore needs an administrator account, which also lets
+them create and attest packages. See separation of duties in
+[ROLES.md](ROLES.md).
