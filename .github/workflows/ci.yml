@@ -32,6 +32,8 @@ jobs:
         run: python -m compileall -q .
       # The live-API tests skip here (no backend configured); the core hashing tests run.
       - run: pytest -q
+      - name: LGU pilot access review matches the code
+        run: python pilot_readiness.py --check
 
   spec:
     name: Spec (vectors + verifier, Python 3.9)
