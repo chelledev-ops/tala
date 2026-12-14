@@ -4,8 +4,10 @@ import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PILOT_MODE } from "@/lib/pilot";
 
-const DEMO = [
+// A pilot build ships no demo credentials at all.
+const DEMO = PILOT_MODE ? [] : [
   { role: "LGU Administrator", email: "admin@isla.gov.ph", password: "Admin@123" },
   { role: "LGU Reviewer", email: "reviewer@isla.gov.ph", password: "Review@123" },
   { role: "Auditor", email: "auditor@isla.gov.ph", password: "Audit@123" },
@@ -57,7 +59,7 @@ export default function Login() {
             account to browse or verify public records.
           </p>
         </div>
-        <div className="text-xs text-slate-400">DEMO / SYNTHETIC environment · Stellar Testnet</div>
+        <div className="text-xs text-slate-400">{PILOT_MODE ? "Pilot" : "DEMO / SYNTHETIC"} environment · Stellar Testnet</div>
       </div>
 
       <div className="flex items-center justify-center p-6 sm:p-12">
@@ -80,7 +82,7 @@ export default function Login() {
             </Button>
           </form>
 
-          <div className="mt-8">
+          {DEMO.length > 0 && <div className="mt-8">
             <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
               Demo accounts — click to fill
             </div>
@@ -97,7 +99,7 @@ export default function Login() {
                 </button>
               ))}
             </div>
-          </div>
+          </div>}
         </div>
       </div>
     </div>

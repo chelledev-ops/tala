@@ -18,6 +18,7 @@ import { HashBlock } from "@/components/HashBlock";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { VerifyQR } from "@/components/VerifyQR";
+import { PILOT_MODE } from "@/lib/pilot";
 
 export default function VerifyPage() {
   const { projectId, packageId } = useParams();
@@ -230,7 +231,7 @@ function VerifyResult({ projectId, packageId }) {
       </div>
 
       {/* Admin demo controls */}
-      {isAdmin && res.stellar_tx && (
+      {!PILOT_MODE && isAdmin && res.stellar_tx && (
         <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 mt-6">
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
             Demo controls (LGU Administrator)
@@ -253,7 +254,7 @@ function VerifyResult({ projectId, packageId }) {
       <p className="text-xs text-slate-400 mt-6 leading-relaxed">
         TALA verifies the integrity of the specific evidence package that was attested. It
         does not assert the truthfulness of the underlying statements, nor does it provide legal
-        compliance. DEMO / SYNTHETIC data.
+        compliance.{PILOT_MODE ? "" : " DEMO / SYNTHETIC data."}
       </p>
     </div>
   );
