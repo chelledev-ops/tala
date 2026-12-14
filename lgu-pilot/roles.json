@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "description": "Pilot operational roles (ROLES.md) and what each needs from TALA. Checked against the code by backend/pilot_readiness.py, which writes ACCESS_REVIEW.md.",
+  "roles": [
+    {
+      "id": "project_encoder",
+      "name": "Project encoder",
+      "system_role": null,
+      "needs": [
+        {"action": "Create or edit a project record", "route": null},
+        {"action": "Create or edit a milestone record", "route": null}
+      ],
+      "must_not": [
+        "POST /api/evidence/{evidence_id}/review",
+        "POST /api/packages/{package_id}/attest"
+      ]
+    },
+    {
+      "id": "evidence_submitter",
+      "name": "Evidence submitter",
+      "system_role": "LGU Administrator",
+      "needs": [
+        {"action": "Upload evidence to a milestone", "route": "POST /api/milestones/{milestone_id}/evidence"},
+        {"action": "Open a submitted document", "route": "GET /api/evidence/{evidence_id}/download"}
+      ],
+      "must_not": [
+        "POST /api/evidence/{evidence_id}/review",
+        "POST /api/packages",
+        "POST /api/packages/{package_id}/attest"
+      ]
+    },
+    {
+      "id": "reviewer",
+      "name": "Reviewer",
+      "system_role": "LGU Reviewer",
+      "needs": [
+        {"action": "Open a submitted document", "route": "GET /api/evidence/{evidence_id}/download"},
+        {"action": "Approve or reject a document", "route": "POST /api/evidence/{evidence_id}/review"},
+        {"action": "Read the audit trail", "route": "GET /api/audit"},
+        {"action": "Export a package bundle", "route": "GET /api/packages/{package_id}/bundle"}
+      ],
+      "must_not": [
+        "POST /api/milestones/{milestone_id}/evidence",
+        "POST /api/packages",
+        "POST /api/packages/{package_id}/attest"
+      ]
+    },
+    {
+      "id": "verifier_staff",
+      "name": "Verifier (staff)",
+      "system_role": "Auditor",
+      "needs": [
+        {"action": "Verify a package", "route": "GET /api/verify/{project_id}/{package_id}"},
+        {"action": "Export a package bundle", "route": "GET /api/packages/{package_id}/bundle"},
+        {"action": "Read the audit trail", "route": "GET /api/audit"}
+      ],
+      "must_not": [
+        "POST /api/milestones/{milestone_id}/evidence",
+        "POST /api/evidence/{evidence_id}/review",
+        "POST /api/packages",
+        "POST /api/packages/{package_id}/attest"
+      ]
+    },
+    {
+      "id": "verifier_public",
+      "name": "Verifier (public)",
+      "system_role": "public",
+      "needs": [
+        {"action": "Verify a package", "route": "GET /api/verify/{project_id}/{package_id}"},
+        {"action": "See a project's milestones and packages", "route": "GET /api/projects/{project_id}"}
+      ],
+      "must_not": [
+        "GET /api/evidence/{evidence_id}/download",
+        "GET /api/packages/{package_id}/bundle",
+        "GET /api/audit",
+        "GET /api/pilot"
+      ]
+    },
+    {
+      "id": "system_administrator",
+      "name": "System administrator",
+      "system_role": "LGU Administrator",
+      "needs": [
+        {"action": "Create an evidence package", "route": "POST /api/packages"},
+        {"action": "Attest a package on Stellar Testnet", "route": "POST /api/packages/{package_id}/attest"},
+        {"action": "Read the audit trail", "route": "GET /api/audit"},
+        {"action": "Export a package bundle", "route": "GET /api/packages/{package_id}/bundle"}
+      ],
+      "must_not": [
+        "POST /api/evidence/{evidence_id}/review"
+      ]
+    }
+  ]
+}
