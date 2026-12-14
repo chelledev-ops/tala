@@ -31,3 +31,24 @@ that any LGU or office has agreed to take part.
 | Package signed off | System administrator attests | 2 working days |
 | Mismatch reported by a verifier | Reviewer acknowledges | 2 working days |
 | Suspected account compromise | System administrator disables the account | same day |
+
+## How the roles map to TALA today
+
+TALA has three staff roles: `LGU Administrator`, `LGU Reviewer` and
+`Auditor`. Public pages need no account.
+
+| Operational role | TALA role in the pilot | Fit |
+|---|---|---|
+| Project encoder | none: records are prepared offline and loaded by the system administrator | **Gap.** No project or milestone editor |
+| Evidence submitter | `LGU Administrator` | **Gap.** Upload is administrator-only, so a submitter can also create and attest packages |
+| Reviewer | `LGU Reviewer` | Fits: can approve/reject evidence, export bundles and read the audit trail; cannot upload, package or attest |
+| Verifier (staff) | `Auditor` | Fits: can export bundles and read the audit trail; cannot change anything |
+| Verifier (public) | no account | Fits: verification pages and QR codes are public |
+| System administrator | `LGU Administrator`, plus access to the server's configuration and Stellar key | Fits, but shares its TALA role with the submitter |
+
+Until TALA has a separate submitter role, the pilot keeps the separation of
+duties by procedure: the submitter's administrator account is used only for
+uploads, and the audit trail is checked weekly for any `PACKAGE_CREATED` or
+`STELLAR_ATTESTATION_CONFIRMED` entry made by a submitter's account. The
+routes each TALA role can reach are listed in
+[ACCESS_REVIEW.md](ACCESS_REVIEW.md), generated from the code.
