@@ -29,3 +29,18 @@ pilot the system administrator loads the encoder's records with a reviewed
 import, as `backend/seed_data.py` does for the demonstration data. A record
 change after a package is attested makes that package verify as a mismatch,
 which is correct, so corrections must go through a new package (stage 5).
+
+## 2. Milestones
+
+**Who:** project encoder. **Checked by:** reviewer.
+
+The encoder adds the milestones the LGU already reports for the project (for
+example mobilization, 50% accomplishment, completion and turnover), with their
+order, target dates and status. A milestone scopes a package: a
+milestone-level package commits the milestone record together with the
+project record.
+
+**Recorded:** the milestone record.
+
+**Gap:** as for projects, milestones are loaded by the system administrator;
+there is no milestone editor.
