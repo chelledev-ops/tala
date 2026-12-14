@@ -16,6 +16,9 @@ async def _update_one(self, query, update):
 @pytest.fixture(autouse=True)
 def _writable(db, monkeypatch):
     monkeypatch.setattr(type(db.evidence), "update_one", _update_one, raising=False)
+    # Uploaded documents carry their project and milestone; the fixtures omit them.
+    for doc in db.evidence.docs:
+        doc.update(project_id="p1", milestone_id="m1")
 
 
 @pytest.mark.parametrize("decision", ["Approved", "Rejected"])
