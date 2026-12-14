@@ -82,9 +82,10 @@ the LGU's public source before the first package for that project is made.
 **Recorded:** the new status; an `EVIDENCE_REVIEWED` audit entry with the
 previous and resulting status and the reviewer's account.
 
-**Gap:** a package can be created and attested from documents that are still
-Submitted or were Rejected; nothing ties attestation to review. A pilot needs
-attestation to be refused until every document in the package is Approved.
+**Pilot mode:** outside pilot mode a package can be attested from documents
+that are still Submitted or were Rejected. With `TALA_PILOT_MODE=1`,
+attestation is refused until every document in the package is Approved (see
+[ACCESS_CONTROLS.md](ACCESS_CONTROLS.md)).
 
 ## 5. Evidence package
 

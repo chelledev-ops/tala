@@ -107,6 +107,21 @@ python study.py report
 
 Pilot runs and findings so far are in [`verification/FINDINGS.md`](verification/FINDINGS.md).
 
+## LGU pilot readiness
+
+[`lgu-pilot/`](lgu-pilot/README.md) prepares a bounded pilot with one LGU
+office: the workflow from project records to public verification, the
+operational roles (project encoder, evidence submitter, reviewer, verifier,
+system administrator), required access controls, data-handling boundaries,
+assumptions, risks and prioritized next steps. Setting `TALA_PILOT_MODE=1`
+switches off the demo controls and requires reviewer approval before
+attestation. An access review generated from the code checks each pilot role
+against the routes it can reach.
+
+No LGU has adopted, approved or endorsed TALA. No external stakeholder
+sessions have been held yet; the package has been validated internally
+against representative roles.
+
 ## Open specification
 
 The rules that turn a package into its commitment are published in [`spec/`](spec/README.md) under the **MIT License**, so anyone can build an independent verifier:
@@ -145,6 +160,7 @@ TALA currently runs on **Stellar Testnet**. The application includes synthetic d
 | [`contracts/`](contracts/README.md) | Soroban attestation contract (Rust) |
 | [`spec/`](spec/README.md) | Canonicalization and bundle specifications, test vectors, and reference code (MIT) |
 | [`verification/`](verification/README.md) | Independent verification study: protocol, snapshots, attempt records and report |
+| [`lgu-pilot/`](lgu-pilot/README.md) | LGU pilot-readiness and stakeholder-validation package |
 
 ---
 
