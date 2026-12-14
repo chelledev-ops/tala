@@ -84,8 +84,8 @@ def test_outside_pilot_mode_attestation_is_unchanged(db, client, monkeypatch):
 @pytest.mark.parametrize("on", [True, False])
 def test_packages_are_marked_demo_only_outside_pilot_mode(db, client, monkeypatch, on):
     monkeypatch.setenv("TALA_PILOT_MODE", "1" if on else "0")
-    for doc in db.evidence.docs:  # uploaded documents carry their project
-        doc["project_id"] = "p1"
+    for doc in db.evidence.docs:  # uploaded documents carry their project and milestone
+        doc.update(project_id="p1", milestone_id="m1")
     res = client.post("/api/packages", json={"project_id": "p1", "milestone_id": "m1"},
                       headers=_token(server.ROLE_ADMIN))
     assert res.status_code == 200, res.text
