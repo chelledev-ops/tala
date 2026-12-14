@@ -79,3 +79,18 @@ def test_outside_pilot_mode_attestation_is_unchanged(db, client, monkeypatch):
     res = client.post("/api/packages/pkg-1/attest", headers=_token(server.ROLE_ADMIN))
     assert res.status_code == 200, res.text
     assert res.json()["status"] == "Attested"
+
+
+@pytest.mark.parametrize("on", [True, False])
+def test_packages_are_marked_demo_only_outside_pilot_mode(db, client, monkeypatch, on):
+    monkeypatch.setenv("TALA_PILOT_MODE", "1" if on else "0")
+    res = client.post("/api/packages", json={"project_id": "p1", "milestone_id": "m1"},
+                      headers=_token(server.ROLE_ADMIN))
+    assert res.status_code == 200, res.text
+    assert res.json()["is_demo"] is (not on)
+
+
+@pytest.mark.parametrize("on", [True, False])
+def test_status_reports_pilot_mode(client, monkeypatch, on):
+    monkeypatch.setenv("TALA_PILOT_MODE", "1" if on else "")
+    assert client.get("/api/").json()["pilot_mode"] is on

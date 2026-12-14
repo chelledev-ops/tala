@@ -237,7 +237,9 @@ async def create_package(req: CreatePackageReq, user: dict = Depends(require_rol
         "milestone_id": req.milestone_id, "scope": "milestone" if milestone else "project",
         "document_ids": [d["id"] for d in docs], "canonical_json": canonical, "sha256": pkg_hash,
         "status": "Draft", "stellar_commitment": None, "stellar_tx": None, "stellar_ledger": None,
-        "explorer_url": None, "horizon_url": None, "attested_at": None, "is_demo": True,
+        "explorer_url": None, "horizon_url": None, "attested_at": None,
+        # Pilot packages are real LGU records, not demonstration data.
+        "is_demo": not pilot_mode(),
         "created_at": now_iso(),
     }
     await db.packages.insert_one(pkg)
@@ -539,7 +541,8 @@ async def list_pilot_requests(user: dict = Depends(require_roles(ROLE_ADMIN))):
 
 @api.get("/")
 async def root():
-    return {"service": "TALA", "org": "ISLA Camp Center, Inc.", "network": "stellar-testnet", "status": "ok"}
+    return {"service": "TALA", "org": "ISLA Camp Center, Inc.", "network": "stellar-testnet", "status": "ok",
+            "pilot_mode": pilot_mode()}
 
 
 app.include_router(api)
