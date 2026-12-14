@@ -5,6 +5,7 @@ import os
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Literal
 
 from dotenv import load_dotenv
 
@@ -377,7 +378,8 @@ async def verify(project_id: str, package_id: str):
 
 # ---------- Evidence review (reviewer) ----------
 class ReviewReq(BaseModel):
-    decision: str  # Approved | Rejected
+    # Anything else used to be stored as the document's status as given.
+    decision: Literal["Approved", "Rejected"]
 
 
 @api.post("/evidence/{evidence_id}/review")
