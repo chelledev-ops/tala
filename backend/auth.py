@@ -59,14 +59,16 @@ async def get_current_user(authorization: str | None = Header(default=None)) -> 
 
 
 def require_roles(*roles: str):
-    async def _dep(user: dict = None):  # placeholder, replaced below
-        pass
+    """A FastAPI dependency that lets in only users holding one of ``roles``.
 
-    # Build a FastAPI dependency that enforces role membership.
+    The roles are kept on the dependency as ``allowed_roles`` so the access
+    each route grants can be listed from the code (see access_matrix.py).
+    """
     async def dependency(authorization: str | None = Header(default=None)) -> dict:
         user = await get_current_user(authorization)
         if user["role"] not in roles:
             raise HTTPException(status_code=403, detail="Insufficient permissions")
         return user
 
+    dependency.allowed_roles = tuple(roles)
     return dependency
