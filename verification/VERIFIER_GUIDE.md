@@ -37,7 +37,7 @@ Options:
 | `--offline` | Local checks only; nothing is compared with Stellar |
 | `--allow-single-party` | Accept bundles attested by TALA alone (made before two-party attestation) |
 
-The exit status is 0 for `FULL MATCH`, `MANIFEST MATCH` or `NOT ATTESTED`, and 1 for `MISMATCH`.
+The exit status is 0 for `FULL MATCH`, `MANIFEST MATCH`, `SIGNED MATCH` or `NOT ATTESTED`, and 1 for `MISMATCH`.
 
 ### Web page
 
@@ -81,6 +81,7 @@ The rules are specified in [two-party attestation v1](../spec/attestation/two-pa
 | **FULL MATCH** | Every document is present and unchanged, the manifest matches the commitment on Stellar, and both required signatures are valid. |
 | **MANIFEST MATCH** | The manifest matches Stellar and both signatures are valid, but one or more document files were not in the bundle, for example because you are not authorized to hold them. Those documents are listed as "hash recorded, file not checked". This is a lower level of assurance: the manifest was co-signed, but the missing files were not checked. |
 | **MISMATCH** | A file differs from its hash, the manifest differs from the commitment on Stellar, a signature is invalid, or the two required signers did not both sign. The failed checks say which. |
+| **SIGNED MATCH** | Horizon has no record of the transaction, for example after a Testnet reset, or you ran `--offline`. The bundle's proof (the signed transaction and the account's signer history, recorded by TALA when the attestation was accepted) shows that both keys signed a transaction carrying this commitment. This is weaker than a match on the ledger: it does not show the network accepted the transaction, and the signer history is TALA's record of the ledger. Confirm the two keys independently (§6). |
 | **NOT ATTESTED** | The bundle names no Stellar transaction, so there is nothing to compare with. |
 
 Every document is reported as **verified**, **not provided**, **mismatch** or **not in manifest**.
@@ -123,8 +124,10 @@ Expert link to see the two signatures and the account's signers.
 ## 7. Limits
 
 - **Testnet history is temporary.** Stellar Testnet is reset from time to time and its history is lost at a
-  reset. After a reset, Testnet attestations can no longer be checked. Long-term history on mainnet is outside
-  the current scope.
+  reset. Two-party bundles exported since 2026-12-18 carry a proof (the signed transaction and the signer history)
+  and still verify after a reset, as `SIGNED MATCH`. Older bundles, and anything that depends on the ledger
+  confirming the transaction, cannot be checked after a reset. Long-term history on mainnet is outside the current
+  scope. See the [reset check](../e2e/RESET_CHECK.md).
 - **Horizon history.** The signer check needs the account's full history. A Horizon server that has pruned old
   history may not have it; the verifier notes when the account's creation is missing.
 - **Older bundles.** Bundles attested before two-party attestation (method `memo` or `soroban`) were signed by

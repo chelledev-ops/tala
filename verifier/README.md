@@ -20,7 +20,7 @@ node cli.mjs tala-bundle-PKG-2026-001.zip            # or open index.html from a
 | `index.html`, `app.js`, `style.css` | The browser page; host it anywhere, e.g. GitHub Pages |
 | `src/canonical.js` | Canonicalization v1, written independently of TALA's Python |
 | `src/stellar.js` | Horizon reads, envelope and signature checks, signer history at a ledger |
-| `src/verify.js` | The checks and the result: `FULL MATCH`, `MANIFEST MATCH`, `MISMATCH`, `NOT ATTESTED` |
+| `src/verify.js` | The checks and the result: `FULL MATCH`, `MANIFEST MATCH`, `SIGNED MATCH` (from the bundle's proof when the ledger has no record, e.g. after a Testnet reset), `MISMATCH`, `NOT ATTESTED` |
 | `test/` | `npm test`: every published vector, ZIP reading, and tamper cases on real signed transactions |
 
 How to use it and what a match proves: [verifier guide](../verification/VERIFIER_GUIDE.md).
