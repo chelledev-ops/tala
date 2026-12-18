@@ -48,9 +48,11 @@ export default function ProjectDetail() {
   const { user } = useAuth();
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [twoParty, setTwoParty] = useState({ enabled: false });
 
   const load = useCallback(() => {
     api.get(`/projects/${id}`).then((r) => setData(r.data));
+    api.get("/two-party/config").then((r) => setTwoParty(r.data)).catch(() => {});
   }, [id]);
 
   useEffect(() => {
@@ -288,10 +290,18 @@ export default function ProjectDetail() {
                   </Link>
                   <VerifyQR projectId={project.id} packageId={pkg.id} packageCode={pkg.package_code} projectName={project.name} />
                   {canExportBundle(user) && <ExportBundleButton pkg={pkg} />}
-                  {isAdmin && !pkg.stellar_tx && (
+                  {isAdmin && !pkg.stellar_tx && !twoParty.enabled && (
                     <Button data-testid={`attest-${pkg.package_code}`} size="sm" disabled={busy} className="text-xs bg-emerald-600 hover:bg-emerald-500" onClick={() => attest(pkg.id, pkg.package_code)}>
                       Attest to Stellar
                     </Button>
+                  )}
+                  {isAdmin && !pkg.stellar_tx && twoParty.enabled && (
+                    <Link to="/manage"><Button size="sm" variant="outline" className="text-xs">
+                      {pkg.pending_attestation ? "Waiting for the reviewer" : "Sign as TALA on the Packages page"}
+                    </Button></Link>
+                  )}
+                  {isReviewer && !pkg.stellar_tx && pkg.pending_attestation && (
+                    <Link to="/review-sign"><Button size="sm" className="text-xs bg-[#0B192C] hover:bg-[#13294a]">Review and sign</Button></Link>
                   )}
                 </div>
               </div>
