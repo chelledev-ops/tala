@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
-from fastapi import (APIRouter, Depends, FastAPI, File, Form,
+from fastapi import (APIRouter, Body, Depends, FastAPI, File, Form,
                      HTTPException, Query, Response, UploadFile)
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel
@@ -20,6 +20,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 import bundle
 import evidence as ev
+import records as rc
 import stellar_service as ss
 import storage_service as storage
 import two_party as tp
@@ -165,6 +166,140 @@ async def get_project(project_id: str):
     for pkg in packages:
         pkg.pop("canonical_json", None)
     return {"project": project, "milestones": milestones, "evidence": evidence, "packages": packages}
+
+
+# ---------- Project and milestone editor (records.py) ----------
+def _record_error(exc: rc.RecordError) -> HTTPException:
+    return HTTPException(422, {"field": exc.field, "message": str(exc)})
+
+
+async def _project_locks(project: dict) -> dict:
+    packages = await db.packages.find({"project_id": project["id"]}, NO_ID).to_list(1000)
+    return rc.project_locks(project, packages)
+
+
+async def _milestone_locks(milestone: dict) -> dict:
+    packages = await db.packages.find({"milestone_id": milestone["id"]}, NO_ID).to_list(1000)
+    return rc.milestone_locks(milestone, packages)
+
+
+def _changed_summary(changed: dict) -> str:
+    return "; ".join(f"{k}: {old!r} -> {new!r}" for k, (old, new) in sorted(changed.items()))[:500]
+
+
+@api.get("/projects/{project_id}/locks")
+async def project_record_locks(project_id: str, user: dict = Depends(require_roles(ROLE_ADMIN))):
+    """Which project and milestone fields are locked by attested packages, and by which."""
+    project = await db.projects.find_one({"id": project_id}, NO_ID)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    milestones = await db.milestones.find({"project_id": project_id}, NO_ID).to_list(200)
+    return {
+        "project": await _project_locks(project),
+        "milestones": {m["id"]: await _milestone_locks(m) for m in milestones},
+    }
+
+
+@api.post("/projects")
+async def create_project(payload: dict = Body(...), user: dict = Depends(require_roles(ROLE_ADMIN))):
+    try:
+        fields = rc.clean(payload, rc.PROJECT_VALIDATORS)
+        for required in ("project_code", "name", "lgu_id", "value", "status", "progress"):
+            if required not in fields:
+                raise rc.RecordError(required, "is required")
+        rc.check_dates(fields.get("start_date"), fields.get("target_completion"))
+    except rc.RecordError as exc:
+        raise _record_error(exc)
+    lgu = await db.lgus.find_one({"id": fields["lgu_id"]}, NO_ID)
+    if not lgu:
+        raise _record_error(rc.RecordError("lgu_id", "is not a known LGU"))
+    if await db.projects.find_one({"project_code": fields["project_code"]}, NO_ID):
+        raise HTTPException(409, {"field": "project_code", "message": f"{fields['project_code']} is already in use"})
+    project = {
+        "funding_source": None, "contractor": None, "location": None, "start_date": None,
+        "target_completion": None, "description": None,
+        **fields, "id": nid(), "lgu_name": lgu["name"], "is_demo": not pilot_mode(), "created_at": now_iso(),
+    }
+    await db.projects.insert_one(project)
+    project.pop("_id", None)
+    await write_audit("PROJECT_CREATED", user, project_id=project["id"], result=f"{project['project_code']} {project['name']}")
+    return project
+
+
+@api.patch("/projects/{project_id}")
+async def update_project(project_id: str, payload: dict = Body(...), user: dict = Depends(require_roles(ROLE_ADMIN))):
+    project = await db.projects.find_one({"id": project_id}, NO_ID)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    try:
+        fields = rc.clean(payload, rc.PROJECT_VALIDATORS)
+        merged = {**project, **fields}
+        rc.check_dates(merged.get("start_date"), merged.get("target_completion"))
+        changed = rc.changes(project, fields)
+        rc.refuse_locked(changed, await _project_locks(project))
+    except rc.RecordError as exc:
+        raise HTTPException(409 if "attested package" in str(exc) else 422, {"field": exc.field, "message": str(exc)})
+    if not changed:
+        return project
+    update = {k: new for k, (_, new) in changed.items()}
+    if "project_code" in update and await db.projects.find_one({"project_code": update["project_code"]}, NO_ID):
+        raise HTTPException(409, {"field": "project_code", "message": f"{update['project_code']} is already in use"})
+    if "lgu_id" in update:
+        lgu = await db.lgus.find_one({"id": update["lgu_id"]}, NO_ID)
+        if not lgu:
+            raise _record_error(rc.RecordError("lgu_id", "is not a known LGU"))
+        update["lgu_name"] = lgu["name"]
+    update["updated_at"] = now_iso()
+    await db.projects.update_one({"id": project_id}, {"$set": update})
+    await write_audit("PROJECT_UPDATED", user, project_id=project_id, result=_changed_summary(changed))
+    return {**project, **update}
+
+
+@api.post("/projects/{project_id}/milestones")
+async def create_milestone(project_id: str, payload: dict = Body(...), user: dict = Depends(require_roles(ROLE_ADMIN))):
+    project = await db.projects.find_one({"id": project_id}, NO_ID)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    try:
+        fields = rc.clean(payload, rc.MILESTONE_VALIDATORS)
+        for required in ("event", "date", "responsible_office", "status", "verification_status"):
+            if required not in fields:
+                raise rc.RecordError(required, "is required")
+    except rc.RecordError as exc:
+        raise _record_error(exc)
+    existing = await db.milestones.find({"project_id": project_id}, NO_ID).to_list(200)
+    milestone = {
+        "category": None, "amount": None, **fields,
+        "title": fields.get("title") or fields["event"],
+        "order": fields.get("order") or max((m.get("order", 0) for m in existing), default=0) + 1,
+        "id": nid(), "project_id": project_id, "created_at": now_iso(),
+    }
+    await db.milestones.insert_one(milestone)
+    milestone.pop("_id", None)
+    await write_audit("MILESTONE_CREATED", user, project_id=project_id, milestone_id=milestone["id"],
+                      result=f"{milestone['event']} ({milestone['date']})")
+    return milestone
+
+
+@api.patch("/milestones/{milestone_id}")
+async def update_milestone(milestone_id: str, payload: dict = Body(...), user: dict = Depends(require_roles(ROLE_ADMIN))):
+    milestone = await db.milestones.find_one({"id": milestone_id}, NO_ID)
+    if not milestone:
+        raise HTTPException(404, "Milestone not found")
+    try:
+        fields = rc.clean(payload, rc.MILESTONE_VALIDATORS)
+        changed = rc.changes(milestone, fields)
+        rc.refuse_locked(changed, await _milestone_locks(milestone))
+    except rc.RecordError as exc:
+        raise HTTPException(409 if "attested package" in str(exc) else 422, {"field": exc.field, "message": str(exc)})
+    if not changed:
+        return milestone
+    update = {k: new for k, (_, new) in changed.items()}
+    update["updated_at"] = now_iso()
+    await db.milestones.update_one({"id": milestone_id}, {"$set": update})
+    await write_audit("MILESTONE_UPDATED", user, project_id=milestone["project_id"], milestone_id=milestone_id,
+                      result=_changed_summary(changed))
+    return {**milestone, **update}
 
 
 # ---------- Packages ----------
