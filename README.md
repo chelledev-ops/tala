@@ -107,6 +107,26 @@ python study.py report
 
 Pilot runs and findings so far are in [`verification/FINDINGS.md`](verification/FINDINGS.md).
 
+## Two-party attestation and the standalone verifier
+
+New attestations can be recorded from a Stellar account that needs **both TALA's and an independent reviewer's
+signature** ([spec](spec/attestation/two-party-v1.md)): TALA builds and signs the transaction, the reviewer adds
+their signature in their own wallet, and the network refuses a transaction signed by one party alone.
+
+[`verifier/`](verifier/README.md) is an MIT-licensed browser page and command-line tool that checks a bundle
+against Stellar **without TALA**. It recomputes the commitment locally, reads the transaction and the account's
+signer history straight from Horizon, verifies both signatures, and reports `FULL MATCH`, `MANIFEST MATCH` or
+`MISMATCH` with a status for every document. It contacts only the Horizon server.
+
+```sh
+node verifier/cli.mjs tala-bundle-PKG-2026-001.zip
+```
+
+[`e2e/`](e2e/README.md) holds the end-to-end evidence: 12 Testnet runs through the two-party flow, 12
+verifications with TALA's website and API blocked, an 18-scenario tamper matrix, and a cross-implementation test
+on every vector. How to verify, and what a match does and does not prove, is in the
+[verifier guide](verification/VERIFIER_GUIDE.md).
+
 ## LGU pilot readiness
 
 [`lgu-pilot/`](lgu-pilot/README.md) prepares a bounded pilot with one LGU
@@ -159,7 +179,9 @@ TALA currently runs on **Stellar Testnet**. The application includes synthetic d
 | [`backend/`](backend) | API, evidence packaging, hashing, and Stellar integration |
 | [`contracts/`](contracts/README.md) | Soroban attestation contract (Rust) |
 | [`spec/`](spec/README.md) | Canonicalization and bundle specifications, test vectors, and reference code (MIT) |
-| [`verification/`](verification/README.md) | Independent verification study: protocol, snapshots, attempt records and report |
+| [`verifier/`](verifier/README.md) | Standalone verifier: browser page and CLI (MIT) |
+| [`e2e/`](e2e/README.md) | End-to-end Testnet runs, blocked-network verifications, tamper matrix and demo |
+| [`verification/`](verification/README.md) | Independent verification study, and the [verifier guide](verification/VERIFIER_GUIDE.md) |
 | [`lgu-pilot/`](lgu-pilot/README.md) | LGU pilot-readiness and stakeholder-validation package |
 
 ---
