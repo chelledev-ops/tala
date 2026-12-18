@@ -1,13 +1,14 @@
 // The browser verifier: same code as the command line, run in the page.
 // SPDX-License-Identifier: MIT
 import { createHorizon } from "./src/stellar.js";
-import { FULL_MATCH, MANIFEST_MATCH, MISMATCH, verifyBundle } from "./src/verify.js";
+import { FULL_MATCH, MANIFEST_MATCH, MISMATCH, SIGNED_MATCH, verifyBundle } from "./src/verify.js";
 import { readZip } from "./src/zip.js";
 
 const $ = (id) => document.getElementById(id);
 const MEANING = {
   [FULL_MATCH]: "Every document is present and unchanged, the manifest matches the commitment on Stellar, and both required signatures are valid.",
   [MANIFEST_MATCH]: "The manifest matches the commitment on Stellar and both signatures are valid, but some document files were not provided. Their hashes are recorded; the files themselves were not checked. This is a lower level of assurance.",
+  [SIGNED_MATCH]: "Horizon has no record of this transaction (for example after a Testnet reset), but the proof inside the bundle shows that both TALA and the reviewer signed a transaction carrying this commitment. This does not show the network accepted it; confirm the two keys independently.",
   [MISMATCH]: "This bundle is not the one recorded on Stellar, or the attestation was not signed by both parties. See the failed checks below.",
 };
 
@@ -34,7 +35,7 @@ function show(report) {
   for (const id of ["documents", "signers"]) $(id).querySelector("tbody").replaceChildren();
   const v = $("verdict");
   v.textContent = report.result;
-  v.className = "verdict " + ({ [FULL_MATCH]: "v-full", [MANIFEST_MATCH]: "v-manifest", [MISMATCH]: "v-mismatch" }[report.result] || "v-other");
+  v.className = "verdict " + ({ [FULL_MATCH]: "v-full", [MANIFEST_MATCH]: "v-manifest", [MISMATCH]: "v-mismatch", [SIGNED_MATCH]: "v-signed" }[report.result] || "v-other");
   v.dataset.result = report.result;
   $("meaning").textContent = MEANING[report.result] || report.notes.at(-1) || "";
   const facts = [["Commitment", report.commitment], ["Transaction", report.stellar?.tx_hash], ["Ledger", report.stellar?.ledger],

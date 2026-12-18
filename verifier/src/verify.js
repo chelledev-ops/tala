@@ -23,6 +23,7 @@ export const MANIFEST_MATCH = "MANIFEST MATCH";
 export const MISMATCH = "MISMATCH";
 export const NOT_ATTESTED = "NOT ATTESTED";
 export const OFFLINE = "OFFLINE CHECKS ONLY";
+export const SIGNED_MATCH = "SIGNED MATCH";
 
 export const DOC_VERIFIED = "verified";
 export const DOC_NOT_PROVIDED = "not provided";
@@ -148,13 +149,19 @@ export async function verifyBundle(files, options = {}) {
     notes.push("bundle.json records a different commitment from the manifest's SHA-256; Stellar decides.");
   }
   if (!options.horizon) {
+    if (stellar.method === "two_party" && stellar.proof) {
+      notes.push("Offline: checking the bundle's attestation proof instead of the ledger.");
+      await checkProof(stellar, commitment, check, notes, out);
+      return finish(checks.every((c) => c.ok) ? SIGNED_MATCH : MISMATCH);
+    }
     notes.push("Offline: the commitment was not compared with Stellar.");
     return finish(checks.every((c) => c.ok) ? OFFLINE : MISMATCH);
   }
 
-  await checkStellar(stellar, commitment, options, check, notes, out);
+  const fromProof = await checkStellar(stellar, commitment, options, check, notes, out);
 
   if (!checks.every((c) => c.ok)) return finish(MISMATCH);
+  if (fromProof) return finish(SIGNED_MATCH);
   const complete = out.documents.every((d) => d.status === DOC_VERIFIED);
   return finish(complete ? FULL_MATCH : MANIFEST_MATCH);
 }
@@ -162,17 +169,23 @@ export async function verifyBundle(files, options = {}) {
 async function checkStellar(stellar, commitment, options, check, notes, out) {
   const horizon = options.horizon;
   const txHash = String(stellar.tx_hash || "").toLowerCase();
-  if (!check(/^[0-9a-f]{64}$/.test(txHash), "the Stellar transaction hash is well formed")) return;
+  if (!check(/^[0-9a-f]{64}$/.test(txHash), "the Stellar transaction hash is well formed")) return false;
   if (stellar.network_passphrase && stellar.network_passphrase !== TESTNET_PASSPHRASE) {
     check(false, "the attestation is on Stellar Testnet");
-    return;
+    return false;
   }
   let tx;
   try {
     tx = await horizon.transaction(txHash);
   } catch (e) {
+    if (e.status === 404 && stellar.method === "two_party" && stellar.proof) {
+      notes.push(`${horizon.base} has no record of transaction ${txHash.slice(0, 12)}… (for example after a Testnet reset); ` +
+        "checking the bundle's attestation proof instead. This does not show the network accepted it.");
+      await checkProof(stellar, commitment, check, notes, out);
+      return true;
+    }
     check(false, `transaction ${txHash.slice(0, 12)}… was found on ${horizon.base} (${e.message})`);
-    return;
+    return false;
   }
   check(true, `transaction ${txHash.slice(0, 12)}… was found on ${horizon.base}`);
   check(tx.successful === true, "the transaction succeeded");
@@ -188,7 +201,10 @@ async function checkStellar(stellar, commitment, options, check, notes, out) {
     parts = splitEnvelope(envelope);
   } catch (e) {
     check(false, `the transaction envelope can be read (${e.message})`);
-    return;
+    return false;
+  }
+  if (stellar.proof?.envelope_xdr && stellar.proof.envelope_xdr !== tx.envelope_xdr) {
+    notes.push("The bundle's attestation proof differs from the envelope on the ledger; the ledger was used.");
   }
   check((await transactionHash(parts.tx)) === txHash, "the envelope hashes to the transaction hash");
 
@@ -206,12 +222,12 @@ async function checkStellar(stellar, commitment, options, check, notes, out) {
     const msg = `the commitment was recorded by one party only (method ${stellar.method || "memo"})`;
     if (options.allowSingleParty) notes.push(`${msg}; accepted because single-party attestations were allowed`);
     else check(false, `two parties signed the attestation: ${msg}`);
-    return;
+    return false;
   }
 
   // Two-party: the account, both signatures, and the signer set at that ledger.
   const account = stellar.account;
-  if (!check(isAccount(account), "the bundle names a valid attestation account")) return;
+  if (!check(isAccount(account), "the bundle names a valid attestation account")) return false;
   const source = sourceKey(parts.tx);
   check(source && toHex(source) === toHex(decodeAccount(account)), "the transaction was sent from the attestation account");
   check(hasCommitmentData(parts.tx, raw), "the transaction's manage_data entry is this commitment");
@@ -221,7 +237,7 @@ async function checkStellar(stellar, commitment, options, check, notes, out) {
     operations = await horizon.accountOperations(account);
   } catch (e) {
     check(false, `the attestation account's history was read from Horizon (${e.message})`);
-    return;
+    return false;
   }
   const config = signersAt(account, operations, tx.paging_token);
   out.signerHistory = config.changes;
@@ -243,4 +259,41 @@ async function checkStellar(stellar, commitment, options, check, notes, out) {
     weight: sigs.weights[key],
     signed: sigs.valid.includes(key),
   }));
+  return false;
+}
+
+/** Two-party checks from the bundle's proof alone (two-party-v1 §6), when the ledger has no record. */
+async function checkProof(stellar, commitment, check, notes, out) {
+  const proof = stellar.proof;
+  const txHash = String(stellar.tx_hash || "").toLowerCase();
+  const raw = fromHex(commitment);
+  let parts;
+  try {
+    parts = splitEnvelope(fromBase64(proof.envelope_xdr || ""));
+  } catch (e) {
+    check(false, `the proof's transaction envelope can be read (${e.message})`);
+    return;
+  }
+  check((await transactionHash(parts.tx)) === txHash, "the proof's envelope hashes to the bundle's transaction hash");
+  check(hasHashMemo(parts.tx, raw), "the proof's transaction carries this commitment as its hash memo");
+  check(hasCommitmentData(parts.tx, raw), "the proof's manage_data entry is this commitment");
+  const account = stellar.account;
+  if (!check(isAccount(account), "the bundle names a valid attestation account")) return;
+  const source = sourceKey(parts.tx);
+  check(source && toHex(source) === toHex(decodeAccount(account)), "the proof's transaction was sent from the attestation account");
+  if (!check(Array.isArray(proof.signer_history) && proof.signer_history.length > 0, "the proof includes the account's signer history")) return;
+  // The history was cut at the transaction when it was recorded, so apply all of it.
+  const config = signersAt(account, proof.signer_history, (1n << 63n).toString());
+  out.signerHistory = config.changes;
+  const sigs = await checkSignatures(account, config, parts.signatures, txHash);
+  check(sigs.twoParty, `the recorded signer set needed two signers (master weight ${config.master}, threshold ${sigs.threshold})`);
+  check(sigs.allSigned, "every required signer signed");
+  const expected = stellar.signers || {};
+  const labels = Object.fromEntries(Object.entries(expected).map(([role, key]) => [key, role]));
+  check(Object.keys(expected).length === 2 && sigs.weighted.length === 2 && sigs.weighted.every((k) => labels[k]),
+    "the bundle's TALA and reviewer keys are the recorded signers");
+  out.signers = sigs.weighted.map((key) => ({ key, role: labels[key] || "unknown", weight: sigs.weights[key], signed: sigs.valid.includes(key) }));
+  out.stellar.proof_captured_at = proof.captured_at ?? null;
+  notes.push(`Signer history recorded by TALA at ${proof.captured_at ?? "an unknown time"} from ${proof.horizon ?? "an unknown Horizon server"}; ` +
+    "confirm the two keys independently.");
 }

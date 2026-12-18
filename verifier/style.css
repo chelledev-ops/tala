@@ -18,6 +18,7 @@ details input[type=url] { width: 100%; padding: 6px 8px; }
 .verdict.v-full { background: var(--ok); }
 .verdict.v-manifest { background: var(--warn); }
 .verdict.v-mismatch { background: var(--bad); }
+.verdict.v-signed { background: #1d4ed8; }
 .verdict.v-other { background: var(--muted); }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
 dt { color: var(--muted); }

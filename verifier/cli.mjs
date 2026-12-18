@@ -10,7 +10,8 @@
 //
 // The only host it contacts is the Horizon server (horizon-testnet.stellar.org
 // unless --horizon says otherwise). Every request is listed in the output.
-// Exit status: 0 FULL MATCH, MANIFEST MATCH or NOT ATTESTED; 1 MISMATCH; 2 bad usage.
+// Exit status: 0 FULL MATCH, MANIFEST MATCH, SIGNED MATCH or NOT ATTESTED; 1 MISMATCH; 2 bad usage.
+// SIGNED MATCH: Horizon has no record (e.g. after a Testnet reset) but the bundle's proof checks out.
 //
 // SPDX-License-Identifier: MIT
 
@@ -24,7 +25,7 @@ import { MISMATCH, verifyBundle } from "./src/verify.js";
 
 const USAGE = readFileSync(new URL(import.meta.url), "utf8")
   .split("\n")
-  .slice(1, 15)
+  .slice(1, 16)
   .map((l) => l.replace(/^\/\/ ?/, ""))
   .join("\n");
 
