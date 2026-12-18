@@ -56,3 +56,4 @@ yarn-error.log*
 e2e/.secrets/
 # Exported bundles from the end-to-end runs are evidence: keep them
 !e2e/bundles/*.zip
+!e2e/tamper/*.zip
