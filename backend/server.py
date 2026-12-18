@@ -183,8 +183,11 @@ async def _milestone_locks(milestone: dict) -> dict:
     return rc.milestone_locks(milestone, packages)
 
 
-def _changed_summary(changed: dict) -> str:
-    return "; ".join(f"{k}: {old!r} -> {new!r}" for k, (old, new) in sorted(changed.items()))[:500]
+def _changed_states(changed: dict) -> dict:
+    """The audit trail's previous and resulting state for an edit, field by field."""
+    keys = sorted(changed)
+    return {"prev": "; ".join(f"{k}={changed[k][0]!r}" for k in keys)[:500],
+            "result": "; ".join(f"{k}={changed[k][1]!r}" for k in keys)[:500]}
 
 
 @api.get("/projects/{project_id}/locks")
@@ -251,7 +254,7 @@ async def update_project(project_id: str, payload: dict = Body(...), user: dict 
         update["lgu_name"] = lgu["name"]
     update["updated_at"] = now_iso()
     await db.projects.update_one({"id": project_id}, {"$set": update})
-    await write_audit("PROJECT_UPDATED", user, project_id=project_id, result=_changed_summary(changed))
+    await write_audit("PROJECT_UPDATED", user, project_id=project_id, **_changed_states(changed))
     return {**project, **update}
 
 
@@ -298,7 +301,7 @@ async def update_milestone(milestone_id: str, payload: dict = Body(...), user: d
     update["updated_at"] = now_iso()
     await db.milestones.update_one({"id": milestone_id}, {"$set": update})
     await write_audit("MILESTONE_UPDATED", user, project_id=milestone["project_id"], milestone_id=milestone_id,
-                      result=_changed_summary(changed))
+                      **_changed_states(changed))
     return {**milestone, **update}
 
 
