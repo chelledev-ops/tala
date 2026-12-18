@@ -95,6 +95,20 @@ def test_memo_of_another_commitment_fails():
     assert _failed(report) == ["the transaction's hash memo is this commitment"]
 
 
+def test_two_party_attestation_confirms_the_commitment_and_account():
+    account = "G" + "A" * 55
+    stellar = dict(_stellar("two_party"), account=account)
+    report, _ = _run(stellar, dict(_memo_tx(), source_account=account))
+    assert report.ok, _failed(report)
+    assert any("standalone verifier" in n for n in report.notes)
+
+
+def test_two_party_attestation_from_another_account_fails():
+    stellar = dict(_stellar("two_party"), account="G" + "A" * 55)
+    report, _ = _run(stellar, dict(_memo_tx(), source_account="G" + "Z" * 55))
+    assert _failed(report) == ["the transaction was sent from the two-party attestation account"]
+
+
 def test_failed_transaction_and_wrong_ledger_fail():
     tx = dict(_memo_tx(), successful=False, ledger=99)
     report, _ = _run(_stellar("memo"), tx)

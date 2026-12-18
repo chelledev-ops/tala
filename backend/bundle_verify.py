@@ -225,6 +225,12 @@ def check_stellar(stellar: dict, commitment: str, report: Report,
     else:
         memo = base64.b64decode(tx.get("memo") or "") if tx.get("memo_type") == "hash" else b""
         report.check(memo == raw, "the transaction's hash memo is this commitment")
+        if stellar.get("method") == "two_party":
+            report.check(tx.get("source_account") == stellar.get("account"),
+                         "the transaction was sent from the two-party attestation account")
+            report.note("Two-party attestation: this script checks the commitment only. Check both "
+                        "signatures against the account's signers with the standalone verifier "
+                        "(verifier/ in the TALA repository) or spec/attestation/two-party-v1.md §4.")
 
 
 def result_of(report: Report, index: dict | None) -> str:
