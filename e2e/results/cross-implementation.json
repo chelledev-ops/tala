@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "run_at": "2026-12-18T08:41:34+00:00",
+    "python": "3.14.0",
+    "node": "v24.11.0",
+    "vectors": 16,
+    "agree": 16
+  },
+  "rows": [
+    {
+      "vector": "01-project-scope",
+      "expected": "938ca4ac0f9649cbb06f1644564478bdb029f37b78f947fe67be74f37cacec06",
+      "backend": "938ca4ac0f9649cbb06f1644564478bdb029f37b78f947fe67be74f37cacec06",
+      "backend_canonical_ok": true,
+      "reference": "938ca4ac0f9649cbb06f1644564478bdb029f37b78f947fe67be74f37cacec06",
+      "reference_canonical_ok": true,
+      "javascript": "938ca4ac0f9649cbb06f1644564478bdb029f37b78f947fe67be74f37cacec06",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "02-milestone-scope",
+      "expected": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "backend": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "backend_canonical_ok": true,
+      "reference": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "reference_canonical_ok": true,
+      "javascript": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "03-single-document",
+      "expected": "2e422bb92164f0397b48d646f66dd9762390fd1ee6486c11469ad945b91e089c",
+      "backend": "2e422bb92164f0397b48d646f66dd9762390fd1ee6486c11469ad945b91e089c",
+      "backend_canonical_ok": true,
+      "reference": "2e422bb92164f0397b48d646f66dd9762390fd1ee6486c11469ad945b91e089c",
+      "reference_canonical_ok": true,
+      "javascript": "2e422bb92164f0397b48d646f66dd9762390fd1ee6486c11469ad945b91e089c",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "04-null-amount-and-approval",
+      "expected": "e3215e1b284fbf4fd2d8018534f9194b1c0ccecb6b015a726bc40ad0dc51b388",
+      "backend": "e3215e1b284fbf4fd2d8018534f9194b1c0ccecb6b015a726bc40ad0dc51b388",
+      "backend_canonical_ok": true,
+      "reference": "e3215e1b284fbf4fd2d8018534f9194b1c0ccecb6b015a726bc40ad0dc51b388",
+      "reference_canonical_ok": true,
+      "javascript": "e3215e1b284fbf4fd2d8018534f9194b1c0ccecb6b015a726bc40ad0dc51b388",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "05-extra-fields-ignored",
+      "expected": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "backend": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "backend_canonical_ok": true,
+      "reference": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "reference_canonical_ok": true,
+      "javascript": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "06-non-ascii",
+      "expected": "11f1b8cf36657d811148314843d2d7df6b2e8c2d112b357d79a5725a6cda98ba",
+      "backend": "11f1b8cf36657d811148314843d2d7df6b2e8c2d112b357d79a5725a6cda98ba",
+      "backend_canonical_ok": true,
+      "reference": "11f1b8cf36657d811148314843d2d7df6b2e8c2d112b357d79a5725a6cda98ba",
+      "reference_canonical_ok": true,
+      "javascript": "11f1b8cf36657d811148314843d2d7df6b2e8c2d112b357d79a5725a6cda98ba",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "07-escapes",
+      "expected": "1890adbd968f14a0a2c9086e836aa41cb4ab0174cb1ace6600727b6c44f363e7",
+      "backend": "1890adbd968f14a0a2c9086e836aa41cb4ab0174cb1ace6600727b6c44f363e7",
+      "backend_canonical_ok": true,
+      "reference": "1890adbd968f14a0a2c9086e836aa41cb4ab0174cb1ace6600727b6c44f363e7",
+      "reference_canonical_ok": true,
+      "javascript": "1890adbd968f14a0a2c9086e836aa41cb4ab0174cb1ace6600727b6c44f363e7",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "08-unicode-not-normalized",
+      "expected": "7436582205e282495b758e6992404df181e87a506704920f084f6494709634a5",
+      "backend": "7436582205e282495b758e6992404df181e87a506704920f084f6494709634a5",
+      "backend_canonical_ok": true,
+      "reference": "7436582205e282495b758e6992404df181e87a506704920f084f6494709634a5",
+      "reference_canonical_ok": true,
+      "javascript": "7436582205e282495b758e6992404df181e87a506704920f084f6494709634a5",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "09-large-integer-amount",
+      "expected": "447e33a18f569c3c5660059dc0a21d68824e32bad852cbecef01ec17940b9763",
+      "backend": "447e33a18f569c3c5660059dc0a21d68824e32bad852cbecef01ec17940b9763",
+      "backend_canonical_ok": true,
+      "reference": "447e33a18f569c3c5660059dc0a21d68824e32bad852cbecef01ec17940b9763",
+      "reference_canonical_ok": true,
+      "javascript": "447e33a18f569c3c5660059dc0a21d68824e32bad852cbecef01ec17940b9763",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "10-float-amounts",
+      "expected": "ebe50f5a511bfb5d2d083ae91c8c3d456c4755aa12ab999b17a06fef6eda91e9",
+      "backend": "ebe50f5a511bfb5d2d083ae91c8c3d456c4755aa12ab999b17a06fef6eda91e9",
+      "backend_canonical_ok": true,
+      "reference": "ebe50f5a511bfb5d2d083ae91c8c3d456c4755aa12ab999b17a06fef6eda91e9",
+      "reference_canonical_ok": true,
+      "javascript": "ebe50f5a511bfb5d2d083ae91c8c3d456c4755aa12ab999b17a06fef6eda91e9",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "11-fractional-amount",
+      "expected": "9bf536368da3487761343445da3f5ed4d5fb0862f719315af08a307c5efbeda6",
+      "backend": "9bf536368da3487761343445da3f5ed4d5fb0862f719315af08a307c5efbeda6",
+      "backend_canonical_ok": true,
+      "reference": "9bf536368da3487761343445da3f5ed4d5fb0862f719315af08a307c5efbeda6",
+      "reference_canonical_ok": true,
+      "javascript": "9bf536368da3487761343445da3f5ed4d5fb0862f719315af08a307c5efbeda6",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "12-input-order-ignored",
+      "expected": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "backend": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "backend_canonical_ok": true,
+      "reference": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "reference_canonical_ok": true,
+      "javascript": "27a697612e302843d31740c62dd88ca7cec9a749c062b15ba8abb46a9239e93f",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "13-document-id-string-order",
+      "expected": "e21da881f3e7c192592563df173fc597e0ef218ec13aa6e901edcc2fdabe21b1",
+      "backend": "e21da881f3e7c192592563df173fc597e0ef218ec13aa6e901edcc2fdabe21b1",
+      "backend_canonical_ok": true,
+      "reference": "e21da881f3e7c192592563df173fc597e0ef218ec13aa6e901edcc2fdabe21b1",
+      "reference_canonical_ok": true,
+      "javascript": "e21da881f3e7c192592563df173fc597e0ef218ec13aa6e901edcc2fdabe21b1",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "14-uuid-identifiers",
+      "expected": "b95967142c12a74c23e1c63e83565fbcba9c3daca382773c5ad2f9f5078f7a64",
+      "backend": "b95967142c12a74c23e1c63e83565fbcba9c3daca382773c5ad2f9f5078f7a64",
+      "backend_canonical_ok": true,
+      "reference": "b95967142c12a74c23e1c63e83565fbcba9c3daca382773c5ad2f9f5078f7a64",
+      "reference_canonical_ok": true,
+      "javascript": "b95967142c12a74c23e1c63e83565fbcba9c3daca382773c5ad2f9f5078f7a64",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "15-tampered-name",
+      "expected": "692fa3cd8b9338ab6e137baa3c7d8273e98a6c548fda1b3d7757b475d378f370",
+      "backend": "692fa3cd8b9338ab6e137baa3c7d8273e98a6c548fda1b3d7757b475d378f370",
+      "backend_canonical_ok": true,
+      "reference": "692fa3cd8b9338ab6e137baa3c7d8273e98a6c548fda1b3d7757b475d378f370",
+      "reference_canonical_ok": true,
+      "javascript": "692fa3cd8b9338ab6e137baa3c7d8273e98a6c548fda1b3d7757b475d378f370",
+      "javascript_canonical_ok": true,
+      "agree": true
+    },
+    {
+      "vector": "16-tampered-file-digest",
+      "expected": "476b010ae9185e2149296722366b4be8a82bd9f6e17c29c20fc84e7e2c813121",
+      "backend": "476b010ae9185e2149296722366b4be8a82bd9f6e17c29c20fc84e7e2c813121",
+      "backend_canonical_ok": true,
+      "reference": "476b010ae9185e2149296722366b4be8a82bd9f6e17c29c20fc84e7e2c813121",
+      "reference_canonical_ok": true,
+      "javascript": "476b010ae9185e2149296722366b4be8a82bd9f6e17c29c20fc84e7e2c813121",
+      "javascript_canonical_ok": true,
+      "agree": true
+    }
+  ]
+}
