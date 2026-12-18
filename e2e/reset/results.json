@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "run_at": "2026-12-18T09:28:52+00:00",
+    "stub_horizon": "local server answering 404 to every request",
+    "requests_seen_by_stub": 12
+  },
+  "rows": [
+    {
+      "bundle": "RUN-13-PKG-2026-001.zip",
+      "case": "after a reset: Horizon knows nothing",
+      "file": "e2e/bundles/RUN-13-PKG-2026-001.zip",
+      "expected": "SIGNED MATCH",
+      "result": "SIGNED MATCH",
+      "exit": 0,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/cba10a8c5ce54f2ad57bdea563b6a1c266a2381f2a402fdd8045fa38fbbf2f61"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-13-PKG-2026-001.zip",
+      "case": "fully offline",
+      "file": "e2e/bundles/RUN-13-PKG-2026-001.zip",
+      "expected": "SIGNED MATCH",
+      "result": "SIGNED MATCH",
+      "exit": 0,
+      "requests": [],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-13-PKG-2026-001.zip",
+      "case": "a document edited",
+      "file": "e2e/reset/RUN-13-PKG-2026-001-edited-document.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/cba10a8c5ce54f2ad57bdea563b6a1c266a2381f2a402fdd8045fa38fbbf2f61"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [
+        "Site inspection notes (RUN-13): file matches the digest committed in the manifest"
+      ],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-13-PKG-2026-001.zip",
+      "case": "reviewer's signature removed from the proof",
+      "file": "e2e/reset/RUN-13-PKG-2026-001-tala-only-proof.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/cba10a8c5ce54f2ad57bdea563b6a1c266a2381f2a402fdd8045fa38fbbf2f61"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          false
+        ]
+      ],
+      "failed": [
+        "every required signer signed"
+      ],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-13-PKG-2026-001.zip",
+      "case": "signer history edited so one party could sign alone",
+      "file": "e2e/reset/RUN-13-PKG-2026-001-one-party-history.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/cba10a8c5ce54f2ad57bdea563b6a1c266a2381f2a402fdd8045fa38fbbf2f61"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ],
+        [
+          "unknown",
+          false
+        ]
+      ],
+      "failed": [
+        "the recorded signer set needed two signers (master weight 1, threshold 0)",
+        "every required signer signed",
+        "the bundle's TALA and reviewer keys are the recorded signers"
+      ],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-14-PKG-2026-002.zip",
+      "case": "after a reset: Horizon knows nothing",
+      "file": "e2e/bundles/RUN-14-PKG-2026-002.zip",
+      "expected": "SIGNED MATCH",
+      "result": "SIGNED MATCH",
+      "exit": 0,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/6aa54e37b4f064fff3a9451dd796e7a3817aea144f85f0e76b048e9146359df2"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-14-PKG-2026-002.zip",
+      "case": "fully offline",
+      "file": "e2e/bundles/RUN-14-PKG-2026-002.zip",
+      "expected": "SIGNED MATCH",
+      "result": "SIGNED MATCH",
+      "exit": 0,
+      "requests": [],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-14-PKG-2026-002.zip",
+      "case": "a document edited",
+      "file": "e2e/reset/RUN-14-PKG-2026-002-edited-document.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/6aa54e37b4f064fff3a9451dd796e7a3817aea144f85f0e76b048e9146359df2"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [
+        "Site inspection notes (RUN-14): file matches the digest committed in the manifest"
+      ],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-14-PKG-2026-002.zip",
+      "case": "reviewer's signature removed from the proof",
+      "file": "e2e/reset/RUN-14-PKG-2026-002-tala-only-proof.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/6aa54e37b4f064fff3a9451dd796e7a3817aea144f85f0e76b048e9146359df2"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          false
+        ]
+      ],
+      "failed": [
+        "every required signer signed"
+      ],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-14-PKG-2026-002.zip",
+      "case": "signer history edited so one party could sign alone",
+      "file": "e2e/reset/RUN-14-PKG-2026-002-one-party-history.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/6aa54e37b4f064fff3a9451dd796e7a3817aea144f85f0e76b048e9146359df2"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ],
+        [
+          "unknown",
+          false
+        ]
+      ],
+      "failed": [
+        "the recorded signer set needed two signers (master weight 1, threshold 0)",
+        "every required signer signed",
+        "the bundle's TALA and reviewer keys are the recorded signers"
+      ],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-15-PKG-2026-003.zip",
+      "case": "after a reset: Horizon knows nothing",
+      "file": "e2e/bundles/RUN-15-PKG-2026-003.zip",
+      "expected": "SIGNED MATCH",
+      "result": "SIGNED MATCH",
+      "exit": 0,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-15-PKG-2026-003.zip",
+      "case": "fully offline",
+      "file": "e2e/bundles/RUN-15-PKG-2026-003.zip",
+      "expected": "SIGNED MATCH",
+      "result": "SIGNED MATCH",
+      "exit": 0,
+      "requests": [],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-15-PKG-2026-003.zip",
+      "case": "a document edited",
+      "file": "e2e/reset/RUN-15-PKG-2026-003-edited-document.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ]
+      ],
+      "failed": [
+        "Accomplishment report (RUN-15): file matches the digest committed in the manifest"
+      ],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-15-PKG-2026-003.zip",
+      "case": "reviewer's signature removed from the proof",
+      "file": "e2e/reset/RUN-15-PKG-2026-003-tala-only-proof.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          false
+        ]
+      ],
+      "failed": [
+        "every required signer signed"
+      ],
+      "as_expected": true
+    },
+    {
+      "bundle": "RUN-15-PKG-2026-003.zip",
+      "case": "signer history edited so one party could sign alone",
+      "file": "e2e/reset/RUN-15-PKG-2026-003-one-party-history.zip",
+      "expected": "MISMATCH",
+      "result": "MISMATCH",
+      "exit": 1,
+      "requests": [
+        "http://127.0.0.1:42003/transactions/71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd"
+      ],
+      "signers": [
+        [
+          "tala",
+          true
+        ],
+        [
+          "reviewer",
+          true
+        ],
+        [
+          "unknown",
+          false
+        ]
+      ],
+      "failed": [
+        "the recorded signer set needed two signers (master weight 1, threshold 0)",
+        "every required signer signed",
+        "the bundle's TALA and reviewer keys are the recorded signers"
+      ],
+      "as_expected": true
+    }
+  ]
+}
