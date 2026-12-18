@@ -131,4 +131,6 @@ cannot tell them apart or keep their duties separate:
 | `PATCH /api/projects/{project_id}` | LGU Administrator |
 | `GET /api/projects/{project_id}/locks` | LGU Administrator |
 | `POST /api/projects/{project_id}/milestones` | LGU Administrator |
+| `GET /api/two-party/config` | anyone |
+| `GET /api/two-party/pending` | LGU Reviewer |
 | `GET /api/verify/{project_id}/{package_id}` | anyone |

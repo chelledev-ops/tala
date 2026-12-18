@@ -470,6 +470,41 @@ class CosignReq(BaseModel):
     signed_xdr: str
 
 
+@api.get("/two-party/config")
+async def two_party_public_config():
+    """Whether two-party attestation is on, and the account and keys a reviewer's wallet must match."""
+    config = two_party_config()
+    if not config:
+        return {"enabled": False}
+    return {"enabled": True, "network_passphrase": tp.NETWORK_PASSPHRASE, "account": config["account"],
+            "signers": {"tala": config["tala"], "reviewer": config["reviewer"]}}
+
+
+@api.get("/two-party/pending")
+async def two_party_pending(user: dict = Depends(require_roles(ROLE_REVIEWER))):
+    """Attestations TALA has signed that wait for the reviewer, with what the reviewer must check."""
+    out = []
+    for pkg in await db.packages.find({"pending_attestation": {"$ne": None}}, NO_ID).to_list(200):
+        pending = pkg.get("pending_attestation")
+        if not pending or pkg.get("stellar_tx"):
+            continue
+        project, milestone, docs = await _gather_scope(pkg)
+        _, current = ev.compute_package_hash(project, milestone, docs)
+        out.append({
+            "package_id": pkg["id"], "package_code": pkg["package_code"], "project_id": pkg["project_id"],
+            "project_name": project["name"] if project else "", "lgu_name": project["lgu_name"] if project else "",
+            "milestone": {"title": milestone["title"], "date": milestone["date"], "amount": milestone.get("amount")} if milestone else None,
+            "documents": [{"id": d["id"], "name": d["name"], "document_type": d["document_type"], "status": d["status"],
+                           "sha256": d["sha256"], "has_file": bool(d.get("storage_path"))} for d in docs],
+            "xdr": pending["xdr"], "tx_hash": pending["tx_hash"], "commitment": pending["commitment"],
+            "current_commitment": current, "unchanged": current == pending["commitment"],
+            "account": pending["account"], "signers": pending["signers"],
+            "prepared_at": pending["prepared_at"], "prepared_by": pending.get("prepared_by"),
+            "expires_at": pending.get("expires_at"),
+        })
+    return sorted(out, key=lambda p: p["prepared_at"])
+
+
 @api.post("/packages/{package_id}/two-party/prepare")
 async def prepare_two_party(package_id: str, user: dict = Depends(require_roles(ROLE_ADMIN))):
     """TALA builds the attestation transaction and signs it. The reviewer co-signs next."""
@@ -496,6 +531,7 @@ async def prepare_two_party(package_id: str, user: dict = Depends(require_roles(
         "xdr": xdr, "tx_hash": env.hash_hex(), "commitment": pkg_hash,
         "account": config["account"], "signers": {"tala": config["tala"], "reviewer": config["reviewer"]},
         "prepared_at": now_iso(), "prepared_by": user.get("email"),
+        "expires_at": datetime.fromtimestamp(env.transaction.preconditions.time_bounds.max_time, timezone.utc).isoformat(),
     }
     await db.packages.update_one({"id": package_id}, {"$set": {"pending_attestation": pending}})
     await write_audit("TWO_PARTY_ATTESTATION_PREPARED", user, project_id=pkg["project_id"],
