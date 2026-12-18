@@ -8,6 +8,6 @@
   "files": ["cli.mjs", "index.html", "app.js", "style.css", "src/", "LICENSE", "README.md"],
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test"
   }
 }
