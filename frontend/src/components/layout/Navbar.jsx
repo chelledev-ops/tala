@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { LogOut, LayoutDashboard, ScrollText, FolderCog, Menu, X, Inbox } from "lucide-react";
+import { LogOut, LayoutDashboard, ScrollText, FolderCog, Menu, X, Inbox, PenLine } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   const isAdmin = user && user.role === "LGU Administrator";
+  const isReviewer = user && user.role === "LGU Reviewer";
   const doLogout = () => {
     logout();
     nav("/");
@@ -61,6 +62,9 @@ export function Navbar() {
                 )}
                 {isAdmin && (
                   <Link to="/pilot-inbox" data-testid="nav-pilot-inbox" className="text-sm font-semibold text-slate-500 hover:text-[#0B192C]">Pilot Inbox</Link>
+                )}
+                {isReviewer && (
+                  <Link to="/review-sign" data-testid="nav-review-sign" className="text-sm font-semibold text-slate-500 hover:text-[#0B192C]">Review &amp; Sign</Link>
                 )}
                 <Link to="/audit" data-testid="nav-audit" className="text-sm font-semibold text-slate-500 hover:text-[#0B192C]">Audit Trail</Link>
               </>
@@ -113,6 +117,9 @@ export function Navbar() {
               )}
               {isAdmin && (
                 <Link to="/pilot-inbox" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2 text-sm font-semibold text-slate-700"><Inbox className="h-4 w-4" /> Pilot Inbox</Link>
+              )}
+              {isReviewer && (
+                <Link to="/review-sign" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2 text-sm font-semibold text-slate-700"><PenLine className="h-4 w-4" /> Review &amp; Sign</Link>
               )}
               <Link to="/audit" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2 text-sm font-semibold text-slate-700"><ScrollText className="h-4 w-4" /> Audit Trail</Link>
             </>
