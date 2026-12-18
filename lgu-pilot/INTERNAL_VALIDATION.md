@@ -36,6 +36,11 @@ path is covered separately by the verification study.
 Access review total: **30 of 34 checks pass; the 4 that do not are the two
 gaps above.**
 
+> **Update, 2026-12-18.** A project and milestone editor was added (the **Records** screen and
+> `POST`/`PATCH` routes), closing the encoder gap. The access review now reads **34 of 37**: the three
+> remaining items are one gap, the shared administrator account (the encoder and submitter can also package
+> and attest). See [ACCESS_REVIEW.md](ACCESS_REVIEW.md). The validation above is otherwise as run on 2026-12-14.
+
 ## Issues found and fixed during validation
 
 1. A review decision could be any text and was stored as the document's

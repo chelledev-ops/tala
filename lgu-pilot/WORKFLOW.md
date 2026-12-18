@@ -22,13 +22,17 @@ part of a package commitment (see
 [canonicalization v1](../spec/canonicalization/v1.md)), so the record must
 match the LGU's public source exactly, including spelling.
 
-**Recorded:** the project record. Entering it is not yet audited.
+**Recorded:** the project record, and an audit entry (`PROJECT_CREATED`,
+`PROJECT_UPDATED`) with every changed field's old and new value.
 
-**Gap:** TALA has no screen or API for creating or editing projects. In the
-pilot the system administrator loads the encoder's records with a reviewed
-import, as `backend/seed_data.py` does for the demonstration data. A record
-change after a package is attested makes that package verify as a mismatch,
-which is correct, so corrections must go through a new package (stage 5).
+The encoder uses the **Records** screen (`POST /api/projects`,
+`PATCH /api/projects/{id}`). Once a package covering the project is attested,
+the fields that package commits to (project code, name and LGU) are locked:
+changing them would make the package verify as a mismatch, so corrections go
+through a new package (stage 5). Other fields stay editable.
+
+**Gap:** the encoder signs in as an administrator; there is no separate
+encoder account.
 
 ## 2. Milestones
 
@@ -42,8 +46,9 @@ project record.
 
 **Recorded:** the milestone record.
 
-**Gap:** as for projects, milestones are loaded by the system administrator;
-there is no milestone editor.
+The encoder adds and edits milestones on the same **Records** screen. A
+milestone's committed fields (event, title, date, office, amount, status and
+verification status) lock once a package scoped to it is attested.
 
 ## 3. Evidence submission
 

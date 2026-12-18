@@ -39,7 +39,7 @@ TALA has three staff roles: `LGU Administrator`, `LGU Reviewer` and
 
 | Operational role | TALA role in the pilot | Fit |
 |---|---|---|
-| Project encoder | none: records are prepared offline and loaded by the system administrator | **Gap.** No project or milestone editor |
+| Project encoder | `LGU Administrator` | Partly fits: the project and milestone editor (**Records**) creates and edits records, refuses changes to fields an attested package commits to, and audits every edit. **Gap:** no separate encoder account, so an encoder can also package and attest |
 | Evidence submitter | `LGU Administrator` | **Gap.** Upload is administrator-only, so a submitter can also create and attest packages |
 | Reviewer | `LGU Reviewer` | Fits: can approve/reject evidence, export bundles and read the audit trail; cannot upload, package or attest |
 | Verifier (staff) | `Auditor` | Fits: can export bundles and read the audit trail; cannot change anything |

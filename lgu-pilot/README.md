@@ -15,9 +15,11 @@ to happen before a pilot can start.
 
 - The pilot workflow, roles, controls, assumptions and risks are documented.
 - Internal validation against representative LGU roles has been run:
-  30 of 34 access checks pass, and the full workflow passes end to end in
-  pilot mode. The 4 failing checks are two known gaps (no project/milestone
-  editor; the submitter shares the administrator role).
+  34 of 37 access checks pass, and the full workflow passes end to end in
+  pilot mode. The 3 failing checks come from one known gap: there is no
+  separate encoder or submitter account, so both share the administrator
+  role. The project and milestone editor, a gap before, was added on
+  2026-12-18.
 - **No external stakeholder sessions have been held.** Outreach materials are
   ready; the feedback log is empty.
 
