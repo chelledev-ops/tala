@@ -277,3 +277,9 @@ def test_a_cosigned_package_leaves_the_queue(db, client):
 
 def test_only_reviewers_read_the_queue(db, client):
     assert client.get("/api/two-party/pending", headers=ADMIN).status_code == 403
+
+
+def test_tala_cannot_attest_alone_while_two_party_is_on(db, client, horizon):
+    res = client.post("/api/packages/pkg-1/attest", headers=ADMIN)
+    assert res.status_code == 409
+    assert horizon.submitted == []

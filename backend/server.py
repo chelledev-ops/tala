@@ -416,6 +416,9 @@ async def attest_package(package_id: str, user: dict = Depends(require_roles(ROL
         raise HTTPException(404, "Package not found")
     if pkg.get("stellar_tx"):
         raise HTTPException(400, "Package already attested")
+    if two_party_config():
+        # With two-party attestation on, TALA must not record a commitment on its own.
+        raise HTTPException(409, "Two-party attestation is on: use Sign as TALA, then the reviewer co-signs")
     project, milestone, docs = await _gather_scope(pkg)
     if pilot_mode():
         unreviewed = unapproved_documents(pkg, docs)
