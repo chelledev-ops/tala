@@ -58,3 +58,4 @@ e2e/.secrets/
 !e2e/bundles/*.zip
 !e2e/tamper/*.zip
 e2e/demo/out/
+!e2e/reset/*.zip
