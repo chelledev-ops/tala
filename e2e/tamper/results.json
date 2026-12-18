@@ -1,0 +1,459 @@
+{
+  "meta": {
+    "run_at": "2026-12-18T08:52:51+00:00",
+    "base": "e2e/bundles/RUN-02-PKG-2026-002.zip",
+    "account": "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH"
+  },
+  "rows": [
+    {
+      "id": "T00-unchanged",
+      "title": "Unchanged bundle (control)",
+      "category": "control",
+      "bundle": "e2e/tamper/T00-unchanged.zip",
+      "expected": "FULL MATCH",
+      "javascript": {
+        "result": "FULL MATCH",
+        "exit": 0,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified",
+          "cc050279": "verified"
+        },
+        "failed": [],
+        "requests_to_tala": []
+      },
+      "expected_python": "VERIFIED",
+      "python_verify_py": {
+        "result": "VERIFIED",
+        "failed": []
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T01-modified-document",
+      "title": "Modified document: a file's contents edited after attestation",
+      "category": "modified document",
+      "bundle": "e2e/tamper/T01-modified-document.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "mismatch",
+          "a7024596": "verified",
+          "cc050279": "verified"
+        },
+        "failed": [
+          "Accomplishment report (RUN-02): file matches the digest committed in the manifest"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "Accomplishment report (RUN-02): file matches its committed digest"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T02-added-document-file",
+      "title": "Added document: an extra file dropped into documents/",
+      "category": "added document",
+      "bundle": "e2e/tamper/T02-added-document-file.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified",
+          "cc050279": "verified",
+          "extra-un": "not in manifest"
+        },
+        "failed": [
+          "documents/extra-unattested.pdf is not part of the attested package"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "VERIFIED",
+      "python_verify_py": {
+        "result": "VERIFIED",
+        "failed": []
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T03-added-document-to-manifest",
+      "title": "Added document: written into the manifest, bundle.json and SHA256SUMS",
+      "category": "added document",
+      "bundle": "e2e/tamper/T03-added-document-to-manifest.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified",
+          "cc050279": "verified",
+          "zz-added": "verified"
+        },
+        "failed": [
+          "the transaction's hash memo is this commitment",
+          "Horizon reports the same hash memo",
+          "the transaction's manage_data entry is this commitment"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "the transaction's hash memo is this commitment"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T04-removed-document-file",
+      "title": "Removed document file (bundle without one file)",
+      "category": "removed document",
+      "bundle": "e2e/tamper/T04-removed-document-file.zip",
+      "expected": "MANIFEST MATCH",
+      "javascript": {
+        "result": "MANIFEST MATCH",
+        "exit": 0,
+        "documents": {
+          "720272b4": "not provided",
+          "a7024596": "verified",
+          "cc050279": "verified"
+        },
+        "failed": [],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "Accomplishment report (RUN-02): documents/720272b4-e58e-4107-b8a0-0ae71f3909b7.txt is missing"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T05-removed-document-from-manifest",
+      "title": "Removed document: deleted from the manifest to hide it",
+      "category": "removed document",
+      "bundle": "e2e/tamper/T05-removed-document-from-manifest.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified"
+        },
+        "failed": [
+          "the transaction's hash memo is this commitment",
+          "Horizon reports the same hash memo",
+          "the transaction's manage_data entry is this commitment"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "the transaction's hash memo is this commitment"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T06-edited-project-name",
+      "title": "Edited metadata: project name",
+      "category": "edited metadata",
+      "bundle": "e2e/tamper/T06-edited-project-name.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified",
+          "cc050279": "verified"
+        },
+        "failed": [
+          "the transaction's hash memo is this commitment",
+          "Horizon reports the same hash memo",
+          "the transaction's manage_data entry is this commitment"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "the transaction's hash memo is this commitment"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T07-edited-milestone-amount",
+      "title": "Edited metadata: milestone amount",
+      "category": "edited metadata",
+      "bundle": "e2e/tamper/T07-edited-milestone-amount.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified",
+          "cc050279": "verified"
+        },
+        "failed": [
+          "the transaction's hash memo is this commitment",
+          "Horizon reports the same hash memo",
+          "the transaction's manage_data entry is this commitment"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "the transaction's hash memo is this commitment"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T08-edited-document-status",
+      "title": "Edited metadata: a document's review status",
+      "category": "edited metadata",
+      "bundle": "e2e/tamper/T08-edited-document-status.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified",
+          "cc050279": "verified"
+        },
+        "failed": [
+          "the transaction's hash memo is this commitment",
+          "Horizon reports the same hash memo",
+          "the transaction's manage_data entry is this commitment"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "the transaction's hash memo is this commitment"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T09-edited-document-name",
+      "title": "Edited metadata: a document's name",
+      "category": "edited metadata",
+      "bundle": "e2e/tamper/T09-edited-document-name.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified",
+          "cc050279": "verified"
+        },
+        "failed": [
+          "the transaction's hash memo is this commitment",
+          "Horizon reports the same hash memo",
+          "the transaction's manage_data entry is this commitment"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "the transaction's hash memo is this commitment"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T10-manifest-only",
+      "title": "Manifest-only bundle (holder not authorized for the files)",
+      "category": "partial bundle",
+      "bundle": "e2e/tamper/T10-manifest-only.zip",
+      "expected": "MANIFEST MATCH",
+      "javascript": {
+        "result": "MANIFEST MATCH",
+        "exit": 0,
+        "documents": {
+          "720272b4": "not provided",
+          "a7024596": "not provided",
+          "cc050279": "not provided"
+        },
+        "failed": [],
+        "requests_to_tala": []
+      },
+      "as_expected": true
+    },
+    {
+      "id": "T11-points-at-another-attestation",
+      "title": "Bundle points at another package's real attestation",
+      "category": "wrong record",
+      "bundle": "e2e/tamper/T11-points-at-another-attestation.zip",
+      "expected": "MISMATCH",
+      "javascript": {
+        "result": "MISMATCH",
+        "exit": 1,
+        "documents": {
+          "720272b4": "verified",
+          "a7024596": "verified",
+          "cc050279": "verified"
+        },
+        "failed": [
+          "the transaction is in ledger 6311982",
+          "the transaction's hash memo is this commitment",
+          "Horizon reports the same hash memo",
+          "the transaction's manage_data entry is this commitment"
+        ],
+        "requests_to_tala": []
+      },
+      "expected_python": "FAILED",
+      "python_verify_py": {
+        "result": "FAILED",
+        "failed": [
+          "the transaction is in ledger 6311982",
+          "the transaction's hash memo is this commitment"
+        ]
+      },
+      "as_expected": true
+    },
+    {
+      "id": "A01-tala-only",
+      "title": "Attestation signed by TALA alone",
+      "category": "single-party authorization",
+      "expected": "rejected by Testnet (tx_bad_auth)",
+      "observed": "rejected (tx_bad_auth)",
+      "as_expected": true,
+      "submission": {
+        "label": "Attestation signed by TALA alone",
+        "accepted": false,
+        "tx_hash": "7a75543592c08e536367a76ce1fb6d8bb210d42c9d0589415d8b8c6c2dbd7ad5",
+        "result_codes": {
+          "transaction": "tx_bad_auth"
+        }
+      }
+    },
+    {
+      "id": "A02-reviewer-only",
+      "title": "Attestation signed by the reviewer alone",
+      "category": "single-party authorization",
+      "expected": "rejected by Testnet (tx_bad_auth)",
+      "observed": "rejected (tx_bad_auth)",
+      "as_expected": true,
+      "submission": {
+        "label": "Attestation signed by the reviewer alone",
+        "accepted": false,
+        "tx_hash": "7a75543592c08e536367a76ce1fb6d8bb210d42c9d0589415d8b8c6c2dbd7ad5",
+        "result_codes": {
+          "transaction": "tx_bad_auth"
+        }
+      }
+    },
+    {
+      "id": "A03-rotation-by-one-party",
+      "title": "Signer rotation (replace the reviewer) signed by TALA alone",
+      "category": "single-party authorization",
+      "expected": "rejected by Testnet (tx_bad_auth)",
+      "observed": "rejected (tx_bad_auth)",
+      "as_expected": true,
+      "submission": {
+        "label": "rotation by TALA alone",
+        "accepted": false,
+        "tx_hash": "f2141ea5f2122a22294e76a7b04f6a391be0dbc72096b54aa8dc1a6dfcd41c4a",
+        "result_codes": {
+          "transaction": "tx_bad_auth"
+        }
+      }
+    },
+    {
+      "id": "A04-earlier-attestation-after-rotation",
+      "title": "Signer rotation signed by both; an attestation made before it is verified again",
+      "category": "single-party authorization",
+      "expected": "rotation accepted; earlier bundle still FULL MATCH",
+      "observed": "rotation accepted; earlier bundle FULL MATCH",
+      "as_expected": true,
+      "rotation": {
+        "label": "rotation by both parties",
+        "accepted": true,
+        "tx_hash": "f2141ea5f2122a22294e76a7b04f6a391be0dbc72096b54aa8dc1a6dfcd41c4a",
+        "ledger": 6312062
+      },
+      "javascript": {
+        "result": "FULL MATCH",
+        "exit": 0,
+        "documents": {
+          "326c076e": "verified",
+          "ad576b59": "verified"
+        },
+        "failed": [],
+        "requests_to_tala": []
+      }
+    },
+    {
+      "id": "A05-old-reviewer-after-rotation",
+      "title": "Attestation signed by TALA and the rotated-out reviewer",
+      "category": "single-party authorization",
+      "expected": "rejected by Testnet (tx_bad_auth)",
+      "observed": "rejected (tx_bad_auth)",
+      "as_expected": true,
+      "submission": {
+        "label": "old reviewer after rotation",
+        "accepted": false,
+        "tx_hash": "7f581803b90f3b80696fd9386e06434e707947d892110b71936bb756de1c2f48",
+        "result_codes": {
+          "transaction": "tx_bad_auth"
+        }
+      }
+    },
+    {
+      "id": "A06-rotate-back",
+      "title": "Rotate the original reviewer back in, signed by TALA and the interim reviewer",
+      "category": "single-party authorization",
+      "expected": "accepted; original signers restored",
+      "observed": "accepted; restored=True",
+      "as_expected": true,
+      "rotation": {
+        "label": "rotate back",
+        "accepted": true,
+        "tx_hash": "4c1ef0f080b01aef8071145ad16ea595df22e6615e0e7e14d69d10f89f3d7cd3",
+        "ledger": 6312063
+      },
+      "signers_after": {
+        "signers": {
+          "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR": 1,
+          "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA": 1,
+          "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH": 0
+        },
+        "thresholds": {
+          "low_threshold": 2,
+          "med_threshold": 2,
+          "high_threshold": 2
+        }
+      }
+    }
+  ]
+}
