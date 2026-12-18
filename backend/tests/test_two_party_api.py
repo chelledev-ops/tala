@@ -107,10 +107,14 @@ class _Horizon:
         return {"hash": env.hash_hex(), "ledger": 777}
 
 
+HISTORY = [{"type": "set_options", "paging_token": "1", "source_account": _ACCOUNT, "master_key_weight": 0}]
+
+
 @pytest.fixture
 def horizon(monkeypatch):
     fake = _Horizon()
     monkeypatch.setattr(server.ss, "_server", lambda: fake)
+    monkeypatch.setattr(server.tp, "signer_history", lambda _server, account, tx_hash: HISTORY)
     return fake
 
 
@@ -161,6 +165,19 @@ def test_tala_signs_first_and_the_reviewer_completes_the_attestation(db, client,
     assert tp.signed_by(env, _TALA.public_key) and tp.signed_by(env, _REVIEWER.public_key)
     actions = [a["action"] for a in db.audit_trail.docs]
     assert actions == ["TWO_PARTY_ATTESTATION_PREPARED", "TWO_PARTY_ATTESTATION_CONFIRMED"]
+    proof = db.packages.docs[0]["two_party_proof"]
+    assert proof["envelope_xdr"] == env.to_xdr() and proof["signer_history"] == HISTORY
+
+
+def test_attestation_succeeds_even_if_the_history_cannot_be_read(db, client, monkeypatch):
+    def broken(*_a):
+        raise OSError("horizon down")
+    monkeypatch.setattr(server.tp, "signer_history", broken)
+    prepared = _prepare(client)
+    res = client.post("/api/packages/pkg-1/two-party/cosign", headers=REVIEWER,
+                      json={"signed_xdr": tp.sign_xdr(prepared["xdr"], _REVIEWER)})
+    assert res.status_code == 200
+    assert res.json()["two_party_proof"]["signer_history"] is None
 
 
 def test_tala_alone_cannot_complete_it(db, client, horizon):

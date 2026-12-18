@@ -140,6 +140,36 @@ def submit(server: Server, env: TransactionEnvelope) -> dict:
     return server.submit_transaction(env)
 
 
+SIGNER_FIELDS = ("type", "paging_token", "transaction_hash", "created_at", "source_account", "account",
+                 "master_key_weight", "low_threshold", "med_threshold", "high_threshold", "signer_key", "signer_weight")
+
+
+def signer_history(server: Server, account: str, tx_hash: str) -> list[dict]:
+    """The account's create_account and set_options operations before the transaction, from Horizon.
+
+    Stored with the attestation and shipped in the bundle, so the signatures can
+    still be checked against the signer set after a Testnet reset erases the
+    ledger history (spec/attestation/two-party-v1.md §6).
+    """
+    token = int(server.transactions().transaction(tx_hash).call()["paging_token"])
+    out, cursor = [], None
+    for _ in range(50):
+        call = server.operations().for_account(account).order(desc=False).limit(200)
+        if cursor:
+            call = call.cursor(cursor)
+        records = call.call()["_embedded"]["records"]
+        if not records:
+            break
+        for op in records:
+            if int(op["paging_token"]) >= token:
+                return out
+            if op["type"] == "create_account" and op.get("account") == account or \
+                    op["type"] == "set_options" and op.get("source_account") == account:
+                out.append({k: op[k] for k in SIGNER_FIELDS if k in op})
+        cursor = records[-1]["paging_token"]
+    return out
+
+
 def rejection_codes(exc: BadRequestError) -> dict:
     """The result codes Horizon gave for a rejected transaction, e.g. {'transaction': 'tx_bad_auth'}."""
     extras = (getattr(exc, "extras", None) or {}) or {}

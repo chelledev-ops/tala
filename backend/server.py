@@ -566,13 +566,19 @@ async def cosign_two_party(package_id: str, req: CosignReq, user: dict = Depends
         logger.exception("Two-party attestation was rejected")
         raise HTTPException(502, f"Stellar Testnet rejected the attestation: {codes or type(exc).__name__}")
     tx_hash = res["hash"]
+    # Keep what is needed to check the signatures after a Testnet reset (two-party-v1 §6).
+    proof = {"envelope_xdr": env.to_xdr(), "captured_at": now_iso(), "horizon": ss.HORIZON_URL, "signer_history": None}
+    try:
+        proof["signer_history"] = await asyncio.to_thread(tp.signer_history, ss._server(), pending["account"], tx_hash)
+    except Exception as exc:
+        logger.warning("Could not record the signer history for %s: %s", tx_hash, type(exc).__name__)
     update = {
         "status": "Attested", "sha256": pkg_hash, "stellar_commitment": pkg_hash,
         "stellar_tx": tx_hash, "stellar_ledger": res.get("ledger"),
         "explorer_url": f"{ss.EXPLORER_BASE}/{tx_hash}",
         "horizon_url": f"{ss.HORIZON_URL}/transactions/{tx_hash}",
         "stellar_method": tp.METHOD, "two_party_account": pending["account"],
-        "two_party_signers": pending["signers"], "attested_at": now_iso(),
+        "two_party_signers": pending["signers"], "two_party_proof": proof, "attested_at": now_iso(),
         "pending_attestation": None,
     }
     await db.packages.update_one({"id": package_id}, {"$set": update})
