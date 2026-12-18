@@ -1,0 +1,101 @@
+{
+  "started_at": "2026-12-18T09:34:35.632Z",
+  "steps": [
+    {
+      "step": "project created in the editor",
+      "at": "2026-12-18T09:34:38.458Z",
+      "project_code": "PRJ-UI-202612180934",
+      "screenshot": "e2e/ui/screens/02-project-created.png"
+    },
+    {
+      "step": "milestone added in the editor",
+      "at": "2026-12-18T09:34:39.393Z",
+      "screenshot": "e2e/ui/screens/03-milestone-added.png"
+    },
+    {
+      "step": "evidence uploaded, approved and packaged",
+      "at": "2026-12-18T09:34:40.454Z",
+      "package_code": "PKG-2026-006",
+      "commitment": "622c8895260482c24e8c38125f4a13c61b290e568c38899b7f9993855c0cba57"
+    },
+    {
+      "step": "TALA signed from the Packages page",
+      "at": "2026-12-18T09:34:43.328Z",
+      "screenshot": "e2e/ui/screens/05-waiting-for-reviewer.png"
+    },
+    {
+      "step": "the package waits on Review and Sign with matching commitments",
+      "at": "2026-12-18T09:34:45.008Z",
+      "screenshot": "e2e/ui/screens/06-review-and-sign.png"
+    },
+    {
+      "step": "Connect wallet opens the Stellar Wallets Kit picker",
+      "at": "2026-12-18T09:34:46.540Z",
+      "screenshot": "e2e/ui/screens/07-wallet-picker.png"
+    },
+    {
+      "step": "reviewer co-signed; Testnet accepted",
+      "at": "2026-12-18T09:34:52.790Z",
+      "status": 200,
+      "tx_hash": "42048314141925fef78c3bba449eeff0ef55310f38e63b402f3054f4495c6d33",
+      "ledger": 6312567,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/42048314141925fef78c3bba449eeff0ef55310f38e63b402f3054f4495c6d33"
+    },
+    {
+      "step": "the queue is empty again",
+      "at": "2026-12-18T09:34:55.047Z",
+      "screenshot": "e2e/ui/screens/08-queue-empty.png"
+    },
+    {
+      "step": "the editor locks the committed project fields",
+      "at": "2026-12-18T09:34:55.973Z",
+      "screenshot": "e2e/ui/screens/09-project-fields-locked.png"
+    },
+    {
+      "step": "and the committed milestone fields",
+      "at": "2026-12-18T09:34:57.541Z",
+      "screenshot": "e2e/ui/screens/10-milestone-fields-locked.png"
+    },
+    {
+      "step": "the API refuses a locked change and accepts a free one",
+      "at": "2026-12-18T09:34:57.563Z",
+      "locked_status": 409,
+      "locked_message": "name: is part of the commitment of attested package PKG-2026-006 and cannot be changed; record a correction as a new package instead",
+      "free_status": 200
+    },
+    {
+      "step": "bundle verified",
+      "at": "2026-12-18T09:34:59.473Z",
+      "bundle": "e2e/bundles/UI-01-PKG-2026-006.zip",
+      "ledger_result": "FULL MATCH",
+      "signers": [
+        {
+          "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+          "role": "tala",
+          "weight": 1,
+          "signed": true
+        },
+        {
+          "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+          "role": "reviewer",
+          "weight": 1,
+          "signed": true
+        }
+      ],
+      "offline_proof_result": "SIGNED MATCH",
+      "requests": [
+        "https://horizon-testnet.stellar.org/transactions/42048314141925fef78c3bba449eeff0ef55310f38e63b402f3054f4495c6d33",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27112268818829313&limit=200&order=asc"
+      ]
+    },
+    {
+      "step": "TALA's verify page agrees",
+      "at": "2026-12-18T09:35:04.099Z",
+      "result": "VERIFIED",
+      "screenshot": "e2e/ui/screens/11-verify-page.png"
+    }
+  ],
+  "finished_at": "2026-12-18T09:35:04.099Z",
+  "passed": true
+}
