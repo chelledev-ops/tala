@@ -1,0 +1,13 @@
+{
+  "name": "tala-verifier",
+  "version": "1.0.0",
+  "description": "Standalone verifier for TALA evidence bundles: recomputes the commitment locally and reads Stellar directly from Horizon, with no call to TALA.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "tala-verify": "./cli.mjs" },
+  "files": ["cli.mjs", "index.html", "app.js", "style.css", "src/", "LICENSE", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}
