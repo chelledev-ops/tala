@@ -5,10 +5,12 @@
     {
       "id": "project_encoder",
       "name": "Project encoder",
-      "system_role": null,
+      "system_role": "LGU Administrator",
       "needs": [
-        {"action": "Create or edit a project record", "route": null},
-        {"action": "Create or edit a milestone record", "route": null}
+        {"action": "Create a project record", "route": "POST /api/projects"},
+        {"action": "Edit a project record", "route": "PATCH /api/projects/{project_id}"},
+        {"action": "Create a milestone record", "route": "POST /api/projects/{project_id}/milestones"},
+        {"action": "Edit a milestone record", "route": "PATCH /api/milestones/{milestone_id}"}
       ],
       "must_not": [
         "POST /api/evidence/{evidence_id}/review",
@@ -37,7 +39,8 @@
         {"action": "Open a submitted document", "route": "GET /api/evidence/{evidence_id}/download"},
         {"action": "Approve or reject a document", "route": "POST /api/evidence/{evidence_id}/review"},
         {"action": "Read the audit trail", "route": "GET /api/audit"},
-        {"action": "Export a package bundle", "route": "GET /api/packages/{package_id}/bundle"}
+        {"action": "Export a package bundle", "route": "GET /api/packages/{package_id}/bundle"},
+        {"action": "Co-sign a two-party attestation in their own wallet", "route": "POST /api/packages/{package_id}/two-party/cosign"}
       ],
       "must_not": [
         "POST /api/milestones/{milestone_id}/evidence",
