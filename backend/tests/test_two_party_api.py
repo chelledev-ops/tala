@@ -37,6 +37,9 @@ def _matches(doc, query):
         if isinstance(cond, dict) and "$in" in cond:
             if doc.get(key) not in cond["$in"]:
                 return False
+        elif isinstance(cond, dict) and "$ne" in cond:
+            if doc.get(key) == cond["$ne"]:
+                return False
         elif doc.get(key) != cond:
             return False
     return True
@@ -217,3 +220,43 @@ def test_a_network_rejection_is_reported_with_its_codes(db, client, horizon):
     res = client.post("/api/packages/pkg-1/two-party/cosign", headers=REVIEWER, json={"signed_xdr": signed})
     assert res.status_code == 502
     assert "tx_bad_auth" in res.json()["detail"]
+
+
+def test_the_public_config_names_the_keys_a_wallet_must_match(db, client):
+    res = client.get("/api/two-party/config")
+    assert res.status_code == 200
+    assert res.json() == {"enabled": True, "network_passphrase": tp.NETWORK_PASSPHRASE, "account": _ACCOUNT,
+                          "signers": {"tala": _TALA.public_key, "reviewer": _REVIEWER.public_key}}
+
+
+def test_the_config_says_when_two_party_is_off(db, client, monkeypatch):
+    monkeypatch.delenv("TALA_REVIEWER_PUBLIC_KEY")
+    assert client.get("/api/two-party/config").json() == {"enabled": False}
+
+
+def test_the_reviewer_sees_what_waits_for_a_signature(db, client):
+    assert client.get("/api/two-party/pending", headers=REVIEWER).json() == []
+    prepared = _prepare(client)
+    (item,) = client.get("/api/two-party/pending", headers=REVIEWER).json()
+    assert item["package_code"] == "PKG-2026-001"
+    assert item["xdr"] == prepared["xdr"] and item["unchanged"] is True
+    assert [d["id"] for d in item["documents"]] == ["d1", "d2", "d3"]
+    assert item["expires_at"]
+
+
+def test_the_queue_warns_when_the_package_changed_after_tala_signed(db, client):
+    _prepare(client)
+    db.evidence.docs[0]["name"] = "Edited after signing"
+    (item,) = client.get("/api/two-party/pending", headers=REVIEWER).json()
+    assert item["unchanged"] is False and item["current_commitment"] != item["commitment"]
+
+
+def test_a_cosigned_package_leaves_the_queue(db, client):
+    prepared = _prepare(client)
+    client.post("/api/packages/pkg-1/two-party/cosign", headers=REVIEWER,
+                json={"signed_xdr": tp.sign_xdr(prepared["xdr"], _REVIEWER)})
+    assert client.get("/api/two-party/pending", headers=REVIEWER).json() == []
+
+
+def test_only_reviewers_read_the_queue(db, client):
+    assert client.get("/api/two-party/pending", headers=ADMIN).status_code == 403
