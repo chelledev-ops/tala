@@ -12,9 +12,11 @@ import { Button } from "@/components/ui/button";
 export default function ManagePackages() {
   const [packages, setPackages] = useState([]);
   const [busy, setBusy] = useState(null);
+  const [twoParty, setTwoParty] = useState({ enabled: false });
 
   const load = useCallback(() => {
     api.get("/packages").then((r) => setPackages(r.data));
+    api.get("/two-party/config").then((r) => setTwoParty(r.data)).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -30,6 +32,19 @@ export default function ManagePackages() {
       load();
     } catch (e) {
       toast.error(e.response?.data?.detail || "Attestation failed");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const prepare = async (pkg) => {
+    setBusy(pkg.id);
+    try {
+      await api.post(`/packages/${pkg.id}/two-party/prepare`);
+      toast.success(`TALA signed ${pkg.package_code}. It now waits for the reviewer's signature.`);
+      load();
+    } catch (e) {
+      toast.error(e.response?.data?.detail || "Could not prepare the attestation");
     } finally {
       setBusy(null);
     }
@@ -78,11 +93,18 @@ export default function ManagePackages() {
                         <VerifyQR projectId={pkg.project_id} packageId={pkg.id} packageCode={pkg.package_code} projectName={pkg.project_name} />
                       )}
                       <ExportBundleButton pkg={pkg} label="Bundle" />
-                      {!pkg.stellar_tx && (
+                      {!pkg.stellar_tx && !twoParty.enabled && (
                         <Button data-testid={`manage-attest-${pkg.package_code}`} size="sm" disabled={busy === pkg.id} className="text-xs bg-emerald-600 hover:bg-emerald-500" onClick={() => attest(pkg)}>
                           Attest
                         </Button>
                       )}
+                      {!pkg.stellar_tx && twoParty.enabled && (pkg.pending_attestation ? (
+                        <span className="text-xs font-semibold text-amber-700 self-center" data-testid={`manage-waiting-${pkg.package_code}`}>Waiting for the reviewer's signature</span>
+                      ) : (
+                        <Button data-testid={`manage-prepare-${pkg.package_code}`} size="sm" disabled={busy === pkg.id} className="text-xs bg-emerald-600 hover:bg-emerald-500" onClick={() => prepare(pkg)}>
+                          Sign as TALA
+                        </Button>
+                      ))}
                     </div>
                   </td>
                 </tr>
@@ -92,8 +114,9 @@ export default function ManagePackages() {
         </div>
       </div>
       <p className="text-xs text-slate-400 mt-4">
-        Generate new packages from any project page. Attestation submits a real transaction to
-        Stellar Testnet — the private key is held only on the backend. A bundle holds the
+        Generate new packages from any project page. With two-party attestation on, "Sign as TALA"
+        signs the Stellar Testnet transaction with TALA's key, held only on the backend, and the
+        reviewer completes it from their own wallet on the Review &amp; Sign page. A bundle holds the
         package's evidence files, canonical manifest, SHA-256 digests and Stellar reference,
         with a verifier that works offline.
       </p>
