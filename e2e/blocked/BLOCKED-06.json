@@ -1,0 +1,67 @@
+{
+  "verification": "BLOCKED-06",
+  "started_at": "2026-12-18T08:51:19+00:00",
+  "bundle": "e2e/bundles/RUN-06-PKG-2026-006.zip",
+  "container": "node:22-alpine",
+  "blocked_hosts": [
+    "talaapp.ph",
+    "www.talaapp.ph",
+    "api.talaapp.ph",
+    "host.docker.internal"
+  ],
+  "dropped_addresses": [
+    "162.159.142.117",
+    "172.66.2.113",
+    "64:ff9b::a29f:8e75",
+    "64:ff9b::ac42:271"
+  ],
+  "iptables_output_rules": "-P OUTPUT ACCEPT;-A OUTPUT -d 162.159.142.117/32 -j DROP;-A OUTPUT -d 172.66.2.113/32 -j DROP;",
+  "probes": {
+    "talaapp.ph": "blocked",
+    "api.talaapp.ph": "blocked",
+    "talaapp.ph-by-address-162.159.142.117": "blocked",
+    "talaapp.ph-by-address-172.66.2.113": "blocked",
+    "local-backend": "blocked",
+    "horizon": "reachable"
+  },
+  "tala_unreachable": true,
+  "horizon_reachable": true,
+  "result": "FULL MATCH",
+  "exit": 0,
+  "documents": [
+    {
+      "id": "200859ad-edd4-4891-90f4-1a88e7a477d5",
+      "status": "verified"
+    },
+    {
+      "id": "a41d98db-2325-4c32-904a-8064c423739a",
+      "status": "verified"
+    },
+    {
+      "id": "e3e2a455-5028-4a79-af37-40fa8c3f8dbd",
+      "status": "verified"
+    }
+  ],
+  "signers": [
+    {
+      "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+      "role": "tala",
+      "weight": 1,
+      "signed": true
+    },
+    {
+      "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+      "role": "reviewer",
+      "weight": 1,
+      "signed": true
+    }
+  ],
+  "requests": [
+    "https://horizon-testnet.stellar.org/transactions/3269dc4a52fecfa800407481b21e0a9dc9201e2aa38f237eb7cd3b1fea3a161e",
+    "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+    "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27109885111992321&limit=200&order=asc"
+  ],
+  "requests_to_tala": [],
+  "failed_checks": [],
+  "stderr_tail": ""
+}

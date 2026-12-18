@@ -1,0 +1,63 @@
+{
+  "verification": "BLOCKED-11",
+  "started_at": "2026-12-18T08:52:43+00:00",
+  "bundle": "e2e/bundles/RUN-11-PKG-2026-011.zip",
+  "container": "node:22-alpine",
+  "blocked_hosts": [
+    "talaapp.ph",
+    "www.talaapp.ph",
+    "api.talaapp.ph",
+    "host.docker.internal"
+  ],
+  "dropped_addresses": [
+    "162.159.142.117",
+    "172.66.2.113",
+    "64:ff9b::a29f:8e75",
+    "64:ff9b::ac42:271"
+  ],
+  "iptables_output_rules": "-P OUTPUT ACCEPT;-A OUTPUT -d 162.159.142.117/32 -j DROP;-A OUTPUT -d 172.66.2.113/32 -j DROP;",
+  "probes": {
+    "talaapp.ph": "blocked",
+    "api.talaapp.ph": "blocked",
+    "talaapp.ph-by-address-162.159.142.117": "blocked",
+    "talaapp.ph-by-address-172.66.2.113": "blocked",
+    "local-backend": "blocked",
+    "horizon": "reachable"
+  },
+  "tala_unreachable": true,
+  "horizon_reachable": true,
+  "result": "FULL MATCH",
+  "exit": 0,
+  "documents": [
+    {
+      "id": "9b37fc6e-057f-401b-8918-9a85c974ed58",
+      "status": "verified"
+    },
+    {
+      "id": "b84a327f-aee2-4e6e-b2c6-ae6f92706cc3",
+      "status": "verified"
+    }
+  ],
+  "signers": [
+    {
+      "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+      "role": "tala",
+      "weight": 1,
+      "signed": true
+    },
+    {
+      "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+      "role": "reviewer",
+      "weight": 1,
+      "signed": true
+    }
+  ],
+  "requests": [
+    "https://horizon-testnet.stellar.org/transactions/957d78b0e1059be2d12590296e3b98398f1d3e223d71323a66f20568768729a6",
+    "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+    "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27110104155312130&limit=200&order=asc"
+  ],
+  "requests_to_tala": [],
+  "failed_checks": [],
+  "stderr_tail": ""
+}
