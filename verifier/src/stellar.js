@@ -48,6 +48,7 @@ export function createHorizon(base = DEFAULT_HORIZON, fetchImpl = globalThis.fet
   return {
     base: root.origin,
     requests,
+    get,
     transaction: (hash) => get(`/transactions/${hash}`),
     accountOperations: (account) => all(`/accounts/${account}/operations?order=asc&limit=200`),
   };
