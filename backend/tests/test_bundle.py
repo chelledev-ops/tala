@@ -88,6 +88,16 @@ def test_memo_reference():
     assert "contract_id" not in index["stellar"]
 
 
+def test_two_party_reference_names_the_account_and_signers():
+    _, index = _build(fx.package(_commitment(), method="two_party"))
+    s = index["stellar"]
+    assert s["method"] == "two_party"
+    assert s["memo_type"] == "hash"
+    assert s["account"] == "G" + "A" * 55
+    assert s["signers"] == {"tala": "G" + "B" * 55, "reviewer": "G" + "C" * 55}
+    assert "contract_id" not in s
+
+
 def test_unattested_package_has_no_stellar_reference():
     _, index = _build(fx.package(None))
     assert index["stellar"] is None

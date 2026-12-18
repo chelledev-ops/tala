@@ -74,6 +74,11 @@ def stellar_reference(package: dict) -> dict | None:
     if method == "soroban":
         ref["contract_id"] = package.get("contract_id")
         ref["contract_url"] = package.get("contract_url")
+    elif method == "two_party":
+        # spec/attestation/two-party-v1.md §3: the keys are labels a verifier checks on the ledger.
+        ref["account"] = package.get("two_party_account")
+        ref["signers"] = dict(package.get("two_party_signers") or {})
+        ref["memo_type"] = "hash"
     else:
         ref["memo_type"] = "hash"
     return ref

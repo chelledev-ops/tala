@@ -43,6 +43,9 @@ def package(commitment: str | None, method: str = "soroban") -> dict:
             "explorer_url": "https://stellar.expert/explorer/testnet/tx/" + "ab" * 32,
             "horizon_url": "https://horizon-testnet.stellar.org/transactions/" + "ab" * 32,
         })
+        if method == "two_party":
+            pkg.update({"two_party_account": "G" + "A" * 55,
+                        "two_party_signers": {"tala": "G" + "B" * 55, "reviewer": "G" + "C" * 55}})
         if method == "soroban":
             pkg.update({"contract_id": "C" + "A" * 55,
                         "contract_url": "https://stellar.expert/explorer/testnet/contract/C" + "A" * 55})
