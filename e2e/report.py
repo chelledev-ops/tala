@@ -26,6 +26,8 @@ def main():
     control = json.loads((E2E / "blocked/control.json").read_text()) if (E2E / "blocked/control.json").exists() else None
     tamper = json.loads((E2E / "tamper/results.json").read_text(encoding="utf-8")) if (E2E / "tamper/results.json").exists() else None
     cross = json.loads((E2E / "results/cross-implementation.json").read_text(encoding="utf-8"))
+    reset = json.loads((E2E / "reset/results.json").read_text(encoding="utf-8")) if (E2E / "reset/results.json").exists() else None
+    ui = json.loads((E2E / "ui/walkthrough.json").read_text(encoding="utf-8")) if (E2E / "ui/walkthrough.json").exists() else None
 
     runs_ok = sum(r["passed"] for r in runs)
     blocked_ok = sum(b["tala_unreachable"] and not b["requests_to_tala"] and b["result"] in ("FULL MATCH", "MANIFEST MATCH") for b in blocked)
@@ -50,6 +52,8 @@ def main():
         f"| Backend and JavaScript verifier agree on every test vector | **{cross['meta']['agree']} of {cross['meta']['vectors']}** ([CROSS_IMPLEMENTATION.md](CROSS_IMPLEMENTATION.md)) |",
         f"| A public Testnet transaction showing both signers | [{runs[0]['stellar']['tx_hash'][:16]}…]({runs[0]['stellar']['explorer_url']}) |" if runs else "",
         "| No evidence files or personal data on Stellar | every run: one `manage_data` of 32 bytes plus a 32-byte hash memo (below) |",
+        (f"| Bundles still verify after a Testnet reset | **{sum(r['as_expected'] for r in reset['rows'])} of {len(reset['rows'])} checks as expected** ([RESET_CHECK.md](RESET_CHECK.md)) |" if reset else None),
+        (f"| Browser walkthrough: editor and Review and Sign | **{'passed' if ui['passed'] else 'failed'}** ([ui/](ui/README.md)) |" if ui else None),
         "",
         "## The two-party account",
         "",
@@ -112,13 +116,31 @@ def main():
         "that the project information is true or complete, that the documents are authentic, or that an LGU approved the",
         "project. See the [verifier guide](../verification/VERIFIER_GUIDE.md).",
         "",
-        "## Limits",
+        "## Limits, and what changed on 2026-12-18",
         "",
-        "- The runs used a local pilot-mode backend (MongoDB and S3-compatible storage in Docker), not talaapp.ph.",
-        "- The reviewer signed with a key file standing in for a wallet; TALA's web interface has no wallet signing step yet.",
-        "- Stellar Testnet is reset from time to time; these transactions and the account's history disappear at a reset.",
+        "| Limit | Status |",
+        "|---|---|",
+        "| **Who held the reviewer key.** It sat in a key file on the test machine, standing in for the reviewer's wallet; TALA's backend only ever received the signed transaction. It was not held by a separate tester, as the SOW asks. | **Still a limit.** The app now has a wallet signing step (next row), but in the recorded runs the same key file signed. |",
+        "| **No wallet step in the app.** | **Built.** The reviewer's *Review and Sign* page shows the package, both commitments and the transaction, connects the reviewer's own wallet through Stellar Wallets Kit, checks it is the reviewer key, and sends the wallet-signed transaction. Approving inside a wallet extension was not automated: the walkthrough signs with the key file at that step ([ui/](ui/README.md)). |",
+        "| **Local backend.** The runs went through a local copy of TALA's backend, not talaapp.ph. | **Still a limit.** Deploying to talaapp.ph is outside this change. |",
+        "| **Testnet resets.** Testnet is reset from time to time, and these records disappear when it does. | **Partly solved.** Two-party bundles now carry the signed transaction and the signer history, and verify as `SIGNED MATCH` with no ledger at all ([RESET_CHECK.md](RESET_CHECK.md)). What cannot survive a reset is the ledger's own confirmation that the network accepted the transaction. |",
         "",
     ]
+    if reset:
+        i = L.index("## What a match does and does not prove")
+        L[i:i] = ["## Verifying after a Testnet reset", "",
+                  "A local stub Horizon that answers 404 to everything stood in for Testnet after a reset. Bundles with a proof",
+                  "gave `SIGNED MATCH` there and fully offline; edited documents, a proof missing the reviewer's signature and",
+                  "a signer history edited so one party could sign alone gave `MISMATCH`. Details: [RESET_CHECK.md](RESET_CHECK.md).", ""]
+    if ui:
+        i = L.index("## What a match does and does not prove")
+        steps = [st for st in ui["steps"] if st.get("tx_hash")]
+        L[i:i] = ["## Browser walkthrough", "",
+                  "The real frontend, driven in a browser: a project and milestone created in the editor, TALA signs from the",
+                  "Packages page, the reviewer's Review and Sign page, the wallet picker, Testnet accepts the co-signed",
+                  "transaction, the editor then locks the committed fields, and the bundle verifies. "
+                  + (f"Transaction [`{steps[0]['tx_hash'][:16]}…`]({steps[0]['explorer_url']})." if steps else ""),
+                  "Details and screenshots: [ui/](ui/README.md).", ""]
     (E2E / "TEST_LOG.md").write_text("\n".join(x for x in L if x is not None), encoding="utf-8")
     print(f"runs {runs_ok}/{len(runs)}, blocked {blocked_ok}/{len(blocked)}, tamper {tamper_ok}, vectors {cross['meta']['agree']}")
 

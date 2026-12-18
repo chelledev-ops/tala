@@ -51,6 +51,8 @@ TALA gives every evidence package a cryptographic fingerprint and records it on 
 - **Public verification:** shareable verification pages and QR codes, no login or wallet needed
 - **Tamper detection:** any change to a package's attested data is flagged as a mismatch
 - **Role-based access:** separate administrator, reviewer, and auditor roles
+- **Project and milestone editor:** create and edit records; fields an attested package commits to are locked, and every edit is audited
+- **Review and Sign:** the reviewer checks a package and co-signs its attestation from their own wallet (Stellar Wallets Kit)
 - **Audit trail:** a history of every attestation, review, verification, and export
 - **Portable evidence bundles:** one ZIP with the files, canonical manifest, digests, and Stellar reference, verifiable offline
 
@@ -116,7 +118,8 @@ their signature in their own wallet, and the network refuses a transaction signe
 [`verifier/`](verifier/README.md) is an MIT-licensed browser page and command-line tool that checks a bundle
 against Stellar **without TALA**. It recomputes the commitment locally, reads the transaction and the account's
 signer history straight from Horizon, verifies both signatures, and reports `FULL MATCH`, `MANIFEST MATCH` or
-`MISMATCH` with a status for every document. It contacts only the Horizon server.
+`MISMATCH` with a status for every document. It contacts only the Horizon server. Bundles carry the signed transaction and the signer history, so they can
+still be checked after a Testnet reset (`SIGNED MATCH`).
 
 ```sh
 node verifier/cli.mjs tala-bundle-PKG-2026-001.zip

@@ -14,6 +14,8 @@ All evidence files are synthetic demonstration documents.
 | Backend and JavaScript verifier agree on every test vector | **16 of 16** ([CROSS_IMPLEMENTATION.md](CROSS_IMPLEMENTATION.md)) |
 | A public Testnet transaction showing both signers | [96f005fb8c67a734…](https://stellar.expert/explorer/testnet/tx/96f005fb8c67a734fb27f79c9a814e2324c89c4b3c5a64cd5cc65c8eb510cf41) |
 | No evidence files or personal data on Stellar | every run: one `manage_data` of 32 bytes plus a 32-byte hash memo (below) |
+| Bundles still verify after a Testnet reset | **15 of 15 checks as expected** ([RESET_CHECK.md](RESET_CHECK.md)) |
+| Browser walkthrough: editor and Review and Sign | **passed** ([ui/](ui/README.md)) |
 
 ## The two-party account
 
@@ -80,14 +82,30 @@ Control, same image with no block (2026-12-18T08:49:55+00:00): talaapp.ph **reac
 Dropped addresses: `162.159.142.117`, `172.66.2.113`, `64:ff9b::a29f:8e75`, `64:ff9b::ac42:271`.
 Every request the verifier made went to `https://horizon-testnet.stellar.org`.
 
+## Verifying after a Testnet reset
+
+A local stub Horizon that answers 404 to everything stood in for Testnet after a reset. Bundles with a proof
+gave `SIGNED MATCH` there and fully offline; edited documents, a proof missing the reviewer's signature and
+a signer history edited so one party could sign alone gave `MISMATCH`. Details: [RESET_CHECK.md](RESET_CHECK.md).
+
+## Browser walkthrough
+
+The real frontend, driven in a browser: a project and milestone created in the editor, TALA signs from the
+Packages page, the reviewer's Review and Sign page, the wallet picker, Testnet accepts the co-signed
+transaction, the editor then locks the committed fields, and the bundle verifies. Transaction [`42048314141925fe…`](https://stellar.expert/explorer/testnet/tx/42048314141925fef78c3bba449eeff0ef55310f38e63b402f3054f4495c6d33).
+Details and screenshots: [ui/](ui/README.md).
+
 ## What a match does and does not prove
 
 A match shows that the bundle is the one both TALA and the reviewer recorded on Stellar Testnet. It does not show
 that the project information is true or complete, that the documents are authentic, or that an LGU approved the
 project. See the [verifier guide](../verification/VERIFIER_GUIDE.md).
 
-## Limits
+## Limits, and what changed on 2026-12-18
 
-- The runs used a local pilot-mode backend (MongoDB and S3-compatible storage in Docker), not talaapp.ph.
-- The reviewer signed with a key file standing in for a wallet; TALA's web interface has no wallet signing step yet.
-- Stellar Testnet is reset from time to time; these transactions and the account's history disappear at a reset.
+| Limit | Status |
+|---|---|
+| **Who held the reviewer key.** It sat in a key file on the test machine, standing in for the reviewer's wallet; TALA's backend only ever received the signed transaction. It was not held by a separate tester, as the SOW asks. | **Still a limit.** The app now has a wallet signing step (next row), but in the recorded runs the same key file signed. |
+| **No wallet step in the app.** | **Built.** The reviewer's *Review and Sign* page shows the package, both commitments and the transaction, connects the reviewer's own wallet through Stellar Wallets Kit, checks it is the reviewer key, and sends the wallet-signed transaction. Approving inside a wallet extension was not automated: the walkthrough signs with the key file at that step ([ui/](ui/README.md)). |
+| **Local backend.** The runs went through a local copy of TALA's backend, not talaapp.ph. | **Still a limit.** Deploying to talaapp.ph is outside this change. |
+| **Testnet resets.** Testnet is reset from time to time, and these records disappear when it does. | **Partly solved.** Two-party bundles now carry the signed transaction and the signer history, and verify as `SIGNED MATCH` with no ledger at all ([RESET_CHECK.md](RESET_CHECK.md)). What cannot survive a reset is the ledger's own confirmation that the network accepted the transaction. |
