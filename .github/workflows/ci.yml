@@ -61,6 +61,32 @@ jobs:
           python verify.py
           sha256sum -c SHA256SUMS
 
+  verifier:
+    name: Standalone verifier (Node + cross-implementation)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Verifier tests (vectors, ZIP, signatures, tamper cases)
+        working-directory: verifier
+        run: npm test
+      - name: Fixtures match what make_fixtures.py generates
+        run: |
+          python verifier/test/fixtures/make_fixtures.py
+          git diff --exit-code verifier/test/fixtures/fixtures.json
+      - name: Backend, reference and JavaScript agree on every vector
+        run: python e2e/cross_impl.py
+      - name: The published example bundle reads offline
+        run: node verifier/cli.mjs spec/bundle/example/tala-bundle-PKG-EXAMPLE-001 --offline
+
   frontend:
     name: Frontend (build)
     runs-on: ubuntu-latest
