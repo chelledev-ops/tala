@@ -98,6 +98,17 @@ def test_two_party_reference_names_the_account_and_signers():
     assert "contract_id" not in s
 
 
+def test_two_party_reference_carries_the_proof_for_after_a_reset():
+    pkg = fx.package(_commitment(), method="two_party")
+    pkg["two_party_proof"] = {"envelope_xdr": "AAAA", "signer_history": [{"type": "set_options"}],
+                              "captured_at": "2026-12-18T00:00:00+00:00", "horizon": "https://horizon-testnet.stellar.org",
+                              "internal": "not exported"}
+    _, index = _build(pkg)
+    assert index["stellar"]["proof"] == {"envelope_xdr": "AAAA", "signer_history": [{"type": "set_options"}],
+                                         "captured_at": "2026-12-18T00:00:00+00:00",
+                                         "horizon": "https://horizon-testnet.stellar.org"}
+
+
 def test_unattested_package_has_no_stellar_reference():
     _, index = _build(fx.package(None))
     assert index["stellar"] is None

@@ -1,6 +1,6 @@
 {
   "format": "tala.evidence-bundle.v1",
-  "format_version": "1.0.0",
+  "format_version": "1.2.0",
   "canonicalization": {
     "spec": "https://github.com/chelledev-ops/tala/blob/main/spec/canonicalization/v1.md",
     "version": "1.0.0",

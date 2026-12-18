@@ -1,6 +1,6 @@
 # TALA two-party attestation
 
-**Version 1.0.0** · Status: draft · License: [MIT](../LICENSE)
+**Version 1.1.0** · Status: draft · License: [MIT](../LICENSE)
 
 A two-party attestation records a package's commitment from a Stellar account
 that neither TALA nor the reviewer can use alone. Every attestation needs both
@@ -52,13 +52,14 @@ The flow:
 ## 3. In a bundle
 
 A bundle ([bundle v1](../bundle/v1.md)) for a two-party attestation has
-`stellar.method` `two_party` and three more keys:
+`stellar.method` `two_party` and these keys:
 
 | Key | Meaning |
 |---|---|
 | `account` | The attestation account (`G…`) |
 | `signers` | `{"tala": "G…", "reviewer": "G…"}`, the keys expected to sign |
 | `memo_type` | Always `hash` |
+| `proof` | Optional: the signed envelope and signer history (§6) |
 
 The names in `signers` are labels only. A verifier MUST check the keys
 against the account's signers on the ledger (§4), never trust them because the
@@ -94,6 +95,7 @@ A verifier reads everything from a public Horizon server:
 | `MANIFEST MATCH` | As `FULL MATCH`, but one or more document files were not provided. Those documents are reported as "hash recorded, file not checked". This shows the manifest was co-signed; it does not show that the missing files are unchanged. |
 | `MISMATCH` | A provided file differs from its digest, the commitment differs from Stellar, a signature is invalid, or the required signers did not both sign. |
 | `NOT ATTESTED` | The bundle names no Stellar transaction. |
+| `SIGNED MATCH` | Horizon has no record of the transaction (for example after a Testnet reset), but the bundle's proof (§6) shows both keys signed a transaction carrying this commitment. |
 
 Each document is reported as `verified`, `not provided` or `mismatch`.
 
@@ -101,15 +103,40 @@ A match shows that the bundle is the one both signers recorded on Stellar. It
 does not show that the information in it is true, complete or legally
 sufficient, or that an LGU approved the project.
 
-## 6. History
+## 6. History and Testnet resets
 
-Verification needs Horizon's history for the transaction and for the
-account's signer changes. Stellar Testnet is reset from time to time and its
-history is lost at a reset. Long-term history on mainnet is outside this
-version.
+Verification on the ledger needs Horizon's history for the transaction and for
+the account's signer changes. Stellar Testnet is reset from time to time and
+its history is lost at a reset.
+
+So that a bundle stays checkable after a reset, TALA records two things when
+the attestation is accepted, and the bundle carries them as `stellar.proof`:
+
+| Key | Meaning |
+|---|---|
+| `envelope_xdr` | The signed transaction envelope, base64 |
+| `signer_history` | The account's `create_account` and `set_options` operations before the transaction, as Horizon reported them |
+| `captured_at`, `horizon` | When and from which Horizon server the history was read |
+
+When Horizon has no record of the transaction, a verifier MAY check the proof
+instead:
+
+1. The envelope hashes to `stellar.tx_hash` (§4 step 2), its source is the
+   attestation account, and its hash memo and `manage_data` value are the
+   commitment.
+2. The signer set is rebuilt from `signer_history` (§4 step 3), and both
+   signatures are verified against it (§4 step 4).
+
+The result is `SIGNED MATCH`: both keys signed a transaction carrying this
+commitment, under the signer set the history records. It is weaker than a
+match on the ledger: it does not show that the network accepted the
+transaction, and the signer history is TALA's record of the ledger, not the
+ledger itself. Check the two keys independently. Long-term history on mainnet
+is outside this version.
 
 ## 7. Changes
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12-18 | First version. |
+| 1.1.0 | 2026-12-18 | The bundle proof and `SIGNED MATCH`, for checking after a Testnet reset. |

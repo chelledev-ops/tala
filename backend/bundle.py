@@ -13,7 +13,7 @@ import re
 import evidence as ev
 
 BUNDLE_FORMAT = "tala.evidence-bundle.v1"
-BUNDLE_FORMAT_VERSION = "1.0.0"
+BUNDLE_FORMAT_VERSION = "1.2.0"
 
 MANIFEST_PATH = "manifest.json"
 INDEX_PATH = "bundle.json"
@@ -79,6 +79,11 @@ def stellar_reference(package: dict) -> dict | None:
         ref["account"] = package.get("two_party_account")
         ref["signers"] = dict(package.get("two_party_signers") or {})
         ref["memo_type"] = "hash"
+        proof = package.get("two_party_proof")
+        if proof:
+            # The signed envelope and the signer history, so the signatures can be
+            # checked even after a Testnet reset (two-party-v1 §6).
+            ref["proof"] = {k: proof.get(k) for k in ("envelope_xdr", "signer_history", "captured_at", "horizon")}
     else:
         ref["memo_type"] = "hash"
     return ref
