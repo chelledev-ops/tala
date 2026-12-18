@@ -8,6 +8,7 @@ is published under the [MIT License](LICENSE).
 |---|---|---|
 | [Evidence package canonicalization](canonicalization/v1.md) | 1.0.0 | How a package's metadata becomes the bytes that are hashed, and the SHA-256 commitment recorded on Stellar |
 | [Portable evidence bundle](bundle/v1.md) | 1.0.0 | The ZIP that carries a package's files, canonical manifest, digests and Stellar reference out of TALA |
+| [Two-party attestation](attestation/two-party-v1.md) | 1.0.0 (draft) | The Stellar account and transaction that need both TALA's and a reviewer's signature, and how a verifier checks both |
 
 ## Contents
 
