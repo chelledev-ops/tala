@@ -16,6 +16,7 @@ import ManagePackages from "@/pages/ManagePackages";
 import Signboard from "@/pages/Signboard";
 import PilotInbox from "@/pages/PilotInbox";
 import ReviewSign from "@/pages/ReviewSign";
+import RecordsEditor from "@/pages/RecordsEditor";
 
 function Protected({ children, roles }) {
   const { user, ready } = useAuth();
@@ -67,6 +68,7 @@ function App() {
             <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
             <Route path="/audit" element={<Protected><AuditTrail /></Protected>} />
             <Route path="/manage" element={<Protected roles={["LGU Administrator"]}><ManagePackages /></Protected>} />
+            <Route path="/records" element={<Protected roles={["LGU Administrator"]}><RecordsEditor /></Protected>} />
             <Route path="/review-sign" element={<Protected roles={["LGU Reviewer"]}><ReviewSign /></Protected>} />
             <Route path="/pilot-inbox" element={<Protected roles={["LGU Administrator"]}><PilotInbox /></Protected>} />
             <Route path="*" element={<Navigate to="/" replace />} />

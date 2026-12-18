@@ -58,6 +58,9 @@ export function Navbar() {
                 <Link to="/projects" className="text-sm font-semibold text-slate-500 hover:text-[#0B192C]">Projects</Link>
                 <Link to="/dashboard" data-testid="nav-dashboard" className="text-sm font-semibold text-slate-500 hover:text-[#0B192C]">Dashboard</Link>
                 {isAdmin && (
+                  <Link to="/records" data-testid="nav-records" className="text-sm font-semibold text-slate-500 hover:text-[#0B192C]">Records</Link>
+                )}
+                {isAdmin && (
                   <Link to="/manage" data-testid="nav-manage" className="text-sm font-semibold text-slate-500 hover:text-[#0B192C]">Packages</Link>
                 )}
                 {isAdmin && (
@@ -112,6 +115,9 @@ export function Navbar() {
             <>
               <Link to="/projects" onClick={() => setOpen(false)} className="block py-2 text-sm font-semibold text-slate-700">Projects</Link>
               <Link to="/dashboard" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2 text-sm font-semibold text-slate-700"><LayoutDashboard className="h-4 w-4" /> Dashboard</Link>
+              {isAdmin && (
+                <Link to="/records" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2 text-sm font-semibold text-slate-700"><FolderCog className="h-4 w-4" /> Records</Link>
+              )}
               {isAdmin && (
                 <Link to="/manage" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2 text-sm font-semibold text-slate-700"><FolderCog className="h-4 w-4" /> Packages</Link>
               )}
