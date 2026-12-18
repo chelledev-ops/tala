@@ -1,0 +1,22 @@
+{
+  "network": "testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "account": "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH",
+  "signers": {
+    "tala": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+    "reviewer": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA"
+  },
+  "setup_tx": "69e5098e35902554f854bc67d937d03561a78264dbcf5fd3ea10fdba2ef1dca9",
+  "setup_explorer_url": "https://stellar.expert/explorer/testnet/tx/69e5098e35902554f854bc67d937d03561a78264dbcf5fd3ea10fdba2ef1dca9",
+  "account_explorer_url": "https://stellar.expert/explorer/testnet/account/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH",
+  "signers_after_setup": {
+    "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR": 1,
+    "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA": 1,
+    "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH": 0
+  },
+  "thresholds_after_setup": {
+    "low_threshold": 2,
+    "med_threshold": 2,
+    "high_threshold": 2
+  }
+}

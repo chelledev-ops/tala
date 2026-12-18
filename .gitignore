@@ -51,3 +51,8 @@ yarn-error.log*
 *.zip
 *.tar.gz
 *.tgz
+
+# End-to-end Testnet keys (e2e/setup_two_party.py)
+e2e/.secrets/
+# Exported bundles from the end-to-end runs are evidence: keep them
+!e2e/bundles/*.zip
