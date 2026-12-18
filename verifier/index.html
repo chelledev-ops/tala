@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only the Horizon server may be contacted; the page loads nothing else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://horizon-testnet.stellar.org https:; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>TALA standalone verifier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>TALA standalone verifier</h1>
+    <p>Check a TALA evidence bundle against Stellar Testnet. The bundle never leaves this page: the commitment is
+      recomputed in your browser and the attestation is read straight from Horizon. Nothing is sent to TALA.</p>
+  </header>
+  <main>
+    <section class="input">
+      <label id="drop" for="file">
+        <strong>Choose or drop a bundle</strong>
+        <span>tala-bundle-….zip</span>
+        <input id="file" type="file" accept=".zip,application/zip">
+      </label>
+      <details>
+        <summary>Options</summary>
+        <label>Horizon server <input id="horizon" type="url" value="https://horizon-testnet.stellar.org"></label>
+        <label><input id="single" type="checkbox"> Accept attestations signed by one party (bundles made before two-party attestation)</label>
+      </details>
+    </section>
+    <section id="result" hidden>
+      <div id="verdict" class="verdict"></div>
+      <p id="meaning"></p>
+      <dl id="facts"></dl>
+      <h2>Documents</h2>
+      <table id="documents"><thead><tr><th>Document</th><th>Status</th></tr></thead><tbody></tbody></table>
+      <div id="signers-block" hidden>
+        <h2>Signers at the attestation's ledger</h2>
+        <table id="signers"><thead><tr><th>Role</th><th>Key</th><th>Signature</th></tr></thead><tbody></tbody></table>
+        <h3>Signer changes before the attestation</h3>
+        <ul id="history"></ul>
+      </div>
+      <h2>Checks</h2>
+      <ul id="checks"></ul>
+      <h2>Requests this page made</h2>
+      <ul id="requests"></ul>
+    </section>
+    <footer>
+      <p>A match shows that the bundle is the one recorded on Stellar. It does not show that the information in it is
+        true, complete or legally sufficient. <a href="https://github.com/chelledev-ops/tala/blob/main/verification/VERIFIER_GUIDE.md">Verifier guide</a> ·
+        MIT License</p>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
