@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { createHorizon } from "../src/stellar.js";
-import { FULL_MATCH, MANIFEST_MATCH, MISMATCH, NOT_ATTESTED, OFFLINE, verifyBundle } from "../src/verify.js";
+import { FULL_MATCH, MANIFEST_MATCH, MISMATCH, NOT_ATTESTED, OFFLINE, SIGNED_MATCH, verifyBundle } from "../src/verify.js";
 
 const FX = JSON.parse(readFileSync(new URL("./fixtures/fixtures.json", import.meta.url), "utf8"));
 const HORIZON = "https://horizon-testnet.stellar.org";
@@ -130,15 +130,62 @@ test("a single-party method fails unless single-party is allowed", async () => {
   assert.equal(lenient.result, MANIFEST_MATCH, failed(lenient).join("; "));
 });
 
-test("a transaction Horizon does not know is a MISMATCH", async () => {
-  const r = await verifyBundle(files(), { horizon: horizon({ status: 404 }) });
+test("a transaction Horizon does not know, without a proof, is a MISMATCH", async () => {
+  const f = files();
+  await editJson(f, "bundle.json", (b) => delete b.stellar.proof);
+  const r = await verifyBundle(f, { horizon: horizon({ status: 404 }) });
   assert.equal(r.result, MISMATCH);
 });
 
-test("offline, nothing is fetched", async () => {
-  const r = await verifyBundle(files());
+test("offline without a proof, nothing is fetched and nothing is claimed", async () => {
+  const f = files();
+  await editJson(f, "bundle.json", (b) => delete b.stellar.proof);
+  const r = await verifyBundle(f);
   assert.equal(r.result, OFFLINE);
   assert.deepEqual(r.requests, []);
+});
+
+test("after a Testnet reset, the bundle's proof gives a SIGNED MATCH", async () => {
+  const r = await verifyBundle(files("full_bundle"), { horizon: horizon({ status: 404 }) });
+  assert.equal(r.result, SIGNED_MATCH, failed(r).join("; "));
+  assert.deepEqual(r.signers.map((s) => s.signed), [true, true]);
+  assert.ok(r.notes.some((n) => n.includes("does not show the network accepted it")));
+});
+
+test("offline, the proof is checked with no network at all", async () => {
+  const r = await verifyBundle(files("full_bundle"));
+  assert.equal(r.result, SIGNED_MATCH, failed(r).join("; "));
+  assert.deepEqual(r.requests, []);
+});
+
+test("a proof signed by TALA alone is a MISMATCH", async () => {
+  const f = files("full_bundle");
+  await editJson(f, "bundle.json", (b) => (b.stellar.proof.envelope_xdr = FX.transactions.tala_only_envelope));
+  const r = await verifyBundle(f);
+  assert.equal(r.result, MISMATCH);
+});
+
+test("a proof whose history lets one party sign alone is a MISMATCH", async () => {
+  const f = files("full_bundle");
+  await editJson(f, "bundle.json", (b) => (b.stellar.proof.signer_history = FX.operations.single_party));
+  const r = await verifyBundle(f);
+  assert.equal(r.result, MISMATCH);
+  assert.ok(failed(r).some((c) => c.includes("needed two signers")));
+});
+
+test("a changed document is a MISMATCH even with a valid proof", async () => {
+  const f = files("full_bundle");
+  f["documents/d1.pdf"] = enc.encode("%PDF-1.4\nedited");
+  const r = await verifyBundle(f);
+  assert.equal(r.result, MISMATCH);
+});
+
+test("edited metadata no longer matches the proof's commitment", async () => {
+  const f = files("full_bundle");
+  f["manifest.json"] = enc.encode(dec.decode(f["manifest.json"]).replace("Road", "Bridge"));
+  const r = await verifyBundle(f);
+  assert.equal(r.result, MISMATCH);
+  assert.ok(failed(r).includes("the proof's transaction carries this commitment as its hash memo"));
 });
 
 test("an unattested bundle is NOT ATTESTED", async () => {

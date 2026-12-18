@@ -75,7 +75,11 @@ def make_bundle(documents, files):
     pkg = fx.package(commitment, method="two_party")
     pkg.update({"document_ids": [d["id"] for d in documents], "stellar_tx": tx.hash_hex(), "stellar_ledger": LEDGER,
                 "two_party_account": ACCOUNT.public_key,
-                "two_party_signers": {"tala": TALA.public_key, "reviewer": REVIEWER.public_key}})
+                "two_party_signers": {"tala": TALA.public_key, "reviewer": REVIEWER.public_key},
+                # What TALA records at co-sign time (two-party-v1 §6), so the bundle survives a Testnet reset.
+                "two_party_proof": {"envelope_xdr": tx.to_xdr(), "signer_history": [
+                    dict(o) for o in two_party_setup()],
+                    "captured_at": "2026-12-18T00:00:00+00:00", "horizon": "https://horizon-testnet.stellar.org"}})
     data, _ = bundle.build_bundle(pkg, fx.PROJECT, fx.MILESTONE, documents, files, fx.USER, fx.EXPORTED_AT)
     out = {}
     with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -100,6 +104,7 @@ def main():
             "full": horizon_tx(full_tx),
             "tala_only": horizon_tx(tala_only),
             "master_signed": horizon_tx(attestation(commitment, [ACCOUNT])),
+            "tala_only_envelope": attestation(commitment, [TALA]).to_xdr(),
         },
         "operations": {
             "two_party": two_party_setup(),
