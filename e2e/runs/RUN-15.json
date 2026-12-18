@@ -1,0 +1,138 @@
+{
+  "run": "RUN-15",
+  "started_at": "2026-12-18T09:28:00+00:00",
+  "seconds": 14.7,
+  "project": {
+    "id": "7901df47-ab8c-4344-bede-93e4437ba4aa",
+    "code": "PRJ-SI-2026-001",
+    "name": "San Isidro Barangay Road Rehabilitation Program"
+  },
+  "milestone": {
+    "id": "b0f4ecf7-932e-4fe5-b7e1-6c5763e3aef3",
+    "title": "Budget Approved"
+  },
+  "package": {
+    "id": "2bee2492-e051-40a7-a6b3-8eec55c440db",
+    "code": "PKG-2026-003",
+    "documents": 2
+  },
+  "commitment": "a386c1bcba6c37ca001784afc910138b4282ba4de6a8acee710fd4d7e43a3607",
+  "stellar": {
+    "tx_hash": "71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd",
+    "ledger": 6312486,
+    "account": "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH",
+    "signers": {
+      "tala": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+      "reviewer": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA"
+    },
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd"
+  },
+  "bundle": "e2e/bundles/RUN-15-PKG-2026-003.zip",
+  "verification": {
+    "javascript": {
+      "exit": 0,
+      "result": "FULL MATCH",
+      "documents": [
+        {
+          "id": "30c38fb9-5e2b-486c-97e6-cf85fa7380e4",
+          "status": "verified"
+        },
+        {
+          "id": "50bad834-2bb9-4770-a1a2-17f2707edb35",
+          "status": "verified"
+        }
+      ],
+      "signers": [
+        {
+          "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+          "role": "tala",
+          "weight": 1,
+          "signed": true
+        },
+        {
+          "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+          "role": "reviewer",
+          "weight": 1,
+          "signed": true
+        }
+      ],
+      "requests": [
+        "https://horizon-testnet.stellar.org/transactions/71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27111920926466049&limit=200&order=asc"
+      ],
+      "failed_checks": []
+    },
+    "python_verify_py": {
+      "exit": 0,
+      "result": "VERIFIED",
+      "failed_checks": []
+    },
+    "tala_hosted": "VERIFIED"
+  },
+  "onchain_footprint": {
+    "memo_type": "hash",
+    "memo_hex": "a386c1bcba6c37ca001784afc910138b4282ba4de6a8acee710fd4d7e43a3607",
+    "operations": [
+      {
+        "type": "manage_data",
+        "name": "isla_evidence_sha256",
+        "value_bytes": 32
+      }
+    ],
+    "signature_count": 2
+  },
+  "steps": [
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T09:28:00+00:00",
+      "document_id": "30c38fb9-5e2b-486c-97e6-cf85fa7380e4",
+      "sha256": "4ec53029cdada0241a0f909ead9252b21ffc8016a3b5380848736950d4788a2e",
+      "bytes": 179
+    },
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T09:28:00+00:00",
+      "document_id": "50bad834-2bb9-4770-a1a2-17f2707edb35",
+      "sha256": "c1cc7815a232555a66d40a1508f237c9bffae258ce2e899fd1783720f6df6176",
+      "bytes": 53
+    },
+    {
+      "step": "documents approved by the reviewer",
+      "at": "2026-12-18T09:28:00+00:00",
+      "count": 2
+    },
+    {
+      "step": "package created",
+      "at": "2026-12-18T09:28:00+00:00",
+      "package_id": "2bee2492-e051-40a7-a6b3-8eec55c440db",
+      "package_code": "PKG-2026-003",
+      "commitment": "a386c1bcba6c37ca001784afc910138b4282ba4de6a8acee710fd4d7e43a3607"
+    },
+    {
+      "step": "TALA built and signed the attestation",
+      "at": "2026-12-18T09:28:01+00:00",
+      "tx_hash": "71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd"
+    },
+    {
+      "step": "reviewer co-signed; Testnet accepted",
+      "at": "2026-12-18T09:28:07+00:00",
+      "tx_hash": "71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd",
+      "ledger": 6312486
+    },
+    {
+      "step": "bundle exported by the auditor",
+      "at": "2026-12-18T09:28:07+00:00",
+      "path": "e2e/bundles/RUN-15-PKG-2026-003.zip",
+      "bytes": 9637
+    },
+    {
+      "step": "verified",
+      "at": "2026-12-18T09:28:12+00:00",
+      "javascript": "FULL MATCH",
+      "python": "VERIFIED",
+      "tala_hosted": "VERIFIED"
+    }
+  ],
+  "passed": true
+}

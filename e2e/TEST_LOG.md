@@ -7,7 +7,7 @@ All evidence files are synthetic demonstration documents.
 
 | Target | Result |
 |---|---|
-| At least 10 end-to-end Testnet runs with two-party attestation | **12 of 12 passed** |
+| At least 10 end-to-end Testnet runs with two-party attestation | **15 of 15 passed** |
 | At least 10 verifications with TALA's website and API blocked | **12 of 12 passed** |
 | 0 requests from the standalone verifier to TALA | **0 requests** |
 | Tamper matrix, every result recorded | **18 of 18 as expected** ([TAMPER_MATRIX.md](TAMPER_MATRIX.md)) |
@@ -46,6 +46,9 @@ the bundle → the standalone JavaScript verifier, the bundle's `verify.py` and 
 | [RUN-10](runs/RUN-10.json) | 2026-12-18 08:47:58 | PKG-2026-010 | 3 | `bdc45b0e2eff…` | [`a1c82ba1e972…`](https://stellar.expert/explorer/testnet/tx/a1c82ba1e972a7842d4c3ecb541d51b0f5554377987a0e2fcaafa267f4d91104) | 6312006 | FULL MATCH | VERIFIED | VERIFIED | 2 | ✅ |
 | [RUN-11](runs/RUN-11.json) | 2026-12-18 08:48:12 | PKG-2026-011 | 2 | `a56e10e8d32a…` | [`957d78b0e105…`](https://stellar.expert/explorer/testnet/tx/957d78b0e1059be2d12590296e3b98398f1d3e223d71323a66f20568768729a6) | 6312009 | FULL MATCH | VERIFIED | VERIFIED | 2 | ✅ |
 | [RUN-12](runs/RUN-12.json) | 2026-12-18 08:48:27 | PKG-2026-012 | 3 | `47912440d9c5…` | [`fe917d5b69b8…`](https://stellar.expert/explorer/testnet/tx/fe917d5b69b8993dca8705812d6c5ad8bc24bc4f615cfe6aea7ccb5003f74829) | 6312012 | FULL MATCH | VERIFIED | VERIFIED | 2 | ✅ |
+| [RUN-13](runs/RUN-13.json) | 2026-12-18 09:27:30 | PKG-2026-001 | 2 | `a88f5aea35eb…` | [`cba10a8c5ce5…`](https://stellar.expert/explorer/testnet/tx/cba10a8c5ce54f2ad57bdea563b6a1c266a2381f2a402fdd8045fa38fbbf2f61) | 6312480 | FULL MATCH | VERIFIED | VERIFIED | 2 | ✅ |
+| [RUN-14](runs/RUN-14.json) | 2026-12-18 09:27:44 | PKG-2026-002 | 3 | `4cf97a9a8d9d…` | [`6aa54e37b4f0…`](https://stellar.expert/explorer/testnet/tx/6aa54e37b4f064fff3a9451dd796e7a3817aea144f85f0e76b048e9146359df2) | 6312483 | FULL MATCH | VERIFIED | VERIFIED | 2 | ✅ |
+| [RUN-15](runs/RUN-15.json) | 2026-12-18 09:28:00 | PKG-2026-003 | 2 | `a386c1bcba6c…` | [`71e25435e93b…`](https://stellar.expert/explorer/testnet/tx/71e25435e93bcf61a54d134b4c425acde2926bb83b7fc3dc8f709b934521b8dd) | 6312486 | FULL MATCH | VERIFIED | VERIFIED | 2 | ✅ |
 
 On-chain footprint of every run (from Horizon): memo type `hash` carrying the commitment, and one operation,
 `manage_data` named `isla_evidence_sha256` with a 32-byte value. No document content, file name or personal data.
