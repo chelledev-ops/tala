@@ -27,6 +27,8 @@ EXPECTED = {
     "POST /api/milestones/{milestone_id}/evidence": (ADMIN,),
     "POST /api/packages": (ADMIN,),
     "POST /api/packages/{package_id}/attest": (ADMIN,),
+    "POST /api/packages/{package_id}/two-party/prepare": (ADMIN,),
+    "POST /api/packages/{package_id}/two-party/cosign": (REVIEWER,),
     "POST /api/demo/tamper/{package_id}": (ADMIN,),
     "POST /api/demo/restore/{package_id}": (ADMIN,),
     "GET /api/pilot": (ADMIN,),

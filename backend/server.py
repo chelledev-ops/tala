@@ -22,6 +22,7 @@ import bundle
 import evidence as ev
 import stellar_service as ss
 import storage_service as storage
+import two_party as tp
 from auth import (create_access_token, get_current_user, hash_password,
                   require_roles, verify_password)
 
@@ -305,6 +306,106 @@ async def attest_package(package_id: str, user: dict = Depends(require_roles(ROL
     await db.evidence.update_many({"id": {"$in": pkg["document_ids"]}},
                                   {"$set": {"stellar_status": "Attested", "stellar_tx": res["tx_hash"]}})
     await write_audit("STELLAR_ATTESTATION_CONFIRMED", user, project_id=pkg["project_id"], package_id=package_id, result=res["tx_hash"])
+    pkg.update(update)
+    return pkg
+
+
+# ---------- Two-party attestation (spec/attestation/two-party-v1.md) ----------
+def two_party_config() -> dict | None:
+    """The two-party account and the reviewer's key, or None when not configured."""
+    account = os.environ.get("TALA_TWO_PARTY_ACCOUNT", "").strip()
+    reviewer = os.environ.get("TALA_REVIEWER_PUBLIC_KEY", "").strip()
+    if not account or not reviewer:
+        return None
+    return {"account": account, "tala": ss.PUBLIC_KEY, "reviewer": reviewer}
+
+
+def _require_two_party() -> dict:
+    config = two_party_config()
+    if not config:
+        raise HTTPException(503, "Two-party attestation is not configured "
+                                 "(TALA_TWO_PARTY_ACCOUNT and TALA_REVIEWER_PUBLIC_KEY)")
+    return config
+
+
+class CosignReq(BaseModel):
+    signed_xdr: str
+
+
+@api.post("/packages/{package_id}/two-party/prepare")
+async def prepare_two_party(package_id: str, user: dict = Depends(require_roles(ROLE_ADMIN))):
+    """TALA builds the attestation transaction and signs it. The reviewer co-signs next."""
+    config = _require_two_party()
+    pkg = await db.packages.find_one({"id": package_id}, NO_ID)
+    if not pkg:
+        raise HTTPException(404, "Package not found")
+    if pkg.get("stellar_tx"):
+        raise HTTPException(400, "Package already attested")
+    project, milestone, docs = await _gather_scope(pkg)
+    if pilot_mode():
+        unreviewed = unapproved_documents(pkg, docs)
+        if unreviewed:
+            raise HTTPException(409, "Every document must be approved by a reviewer before "
+                                     f"attestation; not approved: {', '.join(unreviewed)}")
+    _, pkg_hash = ev.compute_package_hash(project, milestone, docs)
+    try:
+        env = await asyncio.to_thread(tp.build_attestation, ss._server(), config["account"], pkg_hash)
+    except Exception as exc:
+        logger.exception("Could not build the two-party attestation")
+        raise HTTPException(502, f"Stellar Testnet lookup failed: {type(exc).__name__}")
+    xdr = tp.sign_xdr(env.to_xdr(), ss._keypair)
+    pending = {
+        "xdr": xdr, "tx_hash": env.hash_hex(), "commitment": pkg_hash,
+        "account": config["account"], "signers": {"tala": config["tala"], "reviewer": config["reviewer"]},
+        "prepared_at": now_iso(), "prepared_by": user.get("email"),
+    }
+    await db.packages.update_one({"id": package_id}, {"$set": {"pending_attestation": pending}})
+    await write_audit("TWO_PARTY_ATTESTATION_PREPARED", user, project_id=pkg["project_id"],
+                      package_id=package_id, result=pending["tx_hash"])
+    return {"package_id": package_id, "network_passphrase": tp.NETWORK_PASSPHRASE, **pending}
+
+
+@api.post("/packages/{package_id}/two-party/cosign")
+async def cosign_two_party(package_id: str, req: CosignReq, user: dict = Depends(require_roles(ROLE_REVIEWER))):
+    """Submit the transaction once the reviewer has signed it in their own wallet."""
+    config = _require_two_party()
+    pkg = await db.packages.find_one({"id": package_id}, NO_ID)
+    if not pkg:
+        raise HTTPException(404, "Package not found")
+    if pkg.get("stellar_tx"):
+        raise HTTPException(400, "Package already attested")
+    pending = pkg.get("pending_attestation")
+    if not pending:
+        raise HTTPException(409, "No attestation is waiting for a reviewer signature")
+    project, milestone, docs = await _gather_scope(pkg)
+    _, pkg_hash = ev.compute_package_hash(project, milestone, docs)
+    if pkg_hash != pending["commitment"]:
+        raise HTTPException(409, "The package changed after TALA signed; prepare the attestation again")
+    try:
+        env = tp.check_cosigned(pending["xdr"], req.signed_xdr, config["tala"], config["reviewer"])
+    except tp.CosignError as exc:
+        raise HTTPException(400, str(exc))
+    try:
+        res = await asyncio.to_thread(tp.submit, ss._server(), env)
+    except Exception as exc:
+        codes = tp.rejection_codes(exc) if hasattr(exc, "extras") else {}
+        logger.exception("Two-party attestation was rejected")
+        raise HTTPException(502, f"Stellar Testnet rejected the attestation: {codes or type(exc).__name__}")
+    tx_hash = res["hash"]
+    update = {
+        "status": "Attested", "sha256": pkg_hash, "stellar_commitment": pkg_hash,
+        "stellar_tx": tx_hash, "stellar_ledger": res.get("ledger"),
+        "explorer_url": f"{ss.EXPLORER_BASE}/{tx_hash}",
+        "horizon_url": f"{ss.HORIZON_URL}/transactions/{tx_hash}",
+        "stellar_method": tp.METHOD, "two_party_account": pending["account"],
+        "two_party_signers": pending["signers"], "attested_at": now_iso(),
+        "pending_attestation": None,
+    }
+    await db.packages.update_one({"id": package_id}, {"$set": update})
+    await db.evidence.update_many({"id": {"$in": pkg["document_ids"]}},
+                                  {"$set": {"stellar_status": "Attested", "stellar_tx": tx_hash}})
+    await write_audit("TWO_PARTY_ATTESTATION_CONFIRMED", user, project_id=pkg["project_id"],
+                      package_id=package_id, result=tx_hash)
     pkg.update(update)
     return pkg
 

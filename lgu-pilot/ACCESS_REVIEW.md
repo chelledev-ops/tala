@@ -117,6 +117,8 @@ cannot tell them apart or keep their duties separate:
 | `GET /api/packages/{package_id}` | anyone |
 | `POST /api/packages/{package_id}/attest` | LGU Administrator |
 | `GET /api/packages/{package_id}/bundle` | LGU Administrator, LGU Reviewer, Auditor |
+| `POST /api/packages/{package_id}/two-party/cosign` | LGU Reviewer |
+| `POST /api/packages/{package_id}/two-party/prepare` | LGU Administrator |
 | `GET /api/pilot` | LGU Administrator |
 | `POST /api/pilot` | anyone |
 | `GET /api/projects` | anyone |
