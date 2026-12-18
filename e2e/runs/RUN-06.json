@@ -1,0 +1,149 @@
+{
+  "run": "RUN-06",
+  "started_at": "2026-12-18T08:46:58+00:00",
+  "seconds": 14.4,
+  "project": {
+    "id": "e2f3e7a1-d62b-4ad5-b6c5-6c439f05582f",
+    "code": "PRJ-2026-007",
+    "name": "Iloilo Coastal Road Rehabilitation"
+  },
+  "milestone": {
+    "id": "ef9ec6fb-57ea-44b0-a05b-8abae686f9dc",
+    "title": "Budget Approved"
+  },
+  "package": {
+    "id": "9f70498e-cd32-4c25-b717-4f96e0b26d8e",
+    "code": "PKG-2026-006",
+    "documents": 3
+  },
+  "commitment": "7c684f9a226a38432290385719af10af9ef0a50fbb3ec03dcb04d6a82852faa7",
+  "stellar": {
+    "tx_hash": "3269dc4a52fecfa800407481b21e0a9dc9201e2aa38f237eb7cd3b1fea3a161e",
+    "ledger": 6311994,
+    "account": "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH",
+    "signers": {
+      "tala": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+      "reviewer": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA"
+    },
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/3269dc4a52fecfa800407481b21e0a9dc9201e2aa38f237eb7cd3b1fea3a161e"
+  },
+  "bundle": "e2e/bundles/RUN-06-PKG-2026-006.zip",
+  "verification": {
+    "javascript": {
+      "exit": 0,
+      "result": "FULL MATCH",
+      "documents": [
+        {
+          "id": "200859ad-edd4-4891-90f4-1a88e7a477d5",
+          "status": "verified"
+        },
+        {
+          "id": "a41d98db-2325-4c32-904a-8064c423739a",
+          "status": "verified"
+        },
+        {
+          "id": "e3e2a455-5028-4a79-af37-40fa8c3f8dbd",
+          "status": "verified"
+        }
+      ],
+      "signers": [
+        {
+          "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+          "role": "tala",
+          "weight": 1,
+          "signed": true
+        },
+        {
+          "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+          "role": "reviewer",
+          "weight": 1,
+          "signed": true
+        }
+      ],
+      "requests": [
+        "https://horizon-testnet.stellar.org/transactions/3269dc4a52fecfa800407481b21e0a9dc9201e2aa38f237eb7cd3b1fea3a161e",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27109807802597377&limit=200&order=asc"
+      ],
+      "failed_checks": []
+    },
+    "python_verify_py": {
+      "exit": 0,
+      "result": "VERIFIED",
+      "failed_checks": []
+    },
+    "tala_hosted": "VERIFIED"
+  },
+  "onchain_footprint": {
+    "memo_type": "hash",
+    "memo_hex": "7c684f9a226a38432290385719af10af9ef0a50fbb3ec03dcb04d6a82852faa7",
+    "operations": [
+      {
+        "type": "manage_data",
+        "name": "isla_evidence_sha256",
+        "value_bytes": 32
+      }
+    ],
+    "signature_count": 2
+  },
+  "steps": [
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:46:58+00:00",
+      "document_id": "200859ad-edd4-4891-90f4-1a88e7a477d5",
+      "sha256": "4988cf81c8cbdeb4a08a18087023e7eeee44a316f837f5dd266cab327be12123",
+      "bytes": 179
+    },
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:46:58+00:00",
+      "document_id": "a41d98db-2325-4c32-904a-8064c423739a",
+      "sha256": "968747dfbdf1d62d8a5df445ce218c08f5cf4119ee34b72b9400e8cbe7cd8080",
+      "bytes": 53
+    },
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:46:58+00:00",
+      "document_id": "e3e2a455-5028-4a79-af37-40fa8c3f8dbd",
+      "sha256": "281a2b04e61a420e20febb57d2da93a4ea2f83357e1eb2d738524419607e73e5",
+      "bytes": 39
+    },
+    {
+      "step": "documents approved by the reviewer",
+      "at": "2026-12-18T08:46:59+00:00",
+      "count": 3
+    },
+    {
+      "step": "package created",
+      "at": "2026-12-18T08:46:59+00:00",
+      "package_id": "9f70498e-cd32-4c25-b717-4f96e0b26d8e",
+      "package_code": "PKG-2026-006",
+      "commitment": "7c684f9a226a38432290385719af10af9ef0a50fbb3ec03dcb04d6a82852faa7"
+    },
+    {
+      "step": "TALA built and signed the attestation",
+      "at": "2026-12-18T08:47:00+00:00",
+      "tx_hash": "3269dc4a52fecfa800407481b21e0a9dc9201e2aa38f237eb7cd3b1fea3a161e"
+    },
+    {
+      "step": "reviewer co-signed; Testnet accepted",
+      "at": "2026-12-18T08:47:06+00:00",
+      "tx_hash": "3269dc4a52fecfa800407481b21e0a9dc9201e2aa38f237eb7cd3b1fea3a161e",
+      "ledger": 6311994
+    },
+    {
+      "step": "bundle exported by the auditor",
+      "at": "2026-12-18T08:47:06+00:00",
+      "path": "e2e/bundles/RUN-06-PKG-2026-006.zip",
+      "bytes": 9223
+    },
+    {
+      "step": "verified",
+      "at": "2026-12-18T08:47:11+00:00",
+      "javascript": "FULL MATCH",
+      "python": "VERIFIED",
+      "tala_hosted": "VERIFIED"
+    }
+  ],
+  "passed": true
+}

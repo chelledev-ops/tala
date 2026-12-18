@@ -1,0 +1,149 @@
+{
+  "run": "RUN-02",
+  "started_at": "2026-12-18T08:45:57+00:00",
+  "seconds": 16.1,
+  "project": {
+    "id": "ade62146-44e6-4b6f-9eb6-b1f40d0fdb95",
+    "code": "PRJ-2026-003",
+    "name": "Pasig Public Market Modernization"
+  },
+  "milestone": {
+    "id": "15c93641-77c9-43d8-8d99-36205505f320",
+    "title": "Procurement Started"
+  },
+  "package": {
+    "id": "d1cba330-8d23-4a14-b372-d7844adaf24c",
+    "code": "PKG-2026-002",
+    "documents": 3
+  },
+  "commitment": "a6b5c5f7122871d46c951bc414a40032420ecb881d6fcf3d1a6a37a070ecbe88",
+  "stellar": {
+    "tx_hash": "48929e2c987d629994fce36ab834a7f271698f86a84b4f4f83883aaec12cbf01",
+    "ledger": 6311982,
+    "account": "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH",
+    "signers": {
+      "tala": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+      "reviewer": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA"
+    },
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/48929e2c987d629994fce36ab834a7f271698f86a84b4f4f83883aaec12cbf01"
+  },
+  "bundle": "e2e/bundles/RUN-02-PKG-2026-002.zip",
+  "verification": {
+    "javascript": {
+      "exit": 0,
+      "result": "FULL MATCH",
+      "documents": [
+        {
+          "id": "720272b4-e58e-4107-b8a0-0ae71f3909b7",
+          "status": "verified"
+        },
+        {
+          "id": "a7024596-b636-4c4b-9c20-4d12507020a6",
+          "status": "verified"
+        },
+        {
+          "id": "cc050279-fa7d-4f40-ad67-d1615ad22f28",
+          "status": "verified"
+        }
+      ],
+      "signers": [
+        {
+          "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+          "role": "tala",
+          "weight": 1,
+          "signed": true
+        },
+        {
+          "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+          "role": "reviewer",
+          "weight": 1,
+          "signed": true
+        }
+      ],
+      "requests": [
+        "https://horizon-testnet.stellar.org/transactions/48929e2c987d629994fce36ab834a7f271698f86a84b4f4f83883aaec12cbf01",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27109756262969345&limit=200&order=asc"
+      ],
+      "failed_checks": []
+    },
+    "python_verify_py": {
+      "exit": 0,
+      "result": "VERIFIED",
+      "failed_checks": []
+    },
+    "tala_hosted": "VERIFIED"
+  },
+  "onchain_footprint": {
+    "memo_type": "hash",
+    "memo_hex": "a6b5c5f7122871d46c951bc414a40032420ecb881d6fcf3d1a6a37a070ecbe88",
+    "operations": [
+      {
+        "type": "manage_data",
+        "name": "isla_evidence_sha256",
+        "value_bytes": 32
+      }
+    ],
+    "signature_count": 2
+  },
+  "steps": [
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:45:57+00:00",
+      "document_id": "720272b4-e58e-4107-b8a0-0ae71f3909b7",
+      "sha256": "a2b50f98f65e4fcea6d04bb6ae2db78b0aa8f6352fda63f356a2afe1e3671a5f",
+      "bytes": 183
+    },
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:45:57+00:00",
+      "document_id": "cc050279-fa7d-4f40-ad67-d1615ad22f28",
+      "sha256": "5615fd43326cb76db5a7fc7aff299e94257e22f6eefe47c5be85e359e79645cb",
+      "bytes": 53
+    },
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:45:57+00:00",
+      "document_id": "a7024596-b636-4c4b-9c20-4d12507020a6",
+      "sha256": "9e773c1902ad0beac6c8d2da07449f68266dcb24a7c99ed32a30128e4226fcbe",
+      "bytes": 39
+    },
+    {
+      "step": "documents approved by the reviewer",
+      "at": "2026-12-18T08:45:57+00:00",
+      "count": 3
+    },
+    {
+      "step": "package created",
+      "at": "2026-12-18T08:45:57+00:00",
+      "package_id": "d1cba330-8d23-4a14-b372-d7844adaf24c",
+      "package_code": "PKG-2026-002",
+      "commitment": "a6b5c5f7122871d46c951bc414a40032420ecb881d6fcf3d1a6a37a070ecbe88"
+    },
+    {
+      "step": "TALA built and signed the attestation",
+      "at": "2026-12-18T08:45:58+00:00",
+      "tx_hash": "48929e2c987d629994fce36ab834a7f271698f86a84b4f4f83883aaec12cbf01"
+    },
+    {
+      "step": "reviewer co-signed; Testnet accepted",
+      "at": "2026-12-18T08:46:05+00:00",
+      "tx_hash": "48929e2c987d629994fce36ab834a7f271698f86a84b4f4f83883aaec12cbf01",
+      "ledger": 6311982
+    },
+    {
+      "step": "bundle exported by the auditor",
+      "at": "2026-12-18T08:46:05+00:00",
+      "path": "e2e/bundles/RUN-02-PKG-2026-002.zip",
+      "bytes": 9240
+    },
+    {
+      "step": "verified",
+      "at": "2026-12-18T08:46:11+00:00",
+      "javascript": "FULL MATCH",
+      "python": "VERIFIED",
+      "tala_hosted": "VERIFIED"
+    }
+  ],
+  "passed": true
+}

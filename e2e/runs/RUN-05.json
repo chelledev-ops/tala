@@ -1,0 +1,138 @@
+{
+  "run": "RUN-05",
+  "started_at": "2026-12-18T08:46:43+00:00",
+  "seconds": 15.8,
+  "project": {
+    "id": "d0f8f9be-8746-404b-ad7c-0c6a5a8be05c",
+    "code": "PRJ-2026-006",
+    "name": "Naga City Street Lighting Upgrade"
+  },
+  "milestone": {
+    "id": "7be798df-65bc-4201-b0ca-d9b5fba4fbae",
+    "title": "Contract Awarded"
+  },
+  "package": {
+    "id": "12bc4e8c-21a7-4599-8acb-79b7ad838b3a",
+    "code": "PKG-2026-005",
+    "documents": 2
+  },
+  "commitment": "552d3d39cd30dcb5f098b6d437bde1860b0c7998b3b08304d24e254890fea291",
+  "stellar": {
+    "tx_hash": "fad091932d06acd395037f1df4b3e0fbd8d853e6cb3973e208b941cd5d2254f0",
+    "ledger": 6311991,
+    "account": "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH",
+    "signers": {
+      "tala": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+      "reviewer": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA"
+    },
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/fad091932d06acd395037f1df4b3e0fbd8d853e6cb3973e208b941cd5d2254f0"
+  },
+  "bundle": "e2e/bundles/RUN-05-PKG-2026-005.zip",
+  "verification": {
+    "javascript": {
+      "exit": 0,
+      "result": "FULL MATCH",
+      "documents": [
+        {
+          "id": "7d2cb92d-567a-4d43-8543-dda4fb81f955",
+          "status": "verified"
+        },
+        {
+          "id": "fffaa932-1e4e-47ad-ab6b-6c700ca47171",
+          "status": "verified"
+        }
+      ],
+      "signers": [
+        {
+          "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+          "role": "tala",
+          "weight": 1,
+          "signed": true
+        },
+        {
+          "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+          "role": "reviewer",
+          "weight": 1,
+          "signed": true
+        }
+      ],
+      "requests": [
+        "https://horizon-testnet.stellar.org/transactions/fad091932d06acd395037f1df4b3e0fbd8d853e6cb3973e208b941cd5d2254f0",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27109794917670913&limit=200&order=asc"
+      ],
+      "failed_checks": []
+    },
+    "python_verify_py": {
+      "exit": 0,
+      "result": "VERIFIED",
+      "failed_checks": []
+    },
+    "tala_hosted": "VERIFIED"
+  },
+  "onchain_footprint": {
+    "memo_type": "hash",
+    "memo_hex": "552d3d39cd30dcb5f098b6d437bde1860b0c7998b3b08304d24e254890fea291",
+    "operations": [
+      {
+        "type": "manage_data",
+        "name": "isla_evidence_sha256",
+        "value_bytes": 32
+      }
+    ],
+    "signature_count": 2
+  },
+  "steps": [
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:46:43+00:00",
+      "document_id": "7d2cb92d-567a-4d43-8543-dda4fb81f955",
+      "sha256": "b65bdb6bd091efac1f8bd87da494c1088ed4b9bd6b2824b57a475cef89be09cb",
+      "bytes": 180
+    },
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:46:43+00:00",
+      "document_id": "fffaa932-1e4e-47ad-ab6b-6c700ca47171",
+      "sha256": "07579b1cb5f74a7a4e5df94b32a87e3c4dcb2a2f886109eaf344c2dea7ce46eb",
+      "bytes": 53
+    },
+    {
+      "step": "documents approved by the reviewer",
+      "at": "2026-12-18T08:46:43+00:00",
+      "count": 2
+    },
+    {
+      "step": "package created",
+      "at": "2026-12-18T08:46:43+00:00",
+      "package_id": "12bc4e8c-21a7-4599-8acb-79b7ad838b3a",
+      "package_code": "PKG-2026-005",
+      "commitment": "552d3d39cd30dcb5f098b6d437bde1860b0c7998b3b08304d24e254890fea291"
+    },
+    {
+      "step": "TALA built and signed the attestation",
+      "at": "2026-12-18T08:46:44+00:00",
+      "tx_hash": "fad091932d06acd395037f1df4b3e0fbd8d853e6cb3973e208b941cd5d2254f0"
+    },
+    {
+      "step": "reviewer co-signed; Testnet accepted",
+      "at": "2026-12-18T08:46:50+00:00",
+      "tx_hash": "fad091932d06acd395037f1df4b3e0fbd8d853e6cb3973e208b941cd5d2254f0",
+      "ledger": 6311991
+    },
+    {
+      "step": "bundle exported by the auditor",
+      "at": "2026-12-18T08:46:50+00:00",
+      "path": "e2e/bundles/RUN-05-PKG-2026-005.zip",
+      "bytes": 8703
+    },
+    {
+      "step": "verified",
+      "at": "2026-12-18T08:46:56+00:00",
+      "javascript": "FULL MATCH",
+      "python": "VERIFIED",
+      "tala_hosted": "VERIFIED"
+    }
+  ],
+  "passed": true
+}

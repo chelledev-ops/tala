@@ -1,0 +1,138 @@
+{
+  "run": "RUN-07",
+  "started_at": "2026-12-18T08:47:13+00:00",
+  "seconds": 15.4,
+  "project": {
+    "id": "4254a01d-76b2-49a1-9fc4-a6f4f64e2c16",
+    "code": "PRJ-2026-008",
+    "name": "Iloilo City Health Center Expansion"
+  },
+  "milestone": {
+    "id": "586068ba-02f0-4b4b-96eb-77c4d3baf290",
+    "title": "Procurement Started"
+  },
+  "package": {
+    "id": "6aae89a7-b50b-4c8c-acb9-2c93e0dd540a",
+    "code": "PKG-2026-007",
+    "documents": 2
+  },
+  "commitment": "382b91194cb7a6d620aa5ba16252a2011cd6105dc5d5e297395ec5dce789159b",
+  "stellar": {
+    "tx_hash": "5535464516a32c955acb0afdaa229050b60118caf1f08a9020b3f20f75062148",
+    "ledger": 6311997,
+    "account": "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH",
+    "signers": {
+      "tala": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+      "reviewer": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA"
+    },
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/5535464516a32c955acb0afdaa229050b60118caf1f08a9020b3f20f75062148"
+  },
+  "bundle": "e2e/bundles/RUN-07-PKG-2026-007.zip",
+  "verification": {
+    "javascript": {
+      "exit": 0,
+      "result": "FULL MATCH",
+      "documents": [
+        {
+          "id": "1034e4e6-ace3-4d2a-8a4d-1d3b0db0a054",
+          "status": "verified"
+        },
+        {
+          "id": "9a7d8fb2-fa9f-4dae-9f0c-c3a370f48ab4",
+          "status": "verified"
+        }
+      ],
+      "signers": [
+        {
+          "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+          "role": "tala",
+          "weight": 1,
+          "signed": true
+        },
+        {
+          "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+          "role": "reviewer",
+          "weight": 1,
+          "signed": true
+        }
+      ],
+      "requests": [
+        "https://horizon-testnet.stellar.org/transactions/5535464516a32c955acb0afdaa229050b60118caf1f08a9020b3f20f75062148",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27109820687470593&limit=200&order=asc"
+      ],
+      "failed_checks": []
+    },
+    "python_verify_py": {
+      "exit": 0,
+      "result": "VERIFIED",
+      "failed_checks": []
+    },
+    "tala_hosted": "VERIFIED"
+  },
+  "onchain_footprint": {
+    "memo_type": "hash",
+    "memo_hex": "382b91194cb7a6d620aa5ba16252a2011cd6105dc5d5e297395ec5dce789159b",
+    "operations": [
+      {
+        "type": "manage_data",
+        "name": "isla_evidence_sha256",
+        "value_bytes": 32
+      }
+    ],
+    "signature_count": 2
+  },
+  "steps": [
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:47:13+00:00",
+      "document_id": "1034e4e6-ace3-4d2a-8a4d-1d3b0db0a054",
+      "sha256": "8b5fed0cdc7db299c15950d8ec038d309088b8e63ff8ef89effc557211344c45",
+      "bytes": 183
+    },
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:47:13+00:00",
+      "document_id": "9a7d8fb2-fa9f-4dae-9f0c-c3a370f48ab4",
+      "sha256": "f36a01be434f3b9ed84c8fc49bed79e25e743e77cbd8872e8b36e5fcf6e924a2",
+      "bytes": 53
+    },
+    {
+      "step": "documents approved by the reviewer",
+      "at": "2026-12-18T08:47:13+00:00",
+      "count": 2
+    },
+    {
+      "step": "package created",
+      "at": "2026-12-18T08:47:13+00:00",
+      "package_id": "6aae89a7-b50b-4c8c-acb9-2c93e0dd540a",
+      "package_code": "PKG-2026-007",
+      "commitment": "382b91194cb7a6d620aa5ba16252a2011cd6105dc5d5e297395ec5dce789159b"
+    },
+    {
+      "step": "TALA built and signed the attestation",
+      "at": "2026-12-18T08:47:14+00:00",
+      "tx_hash": "5535464516a32c955acb0afdaa229050b60118caf1f08a9020b3f20f75062148"
+    },
+    {
+      "step": "reviewer co-signed; Testnet accepted",
+      "at": "2026-12-18T08:47:20+00:00",
+      "tx_hash": "5535464516a32c955acb0afdaa229050b60118caf1f08a9020b3f20f75062148",
+      "ledger": 6311997
+    },
+    {
+      "step": "bundle exported by the auditor",
+      "at": "2026-12-18T08:47:20+00:00",
+      "path": "e2e/bundles/RUN-07-PKG-2026-007.zip",
+      "bytes": 8692
+    },
+    {
+      "step": "verified",
+      "at": "2026-12-18T08:47:26+00:00",
+      "javascript": "FULL MATCH",
+      "python": "VERIFIED",
+      "tala_hosted": "VERIFIED"
+    }
+  ],
+  "passed": true
+}

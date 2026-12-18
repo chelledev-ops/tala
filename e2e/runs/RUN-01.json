@@ -1,0 +1,138 @@
+{
+  "run": "RUN-01",
+  "started_at": "2026-12-18T08:45:35+00:00",
+  "seconds": 12.7,
+  "project": {
+    "id": "6bccdf98-1f98-4141-9b34-1bb0520077c4",
+    "code": "PRJ-2026-002",
+    "name": "Pasig Riverside Drainage Improvement"
+  },
+  "milestone": {
+    "id": "334b10fe-8c77-493b-b2e6-c1a023e8fa6b",
+    "title": "Procurement Started"
+  },
+  "package": {
+    "id": "b175d557-f0cd-425b-bfbb-b6816ef96ddd",
+    "code": "PKG-2026-001",
+    "documents": 2
+  },
+  "commitment": "78fb2d8e4568cc2ec8fbc8186748178e2424f5e323ead7af5f860273d758f058",
+  "stellar": {
+    "tx_hash": "96f005fb8c67a734fb27f79c9a814e2324c89c4b3c5a64cd5cc65c8eb510cf41",
+    "ledger": 6311977,
+    "account": "GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH",
+    "signers": {
+      "tala": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+      "reviewer": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA"
+    },
+    "explorer_url": "https://stellar.expert/explorer/testnet/tx/96f005fb8c67a734fb27f79c9a814e2324c89c4b3c5a64cd5cc65c8eb510cf41"
+  },
+  "bundle": "e2e/bundles/RUN-01-PKG-2026-001.zip",
+  "verification": {
+    "javascript": {
+      "exit": 0,
+      "result": "FULL MATCH",
+      "documents": [
+        {
+          "id": "326c076e-d56d-4fdb-bf90-1ab777c6a33f",
+          "status": "verified"
+        },
+        {
+          "id": "ad576b59-a744-469a-a058-fc0127532903",
+          "status": "verified"
+        }
+      ],
+      "signers": [
+        {
+          "key": "GBHJ3WAIHL5IYTTY7PTPGVTAPBKYIT77U7E2GYJ4S7TLAZ5KW6RE3QVR",
+          "role": "tala",
+          "weight": 1,
+          "signed": true
+        },
+        {
+          "key": "GC5UD7FL36Q6HAXL22X5A3J5S4FFZVFBR4O6U3IYNNA2PI3DDKU7BKIA",
+          "role": "reviewer",
+          "weight": 1,
+          "signed": true
+        }
+      ],
+      "requests": [
+        "https://horizon-testnet.stellar.org/transactions/96f005fb8c67a734fb27f79c9a814e2324c89c4b3c5a64cd5cc65c8eb510cf41",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?order=asc&limit=200",
+        "https://horizon-testnet.stellar.org/accounts/GAJL3DWX7NEAFR7SRGJVW7G7NWGQSDU6NTEXMOHPNPD3GKLUTZH6NNPH/operations?cursor=27109734788128769&limit=200&order=asc"
+      ],
+      "failed_checks": []
+    },
+    "python_verify_py": {
+      "exit": 0,
+      "result": "VERIFIED",
+      "failed_checks": []
+    },
+    "tala_hosted": "VERIFIED"
+  },
+  "onchain_footprint": {
+    "memo_type": "hash",
+    "memo_hex": "78fb2d8e4568cc2ec8fbc8186748178e2424f5e323ead7af5f860273d758f058",
+    "operations": [
+      {
+        "type": "manage_data",
+        "name": "isla_evidence_sha256",
+        "value_bytes": 32
+      }
+    ],
+    "signature_count": 2
+  },
+  "steps": [
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:45:35+00:00",
+      "document_id": "326c076e-d56d-4fdb-bf90-1ab777c6a33f",
+      "sha256": "f7fabff441b6df79b5f69d3b0ccba23e6428b26d8a9d47c9fd713be75e29e416",
+      "bytes": 183
+    },
+    {
+      "step": "evidence uploaded",
+      "at": "2026-12-18T08:45:35+00:00",
+      "document_id": "ad576b59-a744-469a-a058-fc0127532903",
+      "sha256": "70dc15075a8536f51a7c52614edb4be2a45ca3f87bda43ed71805cec38e9f08f",
+      "bytes": 53
+    },
+    {
+      "step": "documents approved by the reviewer",
+      "at": "2026-12-18T08:45:35+00:00",
+      "count": 2
+    },
+    {
+      "step": "package created",
+      "at": "2026-12-18T08:45:35+00:00",
+      "package_id": "b175d557-f0cd-425b-bfbb-b6816ef96ddd",
+      "package_code": "PKG-2026-001",
+      "commitment": "78fb2d8e4568cc2ec8fbc8186748178e2424f5e323ead7af5f860273d758f058"
+    },
+    {
+      "step": "TALA built and signed the attestation",
+      "at": "2026-12-18T08:45:36+00:00",
+      "tx_hash": "96f005fb8c67a734fb27f79c9a814e2324c89c4b3c5a64cd5cc65c8eb510cf41"
+    },
+    {
+      "step": "reviewer co-signed; Testnet accepted",
+      "at": "2026-12-18T08:45:41+00:00",
+      "tx_hash": "96f005fb8c67a734fb27f79c9a814e2324c89c4b3c5a64cd5cc65c8eb510cf41",
+      "ledger": 6311977
+    },
+    {
+      "step": "bundle exported by the auditor",
+      "at": "2026-12-18T08:45:41+00:00",
+      "path": "e2e/bundles/RUN-01-PKG-2026-001.zip",
+      "bytes": 8690
+    },
+    {
+      "step": "verified",
+      "at": "2026-12-18T08:45:45+00:00",
+      "javascript": "FULL MATCH",
+      "python": "VERIFIED",
+      "tala_hosted": "VERIFIED"
+    }
+  ],
+  "passed": true
+}
